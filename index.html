@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>贵阳生物医药行业观察</title>
+<style>
+:root{--green:#0e5a4a;--green2:#0a4438;--ink:#1d2522;--muted:#6f7773;--line:#dfe5e2;--bg:#f4f6f5;--paper:#fff;--gold:#9b7a3f}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:1.7;min-width:1240px}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--green)}
+.wrap{width:1200px;margin:0 auto}
+.topbar{background:#eef2f0;border-bottom:1px solid var(--line);font-size:12px;color:#68716d;height:34px;line-height:34px}
+.topbar-inner{display:flex;justify-content:space-between;align-items:center}
+.topbar a{margin:0 6px}
+.masthead{display:flex;align-items:center;justify-content:space-between;padding:26px 0 22px;background:#fff}
+.brand{display:flex;align-items:center;gap:14px}
+.logo-mark{width:54px;height:54px;border:2px solid var(--green);color:var(--green);display:flex;align-items:center;justify-content:center;font-family:"SimSun",serif;font-size:30px;font-weight:700;letter-spacing:0}
+.brand h1{margin:0;font-family:"SimSun","Songti SC",serif;font-size:34px;letter-spacing:3px;color:var(--green2);font-weight:700}
+.brand p{margin:2px 0 0;font-size:10px;letter-spacing:1.2px;color:#84908b}
+.searchbox{display:flex;border:1px solid #c9d2ce;background:#fff}
+.searchbox input{width:260px;border:0;outline:none;padding:0 12px;height:36px;font-size:13px;font-family:inherit;background:transparent}
+.searchbox button{border:0;background:var(--green);color:#fff;padding:0 18px;font-family:inherit;font-size:13px;cursor:pointer}
+.mainnav{background:var(--green);color:#fff;height:44px}
+.mainnav .wrap{display:flex;align-items:center;height:44px;gap:2px}
+.mainnav a{padding:0 22px;height:44px;line-height:44px;font-size:15px;letter-spacing:1px}
+.mainnav a.active,.mainnav a:hover{background:var(--green2);color:#fff}
+.layout{display:grid;grid-template-columns:840px 320px;gap:40px;padding:28px 0 46px}
+.content{background:#fff;border:1px solid var(--line);padding:30px 34px 36px;min-height:760px}
+.sidebar{min-width:0}
+.breadcrumb{font-size:12px;color:#8a938f;margin-bottom:18px}
+.breadcrumb a{color:#6b7571}
+.headline-card{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:8px}
+.tag{display:inline-block;background:#e9f1ee;color:var(--green);font-size:12px;padding:2px 8px;margin-right:8px;letter-spacing:1px}
+.headline-card h2{margin:10px 0 12px;font-family:"SimSun","Songti SC",serif;font-size:28px;line-height:1.4;font-weight:700}
+.headline-card h2 a:hover{color:var(--green)}
+.meta{font-size:12px;color:#8b948f;margin:0 0 10px}
+.excerpt{margin:0;color:#4a5550;font-size:14px;line-height:1.85}
+.news-list{margin-top:4px}
+.news-item{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:18px 0;border-bottom:1px dashed #e2e7e4}
+.news-item .date{font-size:12px;color:#8e9792;padding-top:4px}
+.news-item h3{margin:0 0 5px;font-size:17px;line-height:1.5;font-family:"Microsoft YaHei",sans-serif;font-weight:600}
+.news-item p{margin:0;font-size:13px;color:#6e7873;line-height:1.7}
+.news-item .cat{color:var(--gold);font-size:12px;margin-right:8px}
+.side-box{border:1px solid var(--line);background:#fff;margin-bottom:22px}
+.side-box h4{margin:0;padding:12px 16px;border-bottom:1px solid var(--line);font-size:15px;color:var(--green2);font-family:"SimSun",serif;letter-spacing:1px;background:#f8faf9}
+.side-box .body{padding:12px 16px 16px}
+.side-list{list-style:none;margin:0;padding:0}
+.side-list li{padding:8px 0;border-bottom:1px dotted #e3e8e5;font-size:13px;line-height:1.65}
+.side-list li:last-child{border-bottom:0}
+.side-list a:hover{color:var(--green)}
+.member{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dotted #e3e8e5;font-size:13px}
+.member:last-child{border-bottom:0}
+.member small{color:#8a938f;font-size:11px}
+.about-mini p{margin:0 0 8px;color:#5f6965;font-size:13px;line-height:1.8}
+.about-mini a{color:var(--green);text-decoration:underline}
+.article-head{padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.article-head h1{font-family:"SimSun","Songti SC",serif;font-size:32px;line-height:1.4;margin:0 0 12px}
+.article-body{font-family:"Songti SC","SimSun",serif;font-size:17px;line-height:2.0;color:#222b27}
+.article-body p{margin:0 0 18px;text-indent:2em}
+.article-body p.noindent{text-indent:0}
+.article-body .lead{font-size:18px;color:#30403a}
+.quote{border-left:3px solid #b8c9c1;padding:6px 0 6px 18px;margin:22px 0;color:#43534c;font-family:"Microsoft YaHei",sans-serif;font-size:14px;line-height:1.85}
+.source-note{font-family:"Microsoft YaHei",sans-serif;font-size:12px;color:#8b948f;margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
+.related{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-family:"Microsoft YaHei",sans-serif}
+.related h4{font-size:14px;margin:0 0 10px;color:var(--green2)}
+.related ul{margin:0;padding-left:18px;font-size:13px;color:#54605b}
+.related li{margin-bottom:6px}
+.back-link{font-family:"Microsoft YaHei",sans-serif;font-size:13px;color:#70807a;display:inline-block;margin-bottom:18px;cursor:pointer}
+.back-link:hover{color:var(--green)}
+.footer{background:#0b3f34;color:#b8ccc4;font-size:12px;padding:28px 0;line-height:1.9}
+.footer .wrap{display:flex;justify-content:space-between;align-items:flex-start;gap:40px}
+.footer a{color:#d6e5df;margin-right:14px}
+.footer .fine{color:#86a59a;max-width:560px}
+.hidden{display:none!important}
+.modal-mask{position:fixed;inset:0;background:rgba(8,22,18,.55);display:none;align-items:center;justify-content:center;z-index:50}
+.modal-mask.show{display:flex}
+.modal{background:#fff;width:640px;max-height:76vh;overflow:auto;padding:26px 30px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.modal h3{margin:0 0 12px;font-family:"SimSun",serif;font-size:22px;color:var(--green2)}
+.modal p{font-size:13px;color:#55615c;line-height:1.85;margin:0 0 8px}
+.modal .close{float:right;cursor:pointer;color:#8d9893;font-size:20px;line-height:1}
+.section-title{font-family:"SimSun",serif;font-size:24px;margin:0 0 18px;padding-bottom:10px;border-bottom:2px solid var(--green);color:var(--green2)}
+.empty{padding:40px 0;color:#8b948f;text-align:center}
+.desk-gate{display:none}
+@media (max-width:900px){.desk-gate{display:flex;position:fixed;inset:0;background:#fff;z-index:999;align-items:center;justify-content:center;font:15px/1.8 "Microsoft YaHei",sans-serif;color:#333;padding:30px;text-align:center}}
+</style>
+</head>
+<body>
+<div class="desk-gate">本页面仅支持桌面端浏览器访问。</div>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <span>贵阳生物医药产业促进会 · 行业信息服务平台</span>
+    <span class="top-links"><a href="#" data-modal="about">关于我们</a><a href="#" data-modal="contact">联系方式</a><span id="today"></span></span>
+  </div>
+</div>
+
+<div class="masthead wrap">
+  <div class="brand">
+    <div class="logo-mark">黔</div>
+    <div>
+      <h1>贵阳生物医药行业观察</h1>
+      <p>GUIYANG BIOMEDICAL INDUSTRY OBSERVER</p>
+    </div>
+  </div>
+  <div class="searchbox">
+    <input id="searchInput" type="text" placeholder="搜索文章、企业、项目">
+    <button id="searchBtn">搜索</button>
+  </div>
+</div>
+
+<nav class="mainnav">
+  <div class="wrap">
+    <a href="#" class="active" data-nav="home">首页</a>
+    <a href="#" data-nav="home">产业动态</a>
+    <a href="#" data-nav="home">会员名录</a>
+    <a href="#" data-modal="policy">政策转载</a>
+    <a href="#" data-modal="policy">园区招商</a>
+    <a href="#" data-modal="about">关于本刊</a>
+  </div>
+</nav>
+
+<main class="wrap layout">
+  <section class="content">
+    <div id="homeView">
+      <div class="breadcrumb">首页 &gt; 产业动态</div>
+      <div class="headline-card">
+        <span class="tag">深度</span><span class="tag">临床研究</span>
+        <h2><a href="#" class="open-article" data-id="a1">衡济生物终止 HJ-017 Ⅱ期临床：称系“整体研发布局调整”</a></h2>
+        <p class="meta">2024-11-22 09:14 · 作者：陈默 · 阅读 4,182</p>
+        <p class="excerpt">从 10 月宣布完成全部受试者随访，到 11 月悄然终止，前后不足六周。对于一款曾被公司列为重点管线的术后镇痛新药，衡济生物给出的理由只有八个字：整体研发布局调整。</p>
+      </div>
+      <div class="news-list" id="newsList"></div>
+      <div class="empty hidden" id="emptySearch">没有找到相关结果</div>
+    </div>
+
+    <div id="articleView" class="hidden">
+      <a class="back-link" id="backHome">← 返回列表</a>
+      <div class="article-head">
+        <h1 id="artTitle"></h1>
+        <p class="meta" id="artMeta"></p>
+      </div>
+      <div class="article-body" id="artBody"></div>
+    </div>
+
+    <div id="aboutView" class="hidden">
+      <a class="back-link back-home">← 返回首页</a>
+      <h2 class="section-title">关于本刊</h2>
+      <div class="article-body">
+        <p class="noindent">《贵阳生物医药行业观察》是贵阳生物医药产业促进会主办的行业信息服务平台，主要发布本地生物医药、医疗器械、临床试验及产业园区相关动态。</p>
+        <p class="noindent">本刊所载内容仅供行业交流参考，不构成投资建议或医疗建议。</p>
+        <p class="noindent">编辑部邮箱：editor@gybiomed-observer.example</p>
+      </div>
+    </div>
+  </section>
+
+  <aside class="sidebar">
+    <div class="side-box">
+      <h4>编辑推荐</h4>
+      <div class="body">
+        <ul class="side-list">
+          <li><a href="./衡济生物官网/" target="_blank">衡济生物官网：关于终止 HJ-017 Ⅱ期临床研究的公告</a></li>
+          <li><a href="./澄明医院药物临床试验机构/" target="_blank">贵阳澄明医院药物临床试验机构：机构概况与在研项目</a></li>
+          <li><a href="#" data-modal="recruit">贵阳生物医药产业园 2025 年春季招聘会通知</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="side-box">
+      <h4>会员动态</h4>
+      <div class="body">
+        <div class="member"><span>贵阳衡济生物科技有限公司</span><small>理事单位</small></div>
+        <div class="member"><span>贵阳澄明医院</span><small>会员单位</small></div>
+        <div class="member"><span>冷迹数字科技（贵阳）有限公司</span><small>会员单位</small></div>
+        <div class="member"><span>贵州黔岭药业有限公司</span><small>会员单位</small></div>
+        <div class="member"><span>贵阳高新生物医药产业园</span><small>理事单位</small></div>
+      </div>
+    </div>
+    <div class="side-box">
+      <h4>本刊信息</h4>
+      <div class="body about-mini">
+        <p>主管：贵阳生物医药产业促进会<br>出版：行业观察编辑部<br>周期：工作日更新</p>
+        <p>投稿及纠错：<br>editor@gybiomed-observer.example</p>
+      </div>
+    </div>
+    <div class="side-box">
+      <h4>合作专栏</h4>
+      <div class="body">
+        <ul class="side-list">
+          <li><a href="./夜班笔记/" target="_blank">未归档 · 夜班笔记（一线 CRC 专栏）</a></li>
+          <li><a href="./衡济生物官网/" target="_blank">贵阳衡济生物科技有限公司</a></li>
+          <li><a href="./澄明医院药物临床试验机构/" target="_blank">贵阳澄明医院药物临床试验机构</a></li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <div><strong>贵阳生物医药行业观察</strong></div>
+      <div style="margin-top:6px">
+        <a href="#" data-modal="about">关于我们</a>
+        <a href="#" data-modal="contact">联系方式</a>
+        <a href="#" data-modal="legal">法律声明</a>
+        <a href="#" data-modal="policy">投稿须知</a>
+      </div>
+    </div>
+    <div class="fine">本站内容版权归贵阳生物医药产业促进会所有，未经授权不得转载。所载信息不构成投资建议或医疗建议。</div>
+  </div>
+</footer>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal">
+    <span class="close" id="modalClose">×</span>
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const ARTICLES = {
+  a1: {
+    cat: ["深度", "临床研究"],
+    title: "衡济生物终止 HJ-017 Ⅱ期临床：称系“整体研发布局调整”",
+    date: "2024-11-22 09:14", author: "陈默", reads: "4,182",
+    body: `
+      <p class="lead">从 10 月宣布完成全部受试者随访，到 11 月悄然终止，前后不足六周。对于一款曾被公司列为重点管线的术后镇痛新药，衡济生物给出的理由只有八个字：整体研发布局调整。</p>
+      <p>11 月 20 日晚间，贵阳衡济生物科技有限公司（以下简称“衡济生物”）在其官网发布《关于终止 HJ-017 注射液Ⅱ期临床研究的公告》，决定终止该在研产品的Ⅱ期临床研究。</p>
+      <p>公告称，本次终止系基于公司整体研发布局及资源配置考虑，经审慎评估后作出，与临床研究中的安全性信号无关。公司同时表示，已入组受试者的后续随访与数据归档工作将按照相关法规和方案要求完成。</p>
+      <p>公开资料显示，HJ-017 注射液拟用于腹腔镜手术后中重度疼痛，由贵阳澄明医院单中心开展Ⅱ期临床研究，主要研究者为该院麻醉科主任医师顾明远。研究计划入组 60 例受试者，2024 年 4 月启动，末例受试者于 2024 年 9 月初完成入组。</p>
+      <p>今年 10 月 9 日，衡济生物官网曾发布消息称，HJ-017 Ⅱ期临床“全部 60 例受试者完成末次随访，研究期间未发生与研究药物相关的严重不良事件”。截至终止公告发布，距离该项目宣布完成全部随访不足六周。</p>
+      <div class="quote">“Ⅱ期临床完成随访后因战略调整终止并不罕见。但终止公告里专门写一句‘与安全性信号无关’，通常说明内部对此有过额外讨论。”一位不愿具名的临床运营人士对记者表示。该人士的说法未获衡济生物证实。</div>
+      <p>记者注意到，衡济生物官网“投资者关系”栏目此前披露的 2024 年半年度业绩说明会实录，目前已无法正常打开。公司方面未回应本刊关于“数据一致性核查”的置评请求。</p>
+      <p>截至发稿，贵阳澄明医院药物临床试验机构未就 HJ-017 项目的具体入组及随访情况接受采访。本报将继续关注后续进展。</p>
+      <p class="noindent" style="font-family:'Microsoft YaHei',sans-serif;font-size:13px;color:#6c7a74;border-top:1px solid #e2e7e4;padding-top:12px;margin-top:22px">相关链接：<a href="./衡济生物官网/" target="_blank" style="color:#0e5a4a;text-decoration:underline">衡济生物官网</a> ｜ <a href="./澄明医院药物临床试验机构/" target="_blank" style="color:#0e5a4a;text-decoration:underline">贵阳澄明医院药物临床试验机构</a></p>
+    `,
+    summary: "从 10 月宣布完成全部受试者随访，到 11 月悄然终止，前后不足六周。对于一款曾被公司列为重点管线的术后镇痛新药，衡济生物给出的理由只有八个字：整体研发布局调整。"
+  },
+  a2: {
+    cat: ["企业动态"],
+    title: "衡济生物：HJ-017 Ⅱ期临床完成全部受试者随访",
+    date: "2024-10-09 16:38", author: "本刊综合", reads: "1,206",
+    body: `
+      <p>10 月 9 日，贵阳衡济生物科技有限公司发布消息称，其自主研发的 HJ-017 注射液用于腹腔镜手术后中重度疼痛的Ⅱ期临床研究已完成全部 60 例受试者的末次随访。</p>
+      <p>消息称，该研究由贵阳澄明医院药物临床试验机构承担，主要研究者为顾明远主任医师。研究期间“未发生与研究药物相关的严重不良事件”，整体安全性良好。</p>
+      <p>衡济生物表示，下一步将结合完整数据开展统计分析，并评估后续临床开发计划。截至发稿，公司未披露具体的数据读出时间。</p>
+      <p class="noindent" style="font-family:'Microsoft YaHei',sans-serif;font-size:13px;color:#6c7a74;border-top:1px solid #e2e7e4;padding-top:12px;margin-top:22px"><a href="./衡济生物官网/" target="_blank" style="color:#0e5a4a;text-decoration:underline">衡济生物官网原文</a></p>
+    `,
+    summary: "研究由贵阳澄明医院药物临床试验机构承担，主要研究者为顾明远主任医师。研究期间未发生与研究药物相关的严重不良事件。"
+  },
+  a3: {
+    cat: ["园区动态"],
+    title: "贵阳高新生物医药产业园启动公共实验平台二期建设",
+    date: "2024-09-18 10:20", author: "本刊记者 周岚", reads: "876",
+    body: `
+      <p>记者从贵阳高新生物医药产业园获悉，园区公共实验平台二期建设已于本月启动，计划新增药代动力学实验室、生物样本库及中试洁净车间。</p>
+      <p>项目建成后，园区企业可就近开展部分临床前研究与样本储存，预计降低早期研发的跨区域协作成本。首批已有 7 家企业提交使用意向。</p>
+      <p>园区管委会表示，二期项目预计于 2025 年三季度投入试运行。</p>
+    `,
+    summary: "园区公共实验平台二期建设已于本月启动，计划新增药代动力学实验室、生物样本库及中试洁净车间。"
+  },
+  a4: {
+    cat: ["机构动态"],
+    title: "贵阳澄明医院药物临床试验机构开展 2024 年度质量控制专项检查",
+    date: "2024-08-20 15:02", author: "本刊综合", reads: "642",
+    body: `
+      <p>据贵阳澄明医院药物临床试验机构消息，该院于 8 月中旬组织开展 2024 年度药物临床试验质量控制专项检查，覆盖在研项目 6 项。</p>
+      <p>此次检查重点包括知情同意过程、试验用药品管理、生物样本采集与转运、不良事件记录及数据溯源等环节。</p>
+      <p>机构办表示，对检查中发现的问题已建立台账，要求相关专业组限期整改。</p>
+    `,
+    summary: "此次检查重点包括知情同意过程、试验用药品管理、生物样本采集与转运、不良事件记录及数据溯源等环节。"
+  },
+  a5: {
+    cat: ["企业动态"],
+    title: "HJ-017 Ⅱ期临床完成中期入组",
+    date: "2024-05-16 11:45", author: "本刊综合", reads: "1,540",
+    body: `
+      <p>贵阳衡济生物科技有限公司今日对外披露，其 HJ-017 注射液Ⅱ期临床研究已完成中期入组目标，累计入组受试者 30 例。</p>
+      <p>该研究为随机、双盲、安慰剂对照设计，拟在贵阳澄明医院单中心入组 60 例接受腹腔镜手术的患者。</p>
+      <p>衡济生物临床运营部负责人表示，项目整体进度符合预期。</p>
+    `,
+    summary: "该研究为随机、双盲、安慰剂对照设计，拟在贵阳澄明医院单中心入组 60 例接受腹腔镜手术的患者。"
+  },
+  a6: {
+    cat: ["行业活动"],
+    title: "2024 年贵阳生物医药产业投融资对接会举行",
+    date: "2024-03-22 17:10", author: "本刊记者 周岚", reads: "1,011",
+    body: `
+      <p>3 月 21 日，2024 年贵阳生物医药产业投融资对接会在贵阳高新生物医药产业园举行，来自省内外的 12 家投资机构与 18 家企业参加。</p>
+      <p>对接会设置项目路演、一对一洽谈和园区参观等环节，涵盖创新药、高端制剂、体外诊断及数字医疗等方向。</p>
+      <p>贵阳生物医药产业促进会相关负责人表示，今年将继续围绕临床资源对接、企业融资和人才引进开展常态化服务。</p>
+    `,
+    summary: "对接会设置项目路演、一对一洽谈和园区参观等环节，涵盖创新药、高端制剂、体外诊断及数字医疗等方向。"
+  }
+};
+const ORDER = ["a1","a2","a3","a4","a5","a6"];
+const MODALS = {
+  about: ["关于我们", "<p>《贵阳生物医药行业观察》由贵阳生物医药产业促进会主办，是面向本地生物医药产业的行业信息服务平台。</p><p>编辑部地址：贵阳国家高新技术产业开发区·生物医药产业园综合服务中心 4 层（虚构）。</p><p>投稿邮箱：editor@gybiomed-observer.example</p>"],
+  contact: ["联系方式", "<p>编辑部：editor@gybiomed-observer.example</p><p>会员服务：member@gybiomed-observer.example</p><p>工作时间：工作日 09:00–17:30</p>"],
+  policy: ["投稿须知", "<p>来稿请使用真实姓名与联系方式，并在邮件主题注明“投稿+栏目”。</p><p>本刊对来稿有编辑修改权，不同意修改请在邮件中说明。</p>"],
+  recruit: ["贵阳生物医药产业园 2025 年春季招聘会通知", "<p>时间：2025 年 3 月 14 日 09:00–16:00</p><p>地点：贵阳高新生物医药产业园综合服务中心一层大厅</p><p>参会企业：园区生物医药、医疗器械及数字医疗企业约 40 家。</p>"],
+  legal: ["法律声明", "<p>本页面为虚构互动作品《静默批号》的组成部分。页面所涉城市地名仅作场景设定，所涉企业、机构、人物、药物、研究项目及事件均为虚构，与任何真实单位、个人或事件无关。</p><p>页面内容不构成医疗建议、投资建议或法律意见。</p>"]
+};
+const newsList = document.getElementById('newsList');
+const homeView = document.getElementById('homeView');
+const articleView = document.getElementById('articleView');
+const aboutView = document.getElementById('aboutView');
+function stripHtml(s){ return s.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim(); }
+function renderList(filter=''){
+  const q = filter.trim().toLowerCase();
+  let n=0;
+  newsList.innerHTML = ORDER.map(id=>{
+    const a=ARTICLES[id];
+    const hay = (a.title + ' ' + a.summary + ' ' + a.cat.join(' ')).toLowerCase();
+    if(q && !hay.includes(q)) return '';
+    n++;
+    return `<div class="news-item"><div class="date">${a.date.slice(0,10)}</div><div><h3><span class="cat">[${a.cat[0]}]</span><a href="#" class="open-article" data-id="${id}">${a.title}</a></h3><p>${a.summary}</p></div></div>`;
+  }).join('');
+  document.getElementById('emptySearch').classList.toggle('hidden', n>0);
+}
+function showHome(){
+  articleView.classList.add('hidden'); aboutView.classList.add('hidden'); homeView.classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+function openArticle(id){
+  const a=ARTICLES[id]; if(!a) return;
+  document.getElementById('artTitle').textContent=a.title;
+  document.getElementById('artMeta').textContent=`${a.date} · 作者：${a.author} · 阅读 ${a.reads}`;
+  document.getElementById('artBody').innerHTML=a.body;
+  homeView.classList.add('hidden'); aboutView.classList.add('hidden'); articleView.classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+document.addEventListener('click', e=>{
+  const open=e.target.closest('.open-article');
+  if(open){ e.preventDefault(); openArticle(open.dataset.id); return; }
+  if(e.target.closest('#backHome') || e.target.closest('.back-home')){ e.preventDefault(); showHome(); return; }
+  const nav=e.target.closest('[data-nav="home"]');
+  if(nav){ e.preventDefault(); showHome(); return; }
+  const m=e.target.closest('[data-modal]');
+  if(m){ e.preventDefault(); const item=MODALS[m.dataset.modal]; if(item){ document.getElementById('modalTitle').textContent=item[0]; document.getElementById('modalBody').innerHTML=item[1]; document.getElementById('modalMask').classList.add('show'); } }
+});
+document.getElementById('modalClose').onclick=()=>document.getElementById('modalMask').classList.remove('show');
+document.getElementById('modalMask').addEventListener('click', e=>{ if(e.target.id==='modalMask') e.currentTarget.classList.remove('show'); });
+document.getElementById('searchBtn').onclick=()=>{ showHome(); renderList(document.getElementById('searchInput').value); };
+document.getElementById('searchInput').addEventListener('keydown', e=>{ if(e.key==='Enter'){ showHome(); renderList(e.target.value); } });
+const now=new Date(); document.getElementById('today').textContent = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} 星期${['日','一','二','三','四','五','六'][now.getDay()]}`;
+renderList();
+</script>
+</body>
+</html>
