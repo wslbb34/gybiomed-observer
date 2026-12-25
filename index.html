@@ -34,15 +34,22 @@ a:hover{color:var(--green)}
 .sidebar{min-width:0}
 .breadcrumb{font-size:12px;color:#8a938f;margin-bottom:18px}
 .breadcrumb a{color:#6b7571}
-.headline-card{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:8px}
+.headline-card{display:grid;grid-template-columns:1fr 300px;gap:26px;align-items:start;border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:8px}
 .tag{display:inline-block;background:#e9f1ee;color:var(--green);font-size:12px;padding:2px 8px;margin-right:8px;letter-spacing:1px}
-.headline-card h2{margin:10px 0 12px;font-family:"SimSun","Songti SC",serif;font-size:28px;line-height:1.4;font-weight:700}
+.headline-card h2{margin:10px 0 12px;font-family:"SimSun","Songti SC",serif;font-size:26px;line-height:1.42;font-weight:700}
 .headline-card h2 a:hover{color:var(--green)}
+.headline-photo{display:block}
+.headline-photo img{display:block;width:300px;height:169px;object-fit:cover;background:#e7ece9}
+.headline-photo span{display:block;font-size:11.5px;color:#8a938f;line-height:1.65;padding-top:7px}
 .meta{font-size:12px;color:#8b948f;margin:0 0 10px}
 .excerpt{margin:0;color:#4a5550;font-size:14px;line-height:1.85}
 .news-list{margin-top:4px}
-.news-item{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:18px 0;border-bottom:1px dashed #e2e7e4}
+.news-item{display:grid;grid-template-columns:86px 148px 1fr;gap:16px;padding:18px 0;border-bottom:1px dashed #e2e7e4;align-items:start}
 .news-item .date{font-size:12px;color:#8e9792;padding-top:4px}
+.news-thumb{display:block;width:148px;height:84px;overflow:hidden;background:#e8eeeb}
+.news-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+.news-thumb:hover img{transform:scale(1.035)}
+.news-main{min-width:0}
 .news-item h3{margin:0 0 5px;font-size:17px;line-height:1.5;font-family:"Microsoft YaHei",sans-serif;font-weight:600}
 .news-item p{margin:0;font-size:13px;color:#6e7873;line-height:1.7}
 .news-item .cat{color:var(--gold);font-size:12px;margin-right:8px}
@@ -118,6 +125,13 @@ a:hover{color:var(--green)}
 .art-tools button{border:0;background:transparent;font-family:inherit;font-size:12px;color:#65726c;cursor:pointer;padding:0 4px}
 .art-tools button.on{color:var(--green);font-weight:700}
 .related .rel-title{font-size:13px;color:#5a6661;margin:0 0 8px}
+.art-cover{margin:0 0 26px}
+.art-cover img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#e7ece9}
+.art-cover figcaption,.art-figure figcaption{font-size:12px;color:#7e8984;line-height:1.7;padding:8px 0 0;font-family:"Microsoft YaHei",sans-serif;text-indent:0}
+.art-cover figcaption span,.art-figure figcaption span{color:#9aa39f;margin-left:8px}
+.art-figure{margin:24px 0 26px}
+.art-figure img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#e7ece9}
+.article-body .art-figure{margin:24px 0 26px}
 
 /* 会员名录 */
 .member-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
@@ -283,10 +297,16 @@ a:hover{color:var(--green)}
     <div id="homeView" class="view">
       <div class="breadcrumb">首页 &gt; 产业动态</div>
       <div class="headline-card">
-        <span class="tag">深度</span><span class="tag">临床研究</span>
-        <h2><a href="#/article/a1" class="open-article" data-id="a1">衡济生物终止 HJ-017 Ⅱ期临床：称系“整体研发布局调整”</a></h2>
-        <p class="meta">2024-11-22 09:14 · 作者：陈默 · 阅读 4,182</p>
-        <p class="excerpt">从 10 月宣布完成全部受试者随访，到 11 月悄然终止，前后不足六周。对于一款曾被公司列为重点管线的术后镇痛新药，衡济生物给出的理由只有八个字：整体研发布局调整。</p>
+        <div class="headline-copy">
+          <span class="tag">深度</span><span class="tag">临床研究</span>
+          <h2><a href="#/article/a1" class="open-article" data-id="a1">衡济生物终止 HJ-017 Ⅱ期临床：称系“整体研发布局调整”</a></h2>
+          <p class="meta">2024-11-22 09:14 · 作者：陈默 · 阅读 4,182</p>
+          <p class="excerpt">从 10 月宣布完成全部受试者随访，到 11 月悄然终止，前后不足六周。对于一款曾被公司列为重点管线的术后镇痛新药，衡济生物给出的理由只有八个字：整体研发布局调整。</p>
+        </div>
+        <a class="headline-photo open-article" href="#/article/a1" data-id="a1">
+          <img src="assets/observer/a01_hq.jpg" alt="衡济生物研发中心外景">
+          <span>衡济生物研发中心外景。本刊资料图</span>
+        </a>
       </div>
       <div class="home-section-hd">
         <h2>最新动态</h2>
@@ -315,6 +335,7 @@ a:hover{color:var(--green)}
         <p class="meta" id="artMeta"></p>
         <div class="art-tools">字号：<button type="button" data-font="15">小</button><button type="button" data-font="17" class="on">中</button><button type="button" data-font="19">大</button></div>
       </div>
+      <div id="artCover"></div>
       <div class="article-body" id="artBody"></div>
       <div class="related" id="artRelated"></div>
     </div>
@@ -611,6 +632,10 @@ const ARTICLES = {
       <p>公开资料显示，HJ-017 注射液拟用于腹腔镜手术后中重度疼痛，由贵阳澄明医院单中心开展Ⅱ期临床研究，主要研究者为该院麻醉科主任医师顾明远。研究计划入组 60 例受试者，2024 年 4 月启动，末例受试者于 2024 年 9 月初完成入组。</p>
       <p>今年 10 月 9 日，衡济生物官网曾发布消息称，HJ-017 Ⅱ期临床“全部 60 例受试者完成末次随访，研究期间未发生与研究药物相关的严重不良事件”。截至终止公告发布，距离该项目宣布完成全部随访不足六周。</p>
       <div class="quote">“Ⅱ期临床完成随访后因战略调整终止并不罕见。但终止公告里专门写一句‘与安全性信号无关’，通常说明内部对此有过额外讨论。”一位不愿具名的临床运营人士对记者表示。该人士的说法未获衡济生物证实。</div>
+      <figure class="art-figure">
+        <img src="assets/observer/a01_interview.jpg" alt="一位临床运营人士在医院休息区接受本刊采访" loading="lazy">
+        <figcaption>近日，一位临床运营人士在贵阳接受本刊采访。应受访者要求，照片未显示其正面。<span>本刊记者 摄</span></figcaption>
+      </figure>
       <p>记者注意到，衡济生物官网“投资者关系”栏目此前披露的 2024 年半年度业绩说明会实录，目前已无法正常打开。公司方面未回应本刊关于“数据一致性核查”的置评请求。</p>
       <p>截至发稿，贵阳澄明医院药物临床试验机构未就 HJ-017 项目的具体入组及随访情况接受采访。本报将继续关注后续进展。</p>
       <p class="noindent" style="font-family:'Microsoft YaHei',sans-serif;font-size:13px;color:#6c7a74;border-top:1px solid #e2e7e4;padding-top:12px;margin-top:22px">相关链接：<a href="./衡济生物官网/" target="_blank" style="color:#0e5a4a;text-decoration:underline">衡济生物官网</a> ｜ <a href="./澄明医院药物临床试验机构/" target="_blank" style="color:#0e5a4a;text-decoration:underline">贵阳澄明医院药物临床试验机构</a></p>
@@ -686,6 +711,24 @@ const ARTICLES = {
   }
 };
 const ORDER = ["a16","a15","a14","a13","a12","a11","a10","a9","a8","a1","a7","a2","a3","a4","a5","a6"];
+const ARTICLE_MEDIA = {
+  a16: {img:"assets/observer/a16_lab.jpg", alt:"技术人员在公共实验平台二期实验室调试分析仪器", caption:"公共实验平台二期实验室内，技术人员正在调试分析仪器。该平台预计今年三季度投入试运行。", credit:"本刊记者 摄"},
+  a15: {img:"assets/observer/a15_review.jpg", alt:"澄明医院药物临床试验机构检查现场，医务人员在会议桌旁核对资料", caption:"澄明医院药物临床试验机构第一季度例行检查现场，检查人员正在核对在研项目资料。", credit:"院方供图"},
+  a14: {img:"assets/observer/a14_jobfair.jpg", alt:"2025 年贵阳生物医药产业园春季招聘会现场", caption:"3 月 14 日，春季招聘会在园区综合服务中心大厅举行，求职者与招聘企业现场交流。", credit:"本刊记者 摄"},
+  a13: {img:"assets/observer/a13_archive.jpg", alt:"戴手套的双手翻阅临床试验主文档", caption:"药物临床试验机构档案室内，质量管理人员正在核对试验主文档。", credit:"本刊资料图"},
+  a12: {img:"assets/observer/a12_production.jpg", alt:"黔岭药业口服固体制剂车间操作人员检查压片设备", caption:"黔岭药业口服固体制剂车间，操作人员正在检查压片设备运行情况。", credit:"企业供图"},
+  a11: {img:"assets/observer/a11_monitor.jpg", alt:"冷迹数字科技工程师在监控室查看冷链温湿度数据", caption:"冷迹数字科技工程师在监控值班室查看冷链温湿度监测数据。", credit:"企业供图"},
+  a10: {img:"assets/observer/a10_service.jpg", alt:"园区医疗器械创新服务站工作人员与企业代表交流", caption:"园区医疗器械创新服务站里，工作人员正在为来访企业介绍器械样品与注册服务。", credit:"本刊记者 摄"},
+  a9: {img:"assets/observer/a09_conference.jpg", alt:"2024 年贵阳市药物临床试验质量管理研讨会现场", caption:"12 月 4 日，2024 年贵阳市药物临床试验质量管理研讨会在园区举行。", credit:"本刊记者 摄"},
+  a8: {img:"assets/observer/a08_archive.jpg", alt:"第三方档案库房工作人员在货架前清点档案盒", caption:"第三方档案库房内，工作人员正在对项目档案盒进行清点封存。", credit:"本刊资料图"},
+  a1: {img:"assets/observer/a01_hq.jpg", alt:"衡济生物研发中心外景", caption:"衡济生物研发中心外景。11 月 20 日晚间，公司官网发布终止 HJ-017 Ⅱ期临床研究的公告。", credit:"本刊资料图"},
+  a7: {img:"assets/observer/a07_packaging.jpg", alt:"黔岭药业包装车间工人检查铝塑药板", caption:"黔岭药业固体制剂包装车间，操作人员正在检查刚下线的铝塑药板。", credit:"企业供图"},
+  a2: {img:"assets/observer/a02_followup.jpg", alt:"澄明医院药物临床试验中心随访门诊，研究护士与受试者交谈", caption:"澄明医院药物临床试验中心随访门诊，研究护士为受试者讲解随访安排。", credit:"院方供图"},
+  a3: {img:"assets/observer/a03_construction.jpg", alt:"贵阳高新生物医药产业园公共实验平台二期建设工地", caption:"贵阳高新生物医药产业园公共实验平台二期建设现场。", credit:"本刊记者 摄"},
+  a4: {img:"assets/observer/a04_pharmacy.jpg", alt:"澄明医院试验用药品药房内药师核对药品", caption:"澄明医院药物临床试验机构质量检查中，药师正在核对试验用药品。", credit:"院方供图"},
+  a5: {img:"assets/observer/a05_operating.jpg", alt:"澄明医院手术室内的腹腔镜设备", caption:"澄明医院手术室内，腹腔镜手术设备处于备用状态。", credit:"院方供图"},
+  a6: {img:"assets/observer/a06_roadshow.jpg", alt:"2024 年贵阳生物医药产业投融资对接会路演现场", caption:"3 月 21 日，2024 年贵阳生物医药产业投融资对接会项目路演现场。", credit:"本刊记者 摄"}
+};
 
 const MEMBERS = [
   {id:"m1",name:"贵阳高新生物医药产业园",type:"理事单位",field:"园区运营",join:"2016 年",short:"园区规划面积 2.6 平方公里，聚焦创新药、医疗器械与诊断试剂，配套公共实验平台与中试载体。",profile:"贵阳高新生物医药产业园是贵阳生物医药产业的主要承载区之一，已建成研发办公、标准厂房、中试车间及公共实验平台等载体。园区现有生物医药相关企业 94 家，重点布局创新药、高端制剂、体外诊断、医疗器械和数字医疗方向。",addr:"贵阳国家高新技术产业开发区·生物医药产业园综合服务中心"},
@@ -817,7 +860,9 @@ function typeClass(t){ return t==='理事单位'?'core':(t==='观察员单位'?'
 
 function renderNewsItem(id){
   const a = ARTICLES[id];
-  return `<div class="news-item"><div class="date">${a.date.slice(0,10)}</div><div><h3><span class="cat">[${a.cat[0]}]</span><a href="#/article/${id}" class="open-article" data-id="${id}">${a.title}</a></h3><p>${a.summary}</p></div></div>`;
+  const m = ARTICLE_MEDIA[id] || {};
+  const thumb = m.img ? `<a class="news-thumb open-article" href="#/article/${id}" data-id="${id}" tabindex="-1" aria-hidden="true"><img src="${m.img}" alt="" loading="lazy"></a>` : '<span class="news-thumb"></span>';
+  return `<div class="news-item"><div class="date">${a.date.slice(0,10)}</div>${thumb}<div class="news-main"><h3><span class="cat">[${a.cat[0]}]</span><a href="#/article/${id}" class="open-article" data-id="${id}">${a.title}</a></h3><p>${a.summary}</p></div></div>`;
 }
 function renderHome(){
   const ids = ORDER.filter(id=>id!=='a1').slice(0,8);
@@ -956,6 +1001,8 @@ function openArticle(id){
   $('artTitle').textContent = a.title;
   $('artMeta').textContent = `${a.date} · 作者：${a.author} · 阅读 ${a.reads}`;
   $('artTags').innerHTML = a.cat.map(c=>`<span>${c}</span>`).join('');
+  const m = ARTICLE_MEDIA[id];
+  $('artCover').innerHTML = m ? `<figure class="art-cover"><img src="${m.img}" alt="${m.alt}" loading="eager"><figcaption>${m.caption}<span>${m.credit}</span></figcaption></figure>` : '';
   $('artBody').innerHTML = a.body;
   $('artBody').style.fontSize = '17px';
   document.querySelectorAll('[data-font]').forEach(b=>b.classList.toggle('on', b.dataset.font==='17'));
