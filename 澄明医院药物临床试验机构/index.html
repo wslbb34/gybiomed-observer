@@ -355,12 +355,12 @@ table.g-table tr:nth-child(even) td{background:#fbfdff}
             <tbody>
               <tr><td>顾明远</td><td>主任医师</td><td>麻醉科</td><td>主要研究者（PI）</td></tr>
               <tr><td>贺霖</td><td>主管药师</td><td>临床试验药房</td><td>试验用药品管理</td></tr>
-              <tr><td>周小满</td><td>临床研究协调员（CRC）</td><td>驻澄明医院</td><td>受试者随访、数据录入</td></tr>
+              <tr><td><a href="#" data-staff="zhou.xiaoman" style="color:#1a5c99;text-decoration:underline">周小满</a></td><td>临床研究协调员（CRC）</td><td>驻澄明医院</td><td>受试者随访、数据录入</td></tr>
               <tr><td>吴敏</td><td>护师</td><td>麻醉科恢复室</td><td>研究护士</td></tr>
               <tr><td>李倩</td><td>护士</td><td>麻醉科恢复室</td><td>研究护士</td></tr>
             </tbody>
           </table>
-          <p style="font-size:13px;color:#70828f;margin:0">CRC 由第三方临床研究服务公司派驻，周小满于 2023 年 6 月至 2024 年 10 月在本机构工作。</p>
+          <p style="font-size:13px;color:#70828f;margin:0">CRC 由第三方临床研究服务公司派驻，周小满于 2023 年 6 月至 2024 年 10 月在本机构工作。点击姓名可查看派驻人员备案信息。</p>
         </div>
       </div>
       <div class="card">
@@ -374,6 +374,50 @@ table.g-table tr:nth-child(even) td{background:#fbfdff}
               <tr><td>心血管内科</td><td>周启明</td><td>主任医师</td><td>1 项</td></tr>
             </tbody>
           </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 派驻人员备案信息 -->
+<section id="view-staff" class="hidden">
+  <div class="page alt">
+    <div class="wrap">
+      <div class="crumb"><a data-go="teams">专业组与团队</a> &gt; 派驻人员备案信息</div>
+      <h1 class="page-title">派驻研究人员备案信息</h1>
+      <p class="page-desc">贵阳澄明医院药物临床试验机构 · 麻醉科专业组 · 更新于 2024-11-04</p>
+      <div class="card">
+        <div class="hd">人员基本信息</div>
+        <div class="bd">
+          <table class="info-table">
+            <tbody>
+              <tr><th style="width:170px">姓名</th><td>周小满</td></tr>
+              <tr><th>性别</th><td>女</td></tr>
+              <tr><th>出生日期</th><td>1998-06-12</td></tr>
+              <tr><th>所属单位</th><td>贵阳启衡医药科技服务有限公司（临床研究协调服务商）</td></tr>
+              <tr><th>派驻岗位</th><td>临床研究协调员（CRC）</td></tr>
+              <tr><th>派驻科室</th><td>麻醉科 · 临床试验药房（住院楼 B 座 3 层）</td></tr>
+              <tr><th>院内分机</th><td>6172（已停用）</td></tr>
+              <tr><th>工作邮箱</th><td>zhou.xiaoman@qiheng-cro.example</td></tr>
+              <tr><th>联系 QQ</th><td><span class="mono">3161511710</span>（入职登记的工作联系账号，离职后未注销）</td></tr>
+              <tr><th>个人主页</th><td><a href="../夜班笔记/" target="_blank">未归档 · 夜班笔记</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="hd">派驻与交接记录</div>
+        <div class="bd">
+          <table class="info-table">
+            <tbody>
+              <tr><th style="width:170px">派驻项目</th><td>HJ-017-II-2023（腹腔镜手术后中重度疼痛 Ⅱ 期临床研究）</td></tr>
+              <tr><th>在本机构工作时间</th><td>2023-06-01 至 2024-10-31</td></tr>
+              <tr><th>离职交接</th><td>2024-10-31 完成；工牌、机构门禁卡已交回</td></tr>
+              <tr><th>账号备注</th><td>工作 QQ 用于受试者随访预约与提醒；离职后未办理注销。</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:12.5px;color:#70828f;margin:14px 0 0">备注：周小满系第三方临床研究服务公司派驻人员，非本院职工。本页信息由机构办公室依据《派驻研究人员登记表》整理。</p>
         </div>
       </div>
     </div>
@@ -422,7 +466,7 @@ const NOTICES = {
   nt5: {date:"2024-11-21", title:"关于 HJ-017 Ⅱ期临床研究终止后的资料归档通知", body:`<p class="noindent">麻醉科专业组：</p><p>根据申办者贵阳衡济生物科技有限公司来函，HJ-017 Ⅱ期临床研究（HJ-017-II-2023）已终止。请项目组按照机构档案管理要求，于 2024 年 12 月 15 日前完成纸质资料交接及电子数据备份。</p><p>已入组受试者的后续医疗照护按临床常规进行。</p><p style="text-align:right">药物临床试验机构办公室<br>2024 年 11 月 21 日</p>`}
 };
 const ORDER = ["nt5","nt2","nt3","nt1","nt4"];
-const VIEWS = ["home","about","projects","recruit","news","teams","contact"];
+const VIEWS = ["home","about","projects","recruit","news","teams","staff","contact"];
 function go(view){
   VIEWS.forEach(v=>document.getElementById('view-'+v).classList.toggle('hidden', v!==view));
   document.querySelectorAll('#mainNav a').forEach(a=>a.classList.toggle('active', a.dataset.go===view));
@@ -462,7 +506,7 @@ function openProject(id){
   document.getElementById('projectDetail').classList.remove('hidden');
   let html = `<h1 style="font-size:24px;line-height:1.5;color:#153b61;margin:0 0 10px">${p.title}</h1><div style="margin-bottom:20px">${p.tag}</div>`;
   html += `<table class="info-table">` + p.info.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('') + `</table>`;
-  html += `<h3 style="font-size:18px;color:#17436d;margin:24px 0 10px">研究团队</h3><table class="g-table"><thead><tr><th>姓名</th><th>项目角色</th><th>所在单位 / 科室</th></tr></thead><tbody>` + p.team.map(t=>`<tr><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td></tr>`).join('') + `</tbody></table>`;
+  html += `<h3 style="font-size:18px;color:#17436d;margin:24px 0 10px">研究团队</h3><table class="g-table"><thead><tr><th>姓名</th><th>项目角色</th><th>所在单位 / 科室</th></tr></thead><tbody>` + p.team.map(t=>`<tr><td>${t[0]==='周小满'?'<a href="#" data-staff="zhou.xiaoman" style="color:#1a5c99;text-decoration:underline">周小满</a>':t[0]}</td><td>${t[1]}</td><td>${t[2]}</td></tr>`).join('') + `</tbody></table>`;
   html += `<div class="article-body" style="margin-top:20px">${p.body}</div>`;
   document.getElementById('projectDetailBody').innerHTML = html;
   window.scrollTo(0,0);
@@ -484,6 +528,7 @@ function openNotice(id){
 }
 document.addEventListener('click', e=>{
   const g=e.target.closest('[data-go]'); if(g){ e.preventDefault(); const oid=g.dataset.openNotice; go(g.dataset.go); if(oid) openNotice(oid); return; }
+  const st=e.target.closest('[data-staff]'); if(st){ e.preventDefault(); go('staff'); return; }
   const p=e.target.closest('.open-project'); if(p){ e.preventDefault(); openProject(p.dataset.id); return; }
   if(e.target.closest('#backProjects')){ e.preventDefault(); go('projects'); return; }
   const n=e.target.closest('.open-notice'); if(n){ e.preventDefault(); openNotice(n.dataset.id); return; }
