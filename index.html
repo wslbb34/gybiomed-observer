@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1280">
 <title>贵阳生物医药行业观察</title>
+<meta name="description" content="贵阳生物医药行业观察是贵阳生物医药产业促进会主办的行业信息服务平台，发布本地生物医药、医疗器械、临床试验及产业园区动态。">
 <style>
 :root{--green:#0e5a4a;--green2:#0a4438;--ink:#1d2522;--muted:#6f7773;--line:#dfe5e2;--bg:#f4f6f5;--paper:#fff;--gold:#9b7a3f}
 *{box-sizing:border-box}
@@ -15,6 +16,7 @@ a:hover{color:var(--green)}
 .topbar{background:#eef2f0;border-bottom:1px solid var(--line);font-size:12px;color:#68716d;height:34px;line-height:34px}
 .topbar-inner{display:flex;justify-content:space-between;align-items:center}
 .topbar a{margin:0 6px}
+.issue-date{margin-left:12px;color:#7d8984}
 .masthead{display:flex;align-items:center;justify-content:space-between;padding:26px 0 22px;background:#fff}
 .brand{display:flex;align-items:center;gap:14px}
 .logo-mark{width:54px;height:54px;border:2px solid var(--green);color:var(--green);display:flex;align-items:center;justify-content:center;font-family:"SimSun",serif;font-size:30px;font-weight:700;letter-spacing:0}
@@ -54,14 +56,25 @@ a:hover{color:var(--green)}
 .member{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dotted #e3e8e5;font-size:13px}
 .member:last-child{border-bottom:0}
 .member small{color:#8a938f;font-size:11px}
+.member.clickable{cursor:pointer}
+.member.clickable:hover span:first-child{color:var(--green)}
 .about-mini p{margin:0 0 8px;color:#5f6965;font-size:13px;line-height:1.8}
 .about-mini a{color:var(--green);text-decoration:underline}
+.side-btn{display:block;width:100%;text-align:center;border:1px solid var(--green);background:#fff;color:var(--green);font-family:inherit;font-size:13px;padding:8px 0;margin-top:10px;cursor:pointer}
+.side-btn:hover{background:var(--green);color:#fff}
+.side-note{font-size:12px;color:#8a938f;line-height:1.75;margin:8px 0 0}
+.side-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.side-tags button{border:1px solid #dbe3df;background:#f9fbfa;color:#56645e;font-family:inherit;font-size:12px;padding:3px 8px;cursor:pointer}
+.side-tags button:hover{border-color:var(--green);color:var(--green)}
 .article-head{padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:24px}
 .article-head h1{font-family:"SimSun","Songti SC",serif;font-size:32px;line-height:1.4;margin:0 0 12px}
 .article-body{font-family:"Songti SC","SimSun",serif;font-size:17px;line-height:2.0;color:#222b27}
 .article-body p{margin:0 0 18px;text-indent:2em}
 .article-body p.noindent{text-indent:0}
 .article-body .lead{font-size:18px;color:#30403a}
+.article-body h3{font-family:"Microsoft YaHei",sans-serif;font-size:18px;margin:26px 0 10px;color:#1f2b26}
+.article-body ul{margin:0 0 18px 1.4em;padding:0}
+.article-body li{margin-bottom:6px}
 .quote{border-left:3px solid #b8c9c1;padding:6px 0 6px 18px;margin:22px 0;color:#43534c;font-family:"Microsoft YaHei",sans-serif;font-size:14px;line-height:1.85}
 .source-note{font-family:"Microsoft YaHei",sans-serif;font-size:12px;color:#8b948f;margin-top:26px;padding-top:14px;border-top:1px solid var(--line)}
 .related{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-family:"Microsoft YaHei",sans-serif}
@@ -74,17 +87,158 @@ a:hover{color:var(--green)}
 .footer .wrap{display:flex;justify-content:space-between;align-items:flex-start;gap:40px}
 .footer a{color:#d6e5df;margin-right:14px}
 .footer .fine{color:#86a59a;max-width:560px}
+.footer .foot-meta{color:#7f9b90;margin-top:4px}
 .hidden{display:none!important}
 .modal-mask{position:fixed;inset:0;background:rgba(8,22,18,.55);display:none;align-items:center;justify-content:center;z-index:50}
 .modal-mask.show{display:flex}
 .modal{background:#fff;width:640px;max-height:76vh;overflow:auto;padding:26px 30px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.modal.wide{width:700px}
 .modal h3{margin:0 0 12px;font-family:"SimSun",serif;font-size:22px;color:var(--green2)}
 .modal p{font-size:13px;color:#55615c;line-height:1.85;margin:0 0 8px}
 .modal .close{float:right;cursor:pointer;color:#8d9893;font-size:20px;line-height:1}
-.section-title{font-family:"SimSun",serif;font-size:24px;margin:0 0 18px;padding-bottom:10px;border-bottom:2px solid var(--green);color:var(--green2)}
+.section-title{font-family:"SimSun",serif;font-size:24px;margin:0 0 12px;padding-bottom:10px;border-bottom:2px solid var(--green);color:var(--green2)}
+.section-intro{font-size:13px;color:#6c7872;line-height:1.85;margin:0 0 18px}
 .empty{padding:40px 0;color:#8b948f;text-align:center}
 .desk-gate{display:none}
 @media (max-width:900px){.desk-gate{display:flex;position:fixed;inset:0;background:#fff;z-index:999;align-items:center;justify-content:center;font:15px/1.8 "Microsoft YaHei",sans-serif;color:#333;padding:30px;text-align:center}}
+
+/* ---------- 新增：列表与详情组件 ---------- */
+.home-section-hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);margin:18px 0 2px;padding-bottom:8px}
+.home-section-hd h2{margin:0;font-family:"SimSun",serif;font-size:20px;color:var(--green2);letter-spacing:1px}
+.more-link{font-size:13px;color:var(--green)}
+.more-link:hover{text-decoration:underline}
+.filter-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{border:1px solid #d6dfdb;background:#fff;color:#51605a;font-family:inherit;font-size:12px;padding:5px 12px;cursor:pointer}
+.chip:hover{border-color:var(--green);color:var(--green)}
+.chip.active{background:var(--green);border-color:var(--green);color:#fff}
+.list-foot{font-size:12px;color:#8b948f;padding-top:14px;text-align:right}
+.article-tags{margin-bottom:10px}
+.article-tags span{display:inline-block;background:#e9f1ee;color:var(--green);font-size:12px;padding:2px 8px;margin-right:6px;letter-spacing:1px}
+.art-tools{font-size:12px;color:#8a938f;margin-top:8px}
+.art-tools button{border:0;background:transparent;font-family:inherit;font-size:12px;color:#65726c;cursor:pointer;padding:0 4px}
+.art-tools button.on{color:var(--green);font-weight:700}
+.related .rel-title{font-size:13px;color:#5a6661;margin:0 0 8px}
+
+/* 会员名录 */
+.member-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 18px}
+.member-stat{border:1px solid var(--line);background:#f8faf9;padding:12px 14px}
+.member-stat b{display:block;font-family:"SimSun",serif;font-size:24px;line-height:1.2;color:var(--green2)}
+.member-stat span{font-size:12px;color:#7a8781}
+.member-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.member-tools input{flex:1;height:34px;border:1px solid #cfd8d4;padding:0 10px;font-family:inherit;font-size:13px;outline:none}
+.member-tools input:focus{border-color:var(--green)}
+.member-tools button{border:1px solid var(--green);background:var(--green);color:#fff;font-family:inherit;font-size:13px;padding:0 16px;height:34px;cursor:pointer}
+.member-tools button:hover{background:var(--green2)}
+.member-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.member-card{border:1px solid var(--line);padding:14px 14px 12px;background:#fff;cursor:pointer;transition:border-color .15s,box-shadow .15s;min-height:176px;display:flex;flex-direction:column}
+.member-card:hover{border-color:#a9c4ba;box-shadow:0 3px 12px rgba(14,90,74,.08)}
+.member-head{display:flex;gap:11px;align-items:flex-start}
+.member-logo{flex:0 0 42px;height:42px;border:1px solid #cfdad5;display:flex;align-items:center;justify-content:center;font-family:"SimSun",serif;font-size:16px;color:var(--green2);background:#f0f5f3;letter-spacing:1px}
+.member-card h3{margin:0 0 4px;font-size:15px;line-height:1.45;font-weight:600}
+.member-badge{display:inline-block;font-size:11px;line-height:1.6;padding:0 6px;background:#eef4f1;color:#3d6658;margin-right:5px}
+.member-badge.core{background:#f6efe0;color:#86642b}
+.member-badge.obs{background:#eef2f6;color:#526a80}
+.member-field{font-size:12px;color:#73807a}
+.member-desc{margin:10px 0 8px;font-size:12.5px;line-height:1.7;color:#5d6964;flex:1}
+.member-more{font-size:12px;color:var(--green)}
+.member-note{font-size:12px;color:#8b948f;line-height:1.8;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.member-avatar{width:52px;height:52px;border:1px solid #cfdad5;background:#f0f5f3;display:inline-flex;align-items:center;justify-content:center;font-family:"SimSun",serif;font-size:20px;color:var(--green2);float:left;margin:0 14px 6px 0}
+.member-modal-meta{font-size:12px;color:#7c8882;line-height:1.9;margin:0 0 12px}
+.member-modal-meta b{color:#3f4d47;font-weight:600}
+.member-modal-text{clear:both;font-size:13px;color:#4f5c56;line-height:1.9}
+
+/* 政策转载 */
+.policy-note{background:#f6f8f7;border:1px solid var(--line);border-left:3px solid var(--gold);padding:10px 14px;font-size:12.5px;color:#65726c;line-height:1.8;margin:0 0 16px}
+.policy-item{display:grid;grid-template-columns:88px 1fr;gap:16px;padding:16px 0;border-bottom:1px dashed #e2e7e4}
+.policy-date{font-size:12px;color:#8e9792;padding-top:4px}
+.policy-tag{display:inline-block;font-size:11px;padding:1px 7px;background:#eef4f1;color:#3e6657;margin-right:6px;letter-spacing:.5px}
+.policy-item h3{margin:5px 0 5px;font-size:16px;line-height:1.55;font-weight:600}
+.policy-item h3 button{border:0;background:transparent;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.policy-item h3 button:hover{color:var(--green)}
+.policy-item p{margin:0 0 6px;font-size:13px;color:#69756f;line-height:1.75}
+.policy-src{font-size:11.5px;color:#919b96}
+.policy-body p{font-size:13.5px;color:#4e5b55;line-height:1.95;margin:0 0 11px}
+.policy-body .pol-meta{font-size:12px;color:#85908b;margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid #e6ebe8}
+
+/* 园区招商 */
+.park-hero{background:linear-gradient(120deg,#0b4438 0%,#126452 62%,#1c7863 100%);color:#fff;padding:26px 28px;display:grid;grid-template-columns:1fr 286px;gap:24px;margin-bottom:24px;position:relative;overflow:hidden}
+.park-hero:after{content:"";position:absolute;right:-60px;top:-70px;width:250px;height:250px;border:1px solid rgba(255,255,255,.14);border-radius:50%}
+.park-hero:before{content:"";position:absolute;right:30px;bottom:-110px;width:220px;height:220px;border:1px solid rgba(255,255,255,.1);border-radius:50%}
+.park-hero-copy{position:relative;z-index:1}
+.park-hero .eyebrow{font-size:11px;letter-spacing:2px;color:#a9d2c5}
+.park-hero h3{font-family:"SimSun",serif;font-size:25px;letter-spacing:1px;margin:8px 0 8px;font-weight:700}
+.park-hero p{font-size:13px;line-height:1.85;color:#d4e7e0;margin:0 0 16px;max-width:440px}
+.hero-btn{display:inline-block;border:1px solid #e9d5a9;color:#1a463b;background:#e9d5a9;font-family:inherit;font-size:13px;padding:7px 16px;margin-right:8px;cursor:pointer}
+.hero-btn.ghost{background:transparent;color:#e5f0ec;border-color:rgba(229,240,236,.55)}
+.hero-btn:hover{opacity:.9;background:#f1dfb8;color:#163c32}
+.hero-btn.ghost:hover{background:rgba(255,255,255,.12);color:#fff}
+.park-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1}
+.park-stat{border:1px solid rgba(207,232,224,.26);background:rgba(255,255,255,.06);padding:10px 12px}
+.park-stat b{display:block;font-family:"SimSun",serif;font-size:23px;line-height:1.25;color:#f1ddb3}
+.park-stat span{font-size:11.5px;color:#bdd8cf}
+.park-section{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}
+.park-section:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.park-section h3{font-family:"SimSun",serif;font-size:19px;color:var(--green2);margin:0 0 10px;letter-spacing:.5px}
+.park-section p{font-size:13.5px;color:#56635d;line-height:1.9;margin:0 0 12px}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.info-card{border:1px solid var(--line);background:#f9fbfa;padding:12px 14px}
+.info-card h4{margin:0 0 6px;font-size:13px;color:var(--green2)}
+.info-card p{font-size:12px;line-height:1.75;color:#65726c;margin:0}
+.carrier-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0 6px}
+.carrier-table th{background:#f1f5f3;color:#3d4c46;font-weight:600;text-align:left;padding:9px 10px;border:1px solid #e0e7e3}
+.carrier-table td{padding:9px 10px;border:1px solid #e0e7e3;color:#4f5c56;vertical-align:top}
+.carrier-table td strong{color:#26332d}
+.status-ok{color:#1b7057;font-weight:600}
+.status-few{color:#8b6a2f;font-weight:600}
+.status-full{color:#8a938f}
+.steps{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.steps li{border-top:2px solid var(--green);background:#f7faf8;padding:10px 10px 11px;font-size:12px;line-height:1.65;color:#53605a}
+.steps li b{display:block;color:var(--green2);font-size:19px;font-family:"SimSun",serif;margin-bottom:3px;line-height:1.2}
+.steps li span{display:block;color:#2c3b34;font-size:12.5px;font-weight:600;margin-bottom:3px}
+.park-cta{border:1px solid #d9e4df;background:#f5f9f7;padding:16px 18px;margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.park-cta strong{display:block;font-family:"SimSun",serif;font-size:18px;color:var(--green2);margin-bottom:4px}
+.park-cta p{margin:0;font-size:12.5px;color:#65726c;line-height:1.75}
+
+/* 关于本刊 */
+.about-lead{font-family:"Songti SC","SimSun",serif;font-size:17px;line-height:2;color:#28342e;border-left:3px solid var(--green);padding:2px 0 2px 16px;margin:0 0 20px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 18px}
+.about-card{border:1px solid var(--line);padding:14px 16px;background:#fbfcfc}
+.about-card h4{margin:0 0 6px;font-size:14px;color:var(--green2)}
+.about-card p{margin:0;font-size:12.5px;line-height:1.8;color:#5d6a64}
+.about-subtitle{font-family:"SimSun",serif;font-size:19px;color:var(--green2);margin:22px 0 8px;padding-left:9px;border-left:3px solid var(--green);line-height:1.35}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 18px}
+.team-card{border:1px solid var(--line);padding:12px 13px;display:flex;gap:11px;align-items:flex-start}
+.team-avatar{flex:0 0 38px;height:38px;border-radius:50%;background:#e7f0ec;border:1px solid #c8d9d2;color:var(--green2);font-family:"SimSun",serif;font-size:16px;display:flex;align-items:center;justify-content:center}
+.team-card b{display:block;font-size:13.5px;line-height:1.5}
+.team-card span{display:block;font-size:12px;color:#7f8b85}
+.team-card small{display:block;font-size:11.5px;color:#8d9792;line-height:1.65;margin-top:3px}
+.pub-table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0 16px}
+.pub-table th{width:112px;text-align:left;background:#f7faf8;color:#40504a;font-weight:600;padding:8px 10px;border:1px solid #e2e8e5}
+.pub-table td{padding:8px 10px;border:1px solid #e2e8e5;color:#56635d}
+.notice-box{border:1px solid #e6dfd0;background:#fcfaf6;padding:12px 14px;font-size:12px;color:#6f685a;line-height:1.85;margin-top:14px}
+.notice-box b{color:#6d552a}
+
+/* 搜索 */
+.search-summary{font-size:13px;color:#63706a;margin:0 0 16px}
+.search-group{margin:0 0 22px}
+.search-group h3{font-family:"SimSun",serif;font-size:17px;color:var(--green2);margin:0 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.search-hit{display:block;width:100%;text-align:left;border:0;border-bottom:1px dashed #e3e8e5;background:transparent;padding:10px 0;cursor:pointer;font-family:inherit}
+.search-hit:last-child{border-bottom:0}
+.search-hit strong{display:block;font-size:14px;color:#26332d;font-weight:600;line-height:1.6}
+.search-hit:hover strong{color:var(--green)}
+.search-hit span{font-size:12px;color:#7b8781;line-height:1.7}
+.search-hit em{font-style:normal;color:var(--gold);font-size:11.5px;margin-right:6px}
+
+/* 表单弹窗 */
+.form-row{margin:0 0 10px}
+.form-row label{display:block;font-size:12px;color:#5e6b65;margin-bottom:4px}
+.form-row input,.form-row select,.form-row textarea{width:100%;border:1px solid #cfd8d4;padding:7px 9px;font-family:inherit;font-size:13px;outline:none;background:#fff}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{border-color:var(--green)}
+.form-row textarea{height:74px;resize:vertical}
+.form-tip{font-size:11.5px;color:#8d9893;line-height:1.7;margin:8px 0 10px}
+.btn-primary{border:1px solid var(--green);background:var(--green);color:#fff;font-family:inherit;font-size:13px;padding:8px 20px;cursor:pointer}
+.btn-primary:hover{background:var(--green2)}
+.form-success{border:1px solid #c9ddd5;background:#f3f9f6;padding:16px 16px;font-size:13px;color:#3f5b50;line-height:1.9}
 </style>
 </head>
 <body>
@@ -93,7 +247,7 @@ a:hover{color:var(--green)}
 <div class="topbar">
   <div class="wrap topbar-inner">
     <span>贵阳生物医药产业促进会 · 行业信息服务平台</span>
-    <span class="top-links"><a href="#" data-modal="about">关于我们</a><a href="#" data-modal="contact">联系方式</a><span id="today"></span></span>
+    <span class="top-links"><a href="#/about">关于本刊</a><a href="mailto:editor@gbio.duckdns.org">投稿邮箱</a><a href="#" data-modal="contact">联系方式</a><span class="issue-date">2025-04-18 星期五 · 第 46 期</span></span>
   </div>
 </div>
 
@@ -106,85 +260,216 @@ a:hover{color:var(--green)}
     </div>
   </div>
   <div class="searchbox">
-    <input id="searchInput" type="text" placeholder="搜索文章、企业、项目">
+    <input id="searchInput" type="text" placeholder="搜索文章、会员单位、政策">
     <button id="searchBtn">搜索</button>
   </div>
 </div>
 
 <nav class="mainnav">
   <div class="wrap">
-    <a href="#" class="active" data-nav="home">首页</a>
-    <a href="#" data-nav="home">产业动态</a>
-    <a href="#" data-nav="home">会员名录</a>
-    <a href="#" data-modal="policy">政策转载</a>
-    <a href="#" data-modal="policy">园区招商</a>
-    <a href="#" data-modal="about">关于本刊</a>
+    <a href="#/" data-route="home" class="active">首页</a>
+    <a href="#/news" data-route="news">产业动态</a>
+    <a href="#/members" data-route="members">会员名录</a>
+    <a href="#/policy" data-route="policy">政策转载</a>
+    <a href="#/park" data-route="park">园区招商</a>
+    <a href="#/about" data-route="about">关于本刊</a>
   </div>
 </nav>
 
 <main class="wrap layout">
-  <section class="content">
-    <div id="homeView">
+  <section class="content" id="mainContent">
+
+    <!-- 首页 -->
+    <div id="homeView" class="view">
       <div class="breadcrumb">首页 &gt; 产业动态</div>
       <div class="headline-card">
         <span class="tag">深度</span><span class="tag">临床研究</span>
-        <h2><a href="#" class="open-article" data-id="a1">衡济生物终止 HJ-017 Ⅱ期临床：称系“整体研发布局调整”</a></h2>
+        <h2><a href="#/article/a1" class="open-article" data-id="a1">衡济生物终止 HJ-017 Ⅱ期临床：称系“整体研发布局调整”</a></h2>
         <p class="meta">2024-11-22 09:14 · 作者：陈默 · 阅读 4,182</p>
         <p class="excerpt">从 10 月宣布完成全部受试者随访，到 11 月悄然终止，前后不足六周。对于一款曾被公司列为重点管线的术后镇痛新药，衡济生物给出的理由只有八个字：整体研发布局调整。</p>
       </div>
+      <div class="home-section-hd">
+        <h2>最新动态</h2>
+        <a class="more-link" href="#/news">查看全部 <span id="totalArticles">16</span> 篇 →</a>
+      </div>
+      <div class="news-list" id="homeNewsList"></div>
+    </div>
+
+    <!-- 产业动态 -->
+    <div id="newsView" class="view hidden">
+      <div class="breadcrumb"><a href="#/">首页</a> &gt; 产业动态</div>
+      <h2 class="section-title">产业动态</h2>
+      <p class="section-intro">追踪贵阳及贵州生物医药、医疗器械、临床试验、产业园区一线动态。本栏目设深度、企业动态、机构动态、园区动态、行业活动、政策观察等分类。</p>
+      <div class="filter-bar" id="newsFilters"></div>
       <div class="news-list" id="newsList"></div>
       <div class="empty hidden" id="emptySearch">没有找到相关结果</div>
+      <div class="list-foot" id="newsCount"></div>
     </div>
 
-    <div id="articleView" class="hidden">
-      <a class="back-link" id="backHome">← 返回列表</a>
+    <!-- 文章详情 -->
+    <div id="articleView" class="view hidden">
+      <a class="back-link" id="backNews" href="#/news">← 返回产业动态</a>
       <div class="article-head">
+        <div class="article-tags" id="artTags"></div>
         <h1 id="artTitle"></h1>
         <p class="meta" id="artMeta"></p>
+        <div class="art-tools">字号：<button type="button" data-font="15">小</button><button type="button" data-font="17" class="on">中</button><button type="button" data-font="19">大</button></div>
       </div>
       <div class="article-body" id="artBody"></div>
+      <div class="related" id="artRelated"></div>
     </div>
 
-    <div id="aboutView" class="hidden">
-      <a class="back-link back-home">← 返回首页</a>
-      <h2 class="section-title">关于本刊</h2>
-      <div class="article-body">
-        <p class="noindent">《贵阳生物医药行业观察》是贵阳生物医药产业促进会主办的行业信息服务平台，主要发布本地生物医药、医疗器械、临床试验及产业园区相关动态。</p>
-        <p class="noindent">本刊所载内容仅供行业交流参考，不构成投资建议或医疗建议。</p>
-        <p class="noindent">编辑部邮箱：editor@gbio.duckdns.org</p>
+    <!-- 会员名录 -->
+    <div id="membersView" class="view hidden">
+      <div class="breadcrumb"><a href="#/">首页</a> &gt; 会员名录</div>
+      <h2 class="section-title">会员名录</h2>
+      <p class="section-intro">贵阳生物医药产业促进会会员单位覆盖创新药、化学制药、中药、医疗器械、体外诊断、临床试验服务及产业配套等领域。名录信息由会员单位提供，按会员类别编排。</p>
+      <div class="member-stats">
+        <div class="member-stat"><b id="msTotal">18</b><span>会员单位总数</span></div>
+        <div class="member-stat"><b id="msCore">4</b><span>理事单位</span></div>
+        <div class="member-stat"><b id="msMember">10</b><span>会员单位</span></div>
+        <div class="member-stat"><b id="msObs">4</b><span>观察员单位</span></div>
+      </div>
+      <div class="member-tools">
+        <input id="memberSearch" type="text" placeholder="在本栏目内搜索单位名称、领域或简介">
+        <button type="button" data-modal="join">申请入会</button>
+      </div>
+      <div class="filter-bar" id="memberFilters"></div>
+      <div class="member-grid" id="memberGrid"></div>
+      <div class="empty hidden" id="memberEmpty">没有符合条件的会员单位</div>
+      <div class="member-note">注：本名录用于会员信息展示，不构成对企业产品、资质或经营状况的证明。会员信息如有变更，请发送邮件至 member@gbio.duckdns.org 更正。</div>
+    </div>
+
+    <!-- 政策转载 -->
+    <div id="policyView" class="view hidden">
+      <div class="breadcrumb"><a href="#/">首页</a> &gt; 政策转载</div>
+      <h2 class="section-title">政策转载</h2>
+      <p class="section-intro">关注药品审评审批、药物临床试验、医疗器械注册、医保准入与产业园区相关政策，为会员单位提供政策信息索引。</p>
+      <div class="policy-note">栏目说明：本栏目内容由《贵阳生物医药行业观察》政策研究组根据公开政策文件整理摘编，仅作信息参考，不构成法律、合规或投资意见。具体条款、适用条件及申报要求请以主管部门正式发布的文件为准。</div>
+      <div class="filter-bar" id="policyFilters"></div>
+      <div class="policy-list" id="policyList"></div>
+      <div class="empty hidden" id="policyEmpty">暂无该类政策信息</div>
+      <div class="list-foot" id="policyCount"></div>
+    </div>
+
+    <!-- 园区招商 -->
+    <div id="parkView" class="view hidden">
+      <div class="breadcrumb"><a href="#/">首页</a> &gt; 园区招商</div>
+      <h2 class="section-title">园区招商</h2>
+      <div class="park-hero">
+        <div class="park-hero-copy">
+          <span class="eyebrow">GUIYANG BIOMEDICAL PARK · 招商合作</span>
+          <h3>贵阳高新生物医药产业园</h3>
+          <p>聚焦创新药、高端制剂、医疗器械与体外诊断，提供研发办公、中试车间、标准厂房和公共实验平台等专业载体，服务生物医药企业全周期成长。</p>
+          <a class="hero-btn" href="mailto:park@gbio.duckdns.org">park@gbio.duckdns.org</a>
+          <button type="button" class="hero-btn ghost" data-modal="parkForm">预约看园 / 意向登记</button>
+        </div>
+        <div class="park-stats">
+          <div class="park-stat"><b>2.6<small style="font-size:12px;font-weight:400"> 平方公里</small></b><span>园区规划面积</span></div>
+          <div class="park-stat"><b>18<small style="font-size:12px;font-weight:400"> 万㎡</small></b><span>专业产业载体</span></div>
+          <div class="park-stat"><b>94<small style="font-size:12px;font-weight:400"> 家</small></b><span>入驻生物医药企业</span></div>
+          <div class="park-stat"><b>6<small style="font-size:12px;font-weight:400"> 个</small></b><span>公共服务平台</span></div>
+        </div>
+      </div>
+
+      <div class="park-section">
+        <h3>园区概况</h3>
+        <p>贵阳高新生物医药产业园位于贵阳国家高新技术产业开发区，是贵阳生物医药产业的主要承载区之一。园区按照“研发孵化—中试放大—规模化生产—配套服务”的功能布局，已建成研发办公楼、标准厂房、医疗器械加速器、公共实验平台及企业服务中心等载体，初步形成创新药、化学制药、中药、医疗器械、体外诊断和数字医疗协同发展的产业生态。</p>
+        <div class="info-grid">
+          <div class="info-card"><h4>区位交通</h4><p>距贵阳北站约 12 公里，距龙洞堡国际机场约 26 公里；园区设人才公寓、员工餐厅、会议中心和通勤接驳车。</p></div>
+          <div class="info-card"><h4>公共平台</h4><p>公共实验平台一期已投用，二期规划药代动力学实验室、生物样本库、微生物限度检查室和中试洁净车间，预计 2025 年三季度试运行。</p></div>
+          <div class="info-card"><h4>产业服务</h4><p>提供注册申报辅导、医疗器械创新服务、投融资对接、人才招聘、政策申报及检验检测资源协调等园区企业服务。</p></div>
+        </div>
+      </div>
+
+      <div class="park-section">
+        <h3>可招商载体</h3>
+        <table class="carrier-table">
+          <thead><tr><th>载体名称</th><th>建筑面积</th><th>层高</th><th>适合方向</th><th>状态</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A1 研发办公楼</strong></td><td>1.8 万㎡</td><td>4.5 m</td><td>研发办公 / 企业总部</td><td class="status-ok">可租</td></tr>
+            <tr><td><strong>A2 标准厂房</strong></td><td>2.4 万㎡</td><td>6.0 m</td><td>制剂 / 医疗器械生产</td><td class="status-few">少量可租</td></tr>
+            <tr><td><strong>B1 医疗器械加速器</strong></td><td>3.6 万㎡</td><td>6.0 m</td><td>二、三类医疗器械</td><td class="status-ok">可租</td></tr>
+            <tr><td><strong>C1 中试洁净车间</strong></td><td>1.2 万㎡</td><td>—</td><td>小试 / 中试生产</td><td class="status-full">已满租</td></tr>
+            <tr><td><strong>D1 企业独栋</strong></td><td>2,800 ㎡ / 栋</td><td>4.2 m</td><td>研发总部 / 创新企业</td><td class="status-ok">可租</td></tr>
+            <tr><td><strong>公共实验平台二期</strong></td><td>1.8 万㎡</td><td>—</td><td>共享实验室 / 样本库</td><td class="status-few">2025 Q3 试运行</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="park-section">
+        <h3>入驻流程</h3>
+        <ol class="steps">
+          <li><b>01</b><span>提交意向</span>邮件或在线登记企业及需求信息，1–3 个工作日内反馈。</li>
+          <li><b>02</b><span>实地考察</span>园区招商人员陪同看载体，对接工艺与配套条件。</li>
+          <li><b>03</b><span>项目评估</span>结合企业阶段、环保及安全要求进行落地方案评估。</li>
+          <li><b>04</b><span>签约入驻</span>确定租赁或合作方式，签署入驻协议并缴纳相关费用。</li>
+          <li><b>05</b><span>交付开办</span>办理工商、环评、消防等手续，办理载体交付与入驻。</li>
+        </ol>
+      </div>
+
+      <div class="park-cta">
+        <div><strong>招商咨询</strong><p>邮箱：park@gbio.duckdns.org<br>工作时间：工作日 09:00–17:30 · 招商服务部</p></div>
+        <button type="button" class="btn-primary" data-modal="parkForm">预约看园 / 意向登记</button>
       </div>
     </div>
+
+    <!-- 关于本刊 -->
+    <div id="aboutView" class="view hidden">
+      <div class="breadcrumb"><a href="#/">首页</a> &gt; 关于本刊</div>
+      <h2 class="section-title">关于本刊</h2>
+      <p class="about-lead">《贵阳生物医药行业观察》由贵阳生物医药产业促进会主办，是面向本地生物医药、医疗器械、药物临床试验及产业园区领域的行业信息服务平台。</p>
+      <p style="font-size:13.5px;color:#56635d;line-height:1.95;margin:0 0 16px">本刊创刊于 2016 年，编辑部设于贵阳国家高新技术产业开发区生物医药产业园综合服务中心。栏目覆盖产业动态、会员名录、政策转载与园区招商，读者主要包括会员单位管理者、研发与临床运营人员、医疗机构研究者、园区招商及行业服务机构。本刊坚持客观、专业、服务产业的办刊方向，所载内容仅供行业交流参考，不构成投资建议或医疗建议。</p>
+
+      <h3 class="about-subtitle">本刊栏目</h3>
+      <div class="about-grid">
+        <div class="about-card"><h4>产业动态</h4><p>报道本地企业、医疗机构与产业园区动态，关注创新药研发、临床试验、审评审批及产业化进展。</p></div>
+        <div class="about-card"><h4>会员名录</h4><p>展示促进会会员单位基本情况与业务方向，促进会员之间的信息互通与产业协作。</p></div>
+        <div class="about-card"><h4>政策转载</h4><p>由政策研究组摘编公开政策文件要点，为会员单位提供政策检索与合规参考。</p></div>
+        <div class="about-card"><h4>园区招商</h4><p>发布贵阳高新生物医药产业园载体信息、园区服务与入驻流程，服务企业落地发展。</p></div>
+      </div>
+
+      <h3 class="about-subtitle">编辑部</h3>
+      <div class="team-grid">
+        <div class="team-card"><div class="team-avatar">陈</div><div><b>陈默</b><span>执行主编</span><small>负责选题策划、深度报道与终审</small></div></div>
+        <div class="team-card"><div class="team-avatar">周</div><div><b>周岚</b><span>采访编辑</span><small>关注产业园区、企业动态与投融资</small></div></div>
+        <div class="team-card"><div class="team-avatar">罗</div><div><b>罗嘉</b><span>采访编辑</span><small>关注临床试验、医疗机构与器械监管</small></div></div>
+        <div class="team-card"><div class="team-avatar">田</div><div><b>田禾</b><span>美术与版式</span><small>负责版式设计与新媒体呈现</small></div></div>
+        <div class="team-card"><div class="team-avatar">研</div><div><b>政策研究组</b><span>政策编辑</span><small>负责政策文件摘编与信息核查</small></div></div>
+        <div class="team-card"><div class="team-avatar">王</div><div><b>王宁</b><span>会员服务</span><small>负责会员联络、来稿登记与发行</small></div></div>
+      </div>
+
+      <h3 class="about-subtitle">出版信息</h3>
+      <table class="pub-table">
+        <tr><th>主办单位</th><td>贵阳生物医药产业促进会</td></tr>
+        <tr><th>承办部门</th><td>行业观察编辑部</td></tr>
+        <tr><th>创刊时间</th><td>2016 年 5 月</td></tr>
+        <tr><th>出版周期</th><td>工作日更新（法定节假日除外）</td></tr>
+        <tr><th>发行范围</th><td>会员单位、医疗机构、产业园区及行业读者</td></tr>
+        <tr><th>编辑部地址</th><td>贵阳国家高新技术产业开发区·生物医药产业园综合服务中心 4 层</td></tr>
+        <tr><th>投稿与纠错</th><td>editor@gbio.duckdns.org</td></tr>
+        <tr><th>会员服务</th><td>member@gbio.duckdns.org</td></tr>
+        <tr><th>资料属性</th><td>内部资料 · 免费交流</td></tr>
+      </table>
+
+      <h3 class="about-subtitle">投稿与版权</h3>
+      <p style="font-size:13px;color:#5b6862;line-height:1.9;margin:0 0 8px">欢迎会员单位及行业人士提供新闻线索、政策解读与专业稿件。来稿请使用真实姓名与联系方式，并在邮件主题注明“投稿 + 栏目”。本刊对来稿有编辑修改权，不同意修改请在邮件中说明。来稿一经采用，即视为作者同意本刊在网站、公众号等平台刊载。</p>
+      <p style="font-size:13px;color:#5b6862;line-height:1.9;margin:0 0 8px">本刊所载文章版权归贵阳生物医药产业促进会及原作者所有，未经授权不得转载、摘编或以其他方式使用。经授权转载须注明来源《贵阳生物医药行业观察》及作者姓名。</p>
+
+      <div class="notice-box"><b>更正与免责：</b>本刊努力保证所载信息准确、及时，但不对因使用本刊信息而产生的直接或间接后果承担责任。如发现事实错误或数据偏差，请将相关依据发送至 editor@gbio.duckdns.org，编辑部将在核实后于本栏或相关文章下方发布更正说明。</div>
+    </div>
+
+    <!-- 站内搜索 -->
+    <div id="searchView" class="view hidden">
+      <div class="breadcrumb"><a href="#/">首页</a> &gt; 站内搜索</div>
+      <h2 class="section-title">站内搜索</h2>
+      <p class="search-summary" id="searchSummary"></p>
+      <div id="searchResults"></div>
+    </div>
+
   </section>
 
-  <aside class="sidebar">
-    <div class="side-box">
-      <h4>编辑推荐</h4>
-      <div class="body">
-        <ul class="side-list">
-          <li><a href="./衡济生物官网/" target="_blank">衡济生物官网：关于终止 HJ-017 Ⅱ期临床研究的公告</a></li>
-          <li><a href="./澄明医院药物临床试验机构/" target="_blank">贵阳澄明医院药物临床试验机构：机构概况与在研项目</a></li>
-          <li><a href="#" data-modal="recruit">贵阳生物医药产业园 2025 年春季招聘会通知</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="side-box">
-      <h4>会员动态</h4>
-      <div class="body">
-        <div class="member"><span>贵阳衡济生物科技有限公司</span><small>理事单位</small></div>
-        <div class="member"><span>贵阳澄明医院</span><small>会员单位</small></div>
-        <div class="member"><span>冷迹数字科技（贵阳）有限公司</span><small>会员单位</small></div>
-        <div class="member"><span>贵州黔岭药业有限公司</span><small>会员单位</small></div>
-        <div class="member"><span>贵阳高新生物医药产业园</span><small>理事单位</small></div>
-      </div>
-    </div>
-    <div class="side-box">
-      <h4>本刊信息</h4>
-      <div class="body about-mini">
-        <p>主管：贵阳生物医药产业促进会<br>出版：行业观察编辑部<br>周期：工作日更新</p>
-        <p>投稿及纠错：<br>editor@gbio.duckdns.org</p>
-      </div>
-    </div>
-  </aside>
+  <aside class="sidebar" id="sidebar"></aside>
 </main>
 
 <footer class="footer">
@@ -192,18 +477,21 @@ a:hover{color:var(--green)}
     <div>
       <div><strong>贵阳生物医药行业观察</strong></div>
       <div style="margin-top:6px">
-        <a href="#" data-modal="about">关于我们</a>
-        <a href="#" data-modal="contact">联系方式</a>
+        <a href="#/about">关于本刊</a>
+        <a href="#/members">会员名录</a>
+        <a href="#/policy">政策转载</a>
+        <a href="#/park">园区招商</a>
         <a href="#" data-modal="legal">法律声明</a>
-        <a href="#" data-modal="policy">投稿须知</a>
+        <a href="#" data-modal="contribute">投稿须知</a>
       </div>
+      <div class="foot-meta">主办：贵阳生物医药产业促进会 ｜ 编辑部地址：贵阳国家高新技术产业开发区·生物医药产业园综合服务中心 4 层 ｜ 内部资料 免费交流</div>
     </div>
     <div class="fine">本站内容版权归贵阳生物医药产业促进会所有，未经授权不得转载。所载信息不构成投资建议或医疗建议。</div>
   </div>
 </footer>
 
 <div class="modal-mask" id="modalMask">
-  <div class="modal">
+  <div class="modal" id="modalBox">
     <span class="close" id="modalClose">×</span>
     <h3 id="modalTitle"></h3>
     <div id="modalBody"></div>
@@ -212,6 +500,106 @@ a:hover{color:var(--green)}
 
 <script>
 const ARTICLES = {
+  a16: {
+    cat: ["园区动态"],
+    title: "公共实验平台二期进入设备调试 预计三季度投入试运行",
+    date: "2025-04-16 10:08", author: "本刊记者 周岚", reads: "1,036",
+    body: `
+      <p>记者从贵阳高新生物医药产业园获悉，园区公共实验平台二期项目已完成主体施工与洁净区验收，目前进入仪器设备安装调试阶段，预计于 2025 年三季度投入试运行。</p>
+      <p>二期项目总建筑面积约 1.8 万平方米，规划建设药代动力学实验室、生物样本库、微生物限度检查室及中试洁净车间，重点补足园区企业在临床前研究与中小试生产环节的本地配套能力。</p>
+      <p>园区管委会介绍，平台建成后将采取“设备共享 + 专业运维”模式，入园企业可通过线上预约使用大型仪器。首批已有 12 家企业提交年度使用意向，涉及创新药、体外诊断和医疗器械等方向。</p>
+      <p>公共实验平台一期自 2022 年投用以来，累计服务园区企业及周边医疗机构 60 余家次。二期试运行后，园区公共技术服务面积将由 1.2 万平方米增至约 3 万平方米。</p>
+    `,
+    summary: "二期项目总建筑面积约 1.8 万平方米，规划建设药代动力学实验室、生物样本库、微生物限度检查室及中试洁净车间。"
+  },
+  a15: {
+    cat: ["机构动态"],
+    title: "澄明医院药物临床试验机构完成第一季度在研项目例行检查",
+    date: "2025-04-09 15:22", author: "本刊综合", reads: "728",
+    body: `
+      <p>4 月上旬，贵阳澄明医院药物临床试验机构组织开展 2025 年第一季度在研项目例行质量检查，覆盖医院备案专业组在研的 5 项药物临床试验。</p>
+      <p>本次检查围绕知情同意签署、试验用药品接收与发放、生物样本采集转运、不良事件（AE）记录及随访数据录入等关键环节展开，并对上一次检查发现问题的整改情况进行了复核。</p>
+      <p>机构办负责人表示，例行检查采取“专业组自查 + 机构抽查”的方式，对发现的问题形成书面记录并明确整改时限。相关检查结果已按要求录入机构质量管理档案。</p>
+    `,
+    summary: "本次检查围绕知情同意签署、试验用药品接收与发放、生物样本采集转运、不良事件记录及随访数据录入等关键环节展开。"
+  },
+  a14: {
+    cat: ["行业活动"],
+    title: "2025 年贵阳生物医药产业园春季招聘会举行",
+    date: "2025-03-20 09:40", author: "本刊记者 周岚", reads: "1,284",
+    body: `
+      <p>3 月 14 日，2025 年贵阳生物医药产业园春季招聘会在园区综合服务中心一层大厅举行。来自园区及周边的 42 家生物医药、医疗器械和数字医疗企业参会，提供研发、质量、临床运营、生产及职能岗位 420 余个。</p>
+      <p>招聘会现场设置企业展位、政策咨询和简历诊断三个区域。园区人才服务站同步宣讲了高校毕业生就业见习、人才公寓申请及职业技能培训等配套政策，进场求职者约 1,100 人次。</p>
+      <p>园区管委会表示，今年还将结合企业用工需求组织专场招聘和校企对接活动，重点服务处于临床研究和产业化准备阶段的企业。</p>
+    `,
+    summary: "来自园区及周边的 42 家生物医药、医疗器械和数字医疗企业参会，提供研发、质量、临床运营、生产及职能岗位 420 余个。"
+  },
+  a13: {
+    cat: ["政策观察"],
+    title: "临床试验机构监督检查：本刊梳理三个常见关注点",
+    date: "2025-03-11 11:05", author: "本刊政策研究组", reads: "952",
+    body: `
+      <p>随着药物临床试验机构备案管理常态化，日常监督检查和项目核查更加关注机构质量管理体系是否持续有效运行。结合公开政策文件和行业实践，本刊政策研究组梳理出三个高频关注点。</p>
+      <p>一是试验用药品全流程可追溯，包括接收、储存、发放、回收与销毁记录的一致；二是源数据与病例报告表（CRF）的一致性，尤其是不良事件、合并用药和随访记录；三是质量保证体系是否真正运行，而不仅是文件齐备。</p>
+      <p>业内人士建议，机构应将监查、稽查和内部质控发现的问题纳入同一整改台账，并保留完整的处理闭环记录。本文为政策信息整理，不构成合规意见，具体执行以主管部门发布文件为准。</p>
+    `,
+    summary: "结合公开政策文件和行业实践，本刊政策研究组梳理出试验用药品追溯、源数据一致性和质量保证体系运行三个高频关注点。"
+  },
+  a12: {
+    cat: ["企业动态"],
+    title: "黔岭药业两个口服固体制剂品种通过一致性评价",
+    date: "2025-02-26 14:30", author: "本刊综合", reads: "1,106",
+    body: `
+      <p>贵州黔岭药业有限公司日前公布，公司旗下两个口服固体制剂仿制药品种已通过仿制药质量和疗效一致性评价，相关补充申请已获批准。</p>
+      <p>公司介绍，此次通过评价的品种分别涉及心血管和消化系统用药领域，均由公司位于贵阳高新生物医药产业园的固体制剂车间生产。为完成一致性评价，公司对处方工艺、溶出度方法和稳定性研究进行了系统再评价。</p>
+      <p>黔岭药业表示，后续将结合国家药品集中带量采购政策，推进相关品种在公立医疗机构和零售渠道的准入工作。</p>
+    `,
+    summary: "此次通过评价的品种分别涉及心血管和消化系统用药领域，均由公司位于贵阳高新生物医药产业园的固体制剂车间生产。"
+  },
+  a11: {
+    cat: ["会员动态"],
+    title: "冷迹数字科技完成冷链监测终端年度固件例行升级",
+    date: "2025-01-15 16:12", author: "本刊综合", reads: "664",
+    body: `
+      <p>冷迹数字科技（贵阳）有限公司日前完成 ColdTrace 冷链监测终端年度固件例行升级。本次升级主要优化了网关断网续传、探头校准记录回传及报警推送的稳定性。</p>
+      <p>公司技术服务负责人介绍，升级采取分批远程推送方式，覆盖医疗机构药房、样本库及医药流通企业等在用节点。升级期间，原有监测点位和报警记录不受影响，历史数据可通过各机构原有账号继续查询。</p>
+      <p>对于部分已按机构要求转为只读归档的旧节点，冷迹数字科技表示将继续保留查询入口，不再进行功能变更，具体迁移安排以使用单位通知为准。</p>
+    `,
+    summary: "本次升级主要优化了网关断网续传、探头校准记录回传及报警推送的稳定性，分批远程推送覆盖在用节点。"
+  },
+  a10: {
+    cat: ["园区动态"],
+    title: "园区医疗器械创新服务站挂牌运行",
+    date: "2024-12-20 09:50", author: "本刊记者 周岚", reads: "814",
+    body: `
+      <p>12 月 18 日，贵阳高新生物医药产业园医疗器械创新服务站在园区综合服务中心挂牌运行。服务站由园区管委会联合医疗器械注册、检验和临床研究等专业服务机构共同设立。</p>
+      <p>服务站主要为园区医疗器械企业提供注册申报前咨询、产品技术要求预审、临床评价路径梳理和质量体系辅导等公益服务，原则上不收取费用。</p>
+      <p>园区相关负责人表示，首批将有 9 名来自检验检测、注册法规和临床评价领域的专家轮值坐班，企业可通过园区企业服务平台预约。</p>
+    `,
+    summary: "服务站由园区管委会联合医疗器械注册、检验和临床研究等专业服务机构共同设立，提供注册申报前咨询等公益服务。"
+  },
+  a9: {
+    cat: ["行业活动"],
+    title: "2024 年贵阳市药物临床试验质量管理研讨会举行",
+    date: "2024-12-06 17:20", author: "本刊记者 罗嘉", reads: "1,258",
+    body: `
+      <p>12 月 4 日，由贵阳生物医药产业促进会主办的 2024 年贵阳市药物临床试验质量管理研讨会在贵阳高新生物医药产业园举行。来自市内药物临床试验机构、申办方和合同研究组织的 120 余名代表参会。</p>
+      <p>研讨会围绕新版药物临床试验质量管理规范实施要点、受试者保护、试验用药品管理及数据溯源等主题展开交流。多位讲者结合日常监查和核查中遇到的典型案例进行了分享。</p>
+      <p>促进会相关负责人表示，明年将继续搭建临床试验机构与本地创新药企业之间的沟通平台，推动区域临床研究资源规范、高效利用。</p>
+    `,
+    summary: "研讨会围绕药物临床试验质量管理规范实施要点、受试者保护、试验用药品管理及数据溯源等主题展开交流。"
+  },
+  a8: {
+    cat: ["企业动态"],
+    title: "衡济生物：HJ-017 项目档案与后续管理将按方案执行",
+    date: "2024-11-28 18:05", author: "本刊综合", reads: "2,310",
+    body: `
+      <p>11 月 28 日，贵阳衡济生物科技有限公司在其官网投资者关系栏目发布说明，就在研项目 HJ-017 注射液终止后的数据归档与后续管理工作作出回应。</p>
+      <p>公司表示，已按照相关法规和临床试验方案要求，启动受试者后续随访安排与项目档案整理工作，并委托独立第三方对项目数据库进行保存备份。</p>
+      <p>对于项目终止原因，公司重申此前公告表述，称为整体研发布局及资源配置调整，不涉及临床研究中的安全性信号。公司未披露该项目后续是否会重新启动。</p>
+    `,
+    summary: "公司表示已启动受试者后续随访安排与项目档案整理工作，并委托独立第三方对项目数据库进行保存备份。"
+  },
   a1: {
     cat: ["深度", "临床研究"],
     title: "衡济生物终止 HJ-017 Ⅱ期临床：称系“整体研发布局调整”",
@@ -228,6 +616,17 @@ const ARTICLES = {
       <p class="noindent" style="font-family:'Microsoft YaHei',sans-serif;font-size:13px;color:#6c7a74;border-top:1px solid #e2e7e4;padding-top:12px;margin-top:22px">相关链接：<a href="./衡济生物官网/" target="_blank" style="color:#0e5a4a;text-decoration:underline">衡济生物官网</a> ｜ <a href="./澄明医院药物临床试验机构/" target="_blank" style="color:#0e5a4a;text-decoration:underline">贵阳澄明医院药物临床试验机构</a></p>
     `,
     summary: "从 10 月宣布完成全部受试者随访，到 11 月悄然终止，前后不足六周。对于一款曾被公司列为重点管线的术后镇痛新药，衡济生物给出的理由只有八个字：整体研发布局调整。"
+  },
+  a7: {
+    cat: ["企业动态"],
+    title: "黔岭药业新建口服固体制剂生产线通过 GMP 符合性检查",
+    date: "2024-10-18 10:36", author: "本刊综合", reads: "702",
+    body: `
+      <p>贵州黔岭药业有限公司新建口服固体制剂生产线日前通过药品生产质量管理规范（GMP）符合性检查，具备投产条件。</p>
+      <p>该生产线位于贵阳高新生物医药产业园，主要生产片剂和硬胶囊剂，设计年产能约 6 亿片（粒）。公司计划于年内完成首批商业化品种的工艺验证与放行。</p>
+      <p>黔岭药业表示，新线将与原有固体制剂车间形成分工，承接自有品种扩产及部分委托生产业务。</p>
+    `,
+    summary: "该生产线位于贵阳高新生物医药产业园，主要生产片剂和硬胶囊剂，设计年产能约 6 亿片（粒）。"
   },
   a2: {
     cat: ["企业动态"],
@@ -286,58 +685,350 @@ const ARTICLES = {
     summary: "对接会设置项目路演、一对一洽谈和园区参观等环节，涵盖创新药、高端制剂、体外诊断及数字医疗等方向。"
   }
 };
-const ORDER = ["a1","a2","a3","a4","a5","a6"];
+const ORDER = ["a16","a15","a14","a13","a12","a11","a10","a9","a8","a1","a7","a2","a3","a4","a5","a6"];
+
+const MEMBERS = [
+  {id:"m1",name:"贵阳高新生物医药产业园",type:"理事单位",field:"园区运营",join:"2016 年",short:"园区规划面积 2.6 平方公里，聚焦创新药、医疗器械与诊断试剂，配套公共实验平台与中试载体。",profile:"贵阳高新生物医药产业园是贵阳生物医药产业的主要承载区之一，已建成研发办公、标准厂房、中试车间及公共实验平台等载体。园区现有生物医药相关企业 94 家，重点布局创新药、高端制剂、体外诊断、医疗器械和数字医疗方向。",addr:"贵阳国家高新技术产业开发区·生物医药产业园综合服务中心"},
+  {id:"m2",name:"贵阳衡济生物科技有限公司",type:"理事单位",field:"创新药研发",join:"2018 年",short:"聚焦围手术期镇痛与抗感染领域的小分子创新药研发，HJ-017 注射液为其在研管线之一。",profile:"衡济生物成立于 2018 年，是一家以临床需求为导向的小分子创新药研发企业，研发中心设在贵阳高新生物医药产业园。公司主要管线覆盖围手术期镇痛、术后抗感染等领域，其中 HJ-017 注射液曾进入Ⅱ期临床研究阶段。",addr:"生物医药产业园 B 区 3 号楼"},
+  {id:"m3",name:"贵州博岭生物技术有限公司",type:"理事单位",field:"生物药 / 技术服务",join:"2017 年",short:"从事蛋白表达、抗体筛选与生物制品小试工艺开发，为省内外研发团队提供技术服务。",profile:"贵州博岭生物技术有限公司建有分子生物学、细胞培养和蛋白纯化实验室，主要为生物制品研发企业及高校科研团队提供靶点验证、稳定细胞株构建和小试工艺开发服务。",addr:"生物医药产业园 A 区 5 号楼"},
+  {id:"m4",name:"贵阳启衡医疗器械有限公司",type:"理事单位",field:"医疗器械",join:"2015 年",short:"专注手术室耗材与微创手术器械研发生产，拥有十万级洁净生产车间。",profile:"贵阳启衡医疗器械有限公司主要产品包括一次性使用手术辅巾、腹腔镜穿刺器及配套手术器械，产品销往省内外医疗机构。公司已建立覆盖设计开发、采购、生产和售后服务的质量管理体系。",addr:"生物医药产业园 C 区 2 号楼"},
+  {id:"m5",name:"贵阳澄明医院",type:"会员单位",field:"医疗机构",join:"2019 年",short:"三级综合医院，2018 年完成药物临床试验机构备案，设麻醉科、消化内科、肿瘤科、心血管内科四个专业组。",profile:"贵阳澄明医院是一所三级综合医院，承担临床诊疗、医学教学及科研任务。医院药物临床试验机构成立于 2018 年，备案专业组包括麻醉科、消化内科、肿瘤科和心血管内科，可承担Ⅱ期至Ⅳ期药物临床试验及研究者发起研究。",addr:"贵阳市观山湖区启明路 18 号"},
+  {id:"m6",name:"冷迹数字科技（贵阳）有限公司",type:"会员单位",field:"数字医疗 / 冷链",join:"2019 年",short:"提供冷链温湿度监测终端、云平台与数据归档服务，产品用于医药仓储、临床试验药房及样本库。",profile:"冷迹数字科技（贵阳）有限公司聚焦医药与临床研究场景的冷链温湿度监测，主要产品包括 ColdTrace 监测终端、网关设备及数据管理平台。公司为医疗机构药房、生物样本库和医药流通企业提供布点安装、校准和年度维护服务。",addr:"贵阳国家高新技术产业开发区·数创大厦 12 层"},
+  {id:"m7",name:"贵州黔岭药业有限公司",type:"会员单位",field:"化学制药",join:"2014 年",short:"以口服固体制剂、中药提取物及特色仿制药为主，现有片剂、胶囊剂和颗粒剂生产线。",profile:"贵州黔岭药业有限公司是一家集药品研发、生产与销售于一体的制药企业，生产基地设在贵阳高新生物医药产业园。公司现有口服固体制剂、颗粒剂及中药前处理提取车间，多个品种通过仿制药质量和疗效一致性评价。",addr:"生物医药产业园 A 区 1 号楼"},
+  {id:"m8",name:"贵州山禾中药饮片有限公司",type:"会员单位",field:"中药",join:"2015 年",short:"从事中药饮片炮制、配方颗粒工艺研究与质量检测，年加工能力约 2,000 吨。",profile:"贵州山禾中药饮片有限公司主要经营中药饮片炮制加工、质量检测及中药配方颗粒工艺研究。公司建有规范化中药材仓储和质量检验中心，原料主要来自贵州本地道地药材种植基地。",addr:"生物医药产业园 D 区 2 号楼"},
+  {id:"m9",name:"贵阳数康医疗科技有限公司",type:"会员单位",field:"数字医疗",join:"2020 年",short:"开发医院随访管理、真实世界研究数据采集与慢病管理平台。",profile:"贵阳数康医疗科技有限公司面向医疗机构和医药企业提供随访管理、电子数据采集和慢病管理信息化产品，主要服务临床研究受试者随访、院后康复管理和专病数据库建设等场景。",addr:"生物医药产业园 B 区 1 号楼"},
+  {id:"m10",name:"贵州黔程医药冷链有限公司",type:"会员单位",field:"医药流通",join:"2018 年",short:"提供 2–8℃ 及常温药品仓储、干线运输与冷链验证服务，服务省内医疗机构与药企。",profile:"贵州黔程医药冷链有限公司拥有符合药品经营质量管理规范的阴凉库、冷藏库及冷藏车资源，为药品生产企业、流通企业和医疗机构提供仓储、运输、冷链验证及应急配送服务。",addr:"贵阳国家高新技术产业开发区·物流园 3 号库"},
+  {id:"m11",name:"贵阳瑞泽医学检验实验室",type:"会员单位",field:"医学检验",join:"2019 年",short:"第三方医学检验实验室，开展临床生化、免疫、分子诊断及中心实验室样本处理业务。",profile:"贵阳瑞泽医学检验实验室设有临床化学、临床免疫、临床分子生物学及病理等专业组，为基层医疗机构提供检验外包服务，同时为药物临床试验提供中心实验室样本处理与冷链转运支持。",addr:"贵阳市观山湖区启明路 20 号"},
+  {id:"m12",name:"贵州微澜诊断试剂有限公司",type:"会员单位",field:"体外诊断",join:"2021 年",short:"聚焦感染性疾病与肿瘤伴随诊断的免疫层析和分子诊断试剂盒开发。",profile:"贵州微澜诊断试剂有限公司主要从事体外诊断试剂研发与生产，产品方向包括感染性疾病标志物检测、肿瘤伴随诊断和慢病监测，建有免疫层析和荧光定量 PCR 试剂生产线。",addr:"生物医药产业园 C 区 4 号楼"},
+  {id:"m13",name:"贵阳济远医药包装有限公司",type:"会员单位",field:"医药配套",join:"2016 年",short:"生产药用铝塑泡罩、复合膜袋及Ⅰ类直接接触药品包装材料。",profile:"贵阳济远医药包装有限公司为制药企业提供药用包装材料配套服务，主要产品包括药用铝塑泡罩、复合膜袋、药用塑料瓶及配套说明书印刷，建有十万级洁净生产车间和微生物检测室。",addr:"生物医药产业园 D 区 1 号楼"},
+  {id:"m14",name:"贵阳同创临床研究服务中心",type:"会员单位",field:"临床研究服务",join:"2017 年",short:"为申办方提供临床试验项目管理、监查、数据管理与统计分析的合同研究服务。",profile:"贵阳同创临床研究服务中心是一家本地合同研究组织（CRO），服务内容包括临床试验项目管理、中心启动、现场监查、数据管理、生物统计及注册申报资料支持，主要承接Ⅱ期至Ⅳ期药物临床试验。",addr:"生物医药产业园 A 区 2 号楼"},
+  {id:"m15",name:"贵州云谷制药装备有限公司",type:"观察员单位",field:"装备制造",join:"2018 年",short:"研发制造固体制剂制粒、包衣与在线清洗设备，服务西南地区制药企业。",profile:"贵州云谷制药装备有限公司专注于固体制剂生产设备的研发与制造，主要产品包括湿法制粒机、流化床干燥机、包衣机和在线清洗系统，为制药企业提供设备安装、验证及维护服务。",addr:"生物医药产业园 C 区 6 号楼"},
+  {id:"m16",name:"贵州恒峰生物材料有限公司",type:"观察员单位",field:"生物材料",join:"2019 年",short:"从事可吸收缝合线、组织修复材料和医用透明质酸类产品的开发与生产。",profile:"贵州恒峰生物材料有限公司面向外科和创面修复领域开发可吸收生物材料产品，建有洁净生产车间、理化实验室和生物相容性评价合作平台，产品处于注册申报及市场培育阶段。",addr:"生物医药产业园 B 区 6 号楼"},
+  {id:"m17",name:"贵阳泽安药业有限公司",type:"观察员单位",field:"化学制药",join:"2016 年",short:"以皮肤外用制剂和液体制剂为主，拥有多条外用软膏及溶液剂生产线。",profile:"贵阳泽安药业有限公司主要从事皮肤科外用制剂和口服液体制剂的研发生产，拥有乳膏剂、软膏剂、凝胶剂及溶液剂生产线，产品覆盖省内基层医疗机构和零售药店。",addr:"生物医药产业园 A 区 6 号楼"},
+  {id:"m18",name:"贵州林泉健康数据有限公司",type:"观察员单位",field:"数字医疗",join:"2022 年",short:"面向医疗机构提供健康医疗数据脱敏、治理与科研数据服务方案。",profile:"贵州林泉健康数据有限公司主要开展健康医疗数据治理、隐私计算与科研数据平台建设，为医院和科研机构提供数据脱敏、标注、质控及多中心研究数据协同服务。",addr:"贵阳国家高新技术产业开发区·数创大厦 8 层"}
+];
+
+const POLICIES = [
+  {id:"p10",date:"2025-04-10",tag:"审评审批",title:"创新药临床试验审评审批试点：适用条件与申报要点",summary:"试点将部分创新药临床试验申请的审评审批时限压缩至 30 个工作日内，本文梳理适用品种、沟通交流与滚动提交三个关键环节。",body:["近年来，药品审评审批制度改革持续强调“以临床价值为导向”。对于纳入试点的创新药，申请人可在提交临床试验申请前申请沟通交流，围绕关键性临床研究设计、对照选择和终点设置达成共识。","试点一般不改变技术审评标准，而是通过前置沟通、滚动资料提交和检查核查协同，压缩非必要等待时间。申请人在资料准备中仍需完整提供药学研究、非临床研究和临床开发计划。","业内专家提醒，试点品种的适用条件、申报程序和时限要求以主管部门正式文件为准，企业不宜将“时限压缩”理解为“标准降低”。"]},
+  {id:"p9",date:"2025-03-28",tag:"临床试验",title:"药物临床试验机构日常监督检查：三个高频关注点",summary:"从试验用药品追溯到源数据一致性，再到质量保证体系运行，本文梳理机构迎检准备中的常见问题。",body:["随着药物临床试验机构备案管理常态化，监管部门更加关注机构质量管理体系是否持续有效运行。日常监督检查通常采取听取汇报、现场查看、抽查项目资料和访谈研究人员等方式。","在项目层面，检查人员重点关注知情同意过程是否规范、试验用药品接收发放回收记录是否完整、不良事件与合并用药记录是否及时，以及源数据与病例报告表是否一致。","对机构而言，建立覆盖立项、启动、实施、结题全过程的质量管理体系，并保留内部质控、整改和复查记录，比临时补材料更为重要。"]},
+  {id:"p8",date:"2025-03-05",tag:"医疗器械",title:"医疗器械注册人委托生产：质量协议应当写清什么",summary:"注册人制度下，委托生产并不转移产品全生命周期质量责任。质量协议至少应覆盖变更控制、放行、留样与不良事件报告。",body:["医疗器械注册人制度允许注册人自行生产，也可以委托具备相应生产能力的企业生产。无论采取哪种方式，注册人对产品设计开发、上市放行和上市后管理依法承担全生命周期质量责任。","质量协议应明确双方在技术文件转移、供应商管理、生产过程控制、变更控制、产品放行、留样观察、追溯召回和不良事件监测等方面的职责边界，避免出现“都管都不管”的情况。","实践中，注册人还应定期对受托生产企业开展质量管理体系审核，并保留审核记录和整改验证资料。"]},
+  {id:"p7",date:"2025-02-18",tag:"税收人才",title:"生物医药企业研发费用归集：常见口径问答",summary:"临床试验费、委托研发费、研发人员人工费用如何归集？本文整理企业年度汇算中的几个共性问题。",body:["研发费用加计扣除政策适用于开展研发活动的企业，但并非所有与研发相关的支出都可以全额归集。企业应按照财务会计制度要求，对研发支出进行辅助账归集，并按项目设置明细。","对于生物医药企业，临床试验费、委托外部研发费用、研发用材料及检验检测费等支出，应根据合同、发票、付款凭证和项目进度资料判断其与研发活动的关联性。","需注意的是，税收政策的适用条件、归集口径和申报资料要求以财政、税务主管部门现行文件为准，本文仅作一般性信息整理。"]},
+  {id:"p6",date:"2025-01-22",tag:"园区产业",title:"市级生物医药产业园区提质升级：重点支持四类平台",summary:"支持方向聚焦公共实验平台、中试转化载体、检验检测服务和产业公共服务，强调专业化运营与开放共享。",body:["为进一步提升生物医药产业园区承载能力，相关部门鼓励园区围绕企业共性需求建设公共实验、中试转化、检验检测和产业公共服务四类平台。","与单纯扩大厂房面积相比，政策更加强调平台的开放共享和专业化运营，要求建立合理的收费机制、服务标准和安全环保管理制度，提高设备使用效率。","园区运营方表示，将结合现有产业基础，优先补齐药代动力学、生物样本库和中试洁净车间等短板，为入驻企业提供从研发到产业化的一站式配套。"]},
+  {id:"p5",date:"2024-12-12",tag:"医保价格",title:"2024 年国家医保药品目录调整结果看点",summary:"本次调整继续坚持“保基本”定位，谈判准入和目录内续约规则进一步细化，创新药准入节奏保持稳定。",body:["从公开信息看，本年度医保药品目录调整继续围绕临床价值、患者获益和基金可承受能力开展评审，目录结构进一步优化。","对创新药而言，谈判准入仍是实现快速放量的重要路径。企业需要在药物经济学评价、真实世界证据和商业化产能准备方面提前布局。","医保目录落地还涉及双通道管理、医院药事会和处方流转等环节，各地执行细则存在差异，企业应结合区域实际制定准入策略。"]},
+  {id:"p4",date:"2024-11-06",tag:"临床试验",title:"受试者补偿与知情同意管理：常见问题梳理",summary:"知情同意书应如何表述补偿与赔偿？发生不良事件后如何沟通？本文归纳受试者权益保护中的操作要点。",body:["知情同意是受试者权益保护的核心环节。知情同意书应当以通俗易懂的语言说明研究目的、程序、预期获益、潜在风险、替代治疗以及补偿和赔偿安排。","当研究过程中出现新的安全性信息时，研究者应及时评估是否影响受试者继续参加研究的意愿，并按伦理委员会要求更新知情同意书、重新获取同意。","对受试者提出的疑问和退出研究的请求，研究人员应如实记录并妥善处理，不得以任何方式限制受试者自主决定权。"]},
+  {id:"p3",date:"2024-09-25",tag:"审评审批",title:"化学药品上市后变更管理：变更分类思路",summary:"上市后变更分为审批类、备案类和报告类。变更等级判断错误，是补充申请被退回的常见原因之一。",body:["药品上市后变更管理强调风险控制，持有人应根据变更对药品安全性、有效性和质量可控性的潜在影响，将变更分为审批类、备案类和报告类。","对于处方、生产工艺、生产场地、质量标准等关键变更，持有人应开展充分的研究验证，必要时与监管机构进行沟通交流，避免“先变更后补报”。","持有人还需建立变更控制体系，对多次微小变更可能产生的累积影响进行评估，并保留完整的变更评估和研究资料。"]},
+  {id:"p2",date:"2024-07-17",tag:"医疗器械",title:"创新医疗器械特别审查程序：哪些情形可以申请",summary:"拥有核心技术发明专利、产品主要工作原理为国内首创、具有显著临床应用价值的器械，可申请特别审查。",body:["创新医疗器械特别审查程序旨在为具有核心技术自主知识产权、显著临床应用价值的创新产品提供早期介入和优先服务。","申请企业需要提交完整的专利检索证明、产品研发和检验资料、临床评价计划及国内外上市情况说明，重点论证产品的“创新性”和“临床价值”。","需要提醒的是，进入特别审查程序并不等于获批上市，产品仍需按法定程序完成注册检验、临床评价和技术审评。"]},
+  {id:"p1",date:"2024-04-10",tag:"园区产业",title:"生物医药研发用物品进口便利化：试点政策问答",summary:"试点企业可凭研发用物品清单办理通关，重点关注主体备案、物品范围和使用记录留存。",body:["为提升生物医药研发效率，有条件的地方正在开展研发用物品进口便利化试点，对纳入清单的研发用试剂、耗材和样本等探索简化通关手续。","试点通常对申请企业实行备案管理，要求企业建立研发用物品台账，记录进口、储存、使用和销毁情况，严禁将研发用物品用于临床诊疗或对外销售。","企业申请前应与园区及相关部门确认适用物品清单和申报流程，确保来源合法、用途真实、流向可追溯。"]}
+];
+const POLICY_ORDER = ["p10","p9","p8","p7","p6","p5","p4","p3","p2","p1"];
+const POLICY_TAGS = ["全部","审评审批","临床试验","医疗器械","医保价格","税收人才","园区产业"];
+
 const MODALS = {
-  about: ["关于我们", "<p>《贵阳生物医药行业观察》由贵阳生物医药产业促进会主办，是面向本地生物医药产业的行业信息服务平台。</p><p>编辑部地址：贵阳国家高新技术产业开发区·生物医药产业园综合服务中心 4 层（虚构）。</p><p>投稿邮箱：editor@gbio.duckdns.org</p>"],
-  contact: ["联系方式", "<p>编辑部：editor@gbio.duckdns.org</p><p>会员服务：member@gbio.duckdns.org</p><p>工作时间：工作日 09:00–17:30</p>"],
-  policy: ["投稿须知", "<p>来稿请使用真实姓名与联系方式，并在邮件主题注明“投稿+栏目”。</p><p>本刊对来稿有编辑修改权，不同意修改请在邮件中说明。</p>"],
-  recruit: ["贵阳生物医药产业园 2025 年春季招聘会通知", "<p>时间：2025 年 3 月 14 日 09:00–16:00</p><p>地点：贵阳高新生物医药产业园综合服务中心一层大厅</p><p>参会企业：园区生物医药、医疗器械及数字医疗企业约 40 家。</p>"],
-  legal: ["法律声明", "<p>本页面为虚构互动作品《静默批号》的组成部分。页面所涉城市地名仅作场景设定，所涉企业、机构、人物、药物、研究项目及事件均为虚构，与任何真实单位、个人或事件无关。</p><p>页面内容不构成医疗建议、投资建议或法律意见。</p>"]
+  contact: ["联系方式", "<p>编辑部：editor@gbio.duckdns.org</p><p>会员服务：member@gbio.duckdns.org</p><p>园区招商：park@gbio.duckdns.org</p><p>工作时间：工作日 09:00–17:30</p><p>地址：贵阳国家高新技术产业开发区·生物医药产业园综合服务中心 4 层</p>"],
+  contribute: ["投稿须知", "<p>来稿请使用真实姓名与联系方式，并在邮件主题注明“投稿 + 栏目”。</p><p>本刊对来稿有编辑修改权，不同意修改请在邮件中说明。</p><p>请在文末附作者简介及所在单位，以便编辑部核实信息。</p><p>投稿邮箱：editor@gbio.duckdns.org</p>"],
+  join: ["申请加入产业促进会", "<p>贵阳生物医药产业促进会会员分为理事单位、会员单位和观察员单位三类。</p><p><b>理事单位：</b>在行业内具有较强代表性和影响力，愿意参与促进会重大事项议事与行业活动组织。</p><p><b>会员单位：</b>依法设立且正常经营的生物医药、医疗器械、医疗机构、临床研究服务机构及相关配套企业。</p><p><b>观察员单位：</b>处于成长阶段或与生物医药产业相关的服务机构，可参与促进会组织的交流活动。</p><p>申请流程：填写入会申请表 → 秘书处初审 → 理事会审议 → 缴纳会费并颁发会员证书。请先发送单位简介及需求至 member@gbio.duckdns.org，会员服务部将在 3 个工作日内回复。</p>"],
+  legal: ["法律声明", "<p>本页面为虚构互动作品《静默批号》的组成部分。页面所涉城市地名仅作场景设定，所涉企业、机构、人物、药物、研究项目及事件均为虚构，与任何真实单位、个人或事件无关。</p><p>页面内容不构成医疗建议、投资建议或法律意见。</p>"],
+  parkForm: null
 };
-const newsList = document.getElementById('newsList');
-const homeView = document.getElementById('homeView');
-const articleView = document.getElementById('articleView');
-const aboutView = document.getElementById('aboutView');
-function stripHtml(s){ return s.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim(); }
-function renderList(filter=''){
-  const q = filter.trim().toLowerCase();
-  let n=0;
-  newsList.innerHTML = ORDER.map(id=>{
-    const a=ARTICLES[id];
-    const hay = (a.title + ' ' + a.summary + ' ' + a.cat.join(' ')).toLowerCase();
-    if(q && !hay.includes(q)) return '';
-    n++;
-    return `<div class="news-item"><div class="date">${a.date.slice(0,10)}</div><div><h3><span class="cat">[${a.cat[0]}]</span><a href="#" class="open-article" data-id="${id}">${a.title}</a></h3><p>${a.summary}</p></div></div>`;
-  }).join('');
-  document.getElementById('emptySearch').classList.toggle('hidden', n>0);
+
+const SIDEBAR = {
+  default: `
+    <div class="side-box"><h4>编辑推荐</h4><div class="body"><ul class="side-list">
+      <li><a href="./衡济生物官网/" target="_blank">衡济生物官网：关于终止 HJ-017 Ⅱ期临床研究的公告</a></li>
+      <li><a href="./澄明医院药物临床试验机构/" target="_blank">贵阳澄明医院药物临床试验机构：机构概况与在研项目</a></li>
+      <li><a href="#" class="open-article" data-id="a16">公共实验平台二期进入设备调试，预计三季度试运行</a></li>
+      <li><a href="#" class="open-article" data-id="a13">临床试验机构监督检查：三个常见关注点</a></li>
+    </ul></div></div>
+    <div class="side-box"><h4>会员动态</h4><div class="body">
+      <div class="member clickable" data-member="m2"><span>贵阳衡济生物科技有限公司</span><small>理事单位</small></div>
+      <div class="member clickable" data-member="m5"><span>贵阳澄明医院</span><small>会员单位</small></div>
+      <div class="member clickable" data-member="m6"><span>冷迹数字科技（贵阳）有限公司</span><small>会员单位</small></div>
+      <div class="member clickable" data-member="m7"><span>贵州黔岭药业有限公司</span><small>会员单位</small></div>
+      <div class="member clickable" data-member="m1"><span>贵阳高新生物医药产业园</span><small>理事单位</small></div>
+    </div></div>
+    <div class="side-box"><h4>本刊信息</h4><div class="body about-mini">
+      <p>主管：贵阳生物医药产业促进会<br>出版：行业观察编辑部<br>周期：工作日更新</p>
+      <p>投稿及纠错：<br><a href="mailto:editor@gbio.duckdns.org">editor@gbio.duckdns.org</a></p>
+    </div></div>`,
+  home: null,
+  news: null,
+  article: null,
+  members: `
+    <div class="side-box"><h4>会员服务</h4><div class="body about-mini">
+      <p>促进会会员分为理事单位、会员单位与观察员单位，定期参与政策宣讲、投融资对接、临床资源交流等活动。</p>
+      <p>会员服务邮箱：<br><a href="mailto:member@gbio.duckdns.org">member@gbio.duckdns.org</a></p>
+      <button type="button" class="side-btn" data-modal="join">申请入会</button>
+    </div></div>
+    <div class="side-box"><h4>会员快讯</h4><div class="body"><ul class="side-list">
+      <li><a href="#" class="open-article" data-id="a12">黔岭药业两个品种通过一致性评价</a></li>
+      <li><a href="#" class="open-article" data-id="a11">冷迹数字科技完成终端年度固件升级</a></li>
+      <li><a href="#" class="open-article" data-id="a15">澄明医院开展第一季度例行检查</a></li>
+    </ul></div></div>
+    <div class="side-box"><h4>入会条件</h4><div class="body"><p class="side-note">依法注册、正常经营，从事生物医药研发、生产、服务或相关业务的企事业单位均可提出申请。观察员单位面向成长型企业及产业服务机构。</p></div></div>`,
+  policy: `
+    <div class="side-box"><h4>政策研究组</h4><div class="body"><p class="side-note">政策研究组定期跟踪药品审评、临床试验、医疗器械、医保准入及产业园区相关政策，为会员单位提供政策索引与要点摘编。</p><p class="side-note" style="margin-top:10px">如有政策线索或解读建议，欢迎发送至 editor@gbio.duckdns.org。</p></div></div>
+    <div class="side-box"><h4>热门政策标签</h4><div class="body"><div class="side-tags">
+      <button type="button" data-policy-tag="审评审批">审评审批</button><button type="button" data-policy-tag="临床试验">临床试验</button><button type="button" data-policy-tag="医疗器械">医疗器械</button><button type="button" data-policy-tag="医保价格">医保价格</button><button type="button" data-policy-tag="税收人才">税收人才</button><button type="button" data-policy-tag="园区产业">园区产业</button>
+    </div></div></div>
+    <div class="side-box"><h4>读者提示</h4><div class="body"><p class="side-note">本栏目所载内容为公开政策信息整理，不替代主管部门正式文件。政策执行口径请以发布单位解释为准。</p></div></div>`,
+  park: `
+    <div class="side-box"><h4>招商联系</h4><div class="body about-mini">
+      <p>贵阳高新生物医药产业园<br>招商服务部</p>
+      <p>邮箱：<a href="mailto:park@gbio.duckdns.org">park@gbio.duckdns.org</a><br>工作时间：工作日 09:00–17:30</p>
+      <button type="button" class="side-btn" data-modal="parkForm">预约看园 / 意向登记</button>
+    </div></div>
+    <div class="side-box"><h4>园区数据</h4><div class="body"><ul class="side-list">
+      <li>规划面积：2.6 平方公里</li><li>专业产业载体：18 万㎡</li><li>入驻生物医药企业：94 家</li><li>公共服务平台：6 个</li>
+    </ul></div></div>
+    <div class="side-box"><h4>开办服务</h4><div class="body"><p class="side-note">园区企业服务中心可协助对接工商注册、环评、消防、人才公寓及政策申报等事项。</p></div></div>`,
+  about: `
+    <div class="side-box"><h4>出版信息</h4><div class="body about-mini">
+      <p>主办：贵阳生物医药产业促进会<br>出版：行业观察编辑部<br>创刊：2016 年 5 月<br>周期：工作日更新</p>
+      <p>资料属性：内部资料 免费交流</p>
+    </div></div>
+    <div class="side-box"><h4>投稿与纠错</h4><div class="body about-mini">
+      <p>投稿邮箱：<br><a href="mailto:editor@gbio.duckdns.org">editor@gbio.duckdns.org</a></p>
+      <p>请在邮件主题注明“投稿 + 栏目”；如发现事实错误，请附相关依据。</p>
+    </div></div>
+    <div class="side-box"><h4>会员服务</h4><div class="body about-mini">
+      <p>会员咨询：<br><a href="mailto:member@gbio.duckdns.org">member@gbio.duckdns.org</a></p>
+    </div></div>`,
+  search: `
+    <div class="side-box"><h4>搜索说明</h4><div class="body"><p class="side-note">站内搜索覆盖文章标题与摘要、会员单位简介及政策转载。可直接输入企业名称、疾病领域、政策关键词或作者姓名。</p></div></div>
+    <div class="side-box"><h4>大家都在看</h4><div class="body"><ul class="side-list">
+      <li><a href="#" class="open-article" data-id="a1">衡济生物终止 HJ-017 Ⅱ期临床</a></li>
+      <li><a href="#" class="open-article" data-id="a16">公共实验平台二期进入设备调试</a></li>
+      <li><a href="#" class="open-article" data-id="a13">临床试验机构监督检查关注点</a></li>
+    </ul></div></div>`
+};
+SIDEBAR.home = SIDEBAR.default; SIDEBAR.news = SIDEBAR.default; SIDEBAR.article = SIDEBAR.default;
+
+const $ = (id)=>document.getElementById(id);
+const esc = (s)=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const stripHtml = (s)=>s.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+let newsCat = '全部';
+let memberType = '全部';
+let policyTag = '全部';
+let memberQuery = '';
+
+function memberById(id){ return MEMBERS.find(m=>m.id===id); }
+function policyById(id){ return POLICIES.find(p=>p.id===id); }
+function typeClass(t){ return t==='理事单位'?'core':(t==='观察员单位'?'obs':''); }
+
+function renderNewsItem(id){
+  const a = ARTICLES[id];
+  return `<div class="news-item"><div class="date">${a.date.slice(0,10)}</div><div><h3><span class="cat">[${a.cat[0]}]</span><a href="#/article/${id}" class="open-article" data-id="${id}">${a.title}</a></h3><p>${a.summary}</p></div></div>`;
 }
-function showHome(){
-  articleView.classList.add('hidden'); aboutView.classList.add('hidden'); homeView.classList.remove('hidden');
-  window.scrollTo(0,0);
+function renderHome(){
+  const ids = ORDER.filter(id=>id!=='a1').slice(0,8);
+  $('homeNewsList').innerHTML = ids.map(renderNewsItem).join('');
+  $('totalArticles').textContent = ORDER.length;
+}
+function renderNewsFilters(){
+  const cats = ['全部','深度','临床研究','企业动态','机构动态','园区动态','行业活动','政策观察'];
+  $('newsFilters').innerHTML = cats.map(c=>{
+    const n = c==='全部' ? ORDER.length : ORDER.filter(id=>ARTICLES[id].cat.includes(c)).length;
+    return `<button type="button" class="chip ${c===newsCat?'active':''}" data-news-cat="${c}">${c}${n?' '+n:''}</button>`;
+  }).join('');
+}
+function renderNews(){
+  renderNewsFilters();
+  const ids = ORDER.filter(id=> newsCat==='全部' || ARTICLES[id].cat.includes(newsCat));
+  $('newsList').innerHTML = ids.map(renderNewsItem).join('');
+  $('emptySearch').classList.toggle('hidden', ids.length>0);
+  $('newsCount').textContent = `共 ${ORDER.length} 篇文章 · 当前显示 ${ids.length} 篇`;
+}
+function renderMembers(){
+  const types = ['全部','理事单位','会员单位','观察员单位'];
+  $('memberFilters').innerHTML = types.map(t=>{
+    const n = t==='全部' ? MEMBERS.length : MEMBERS.filter(m=>m.type===t).length;
+    return `<button type="button" class="chip ${t===memberType?'active':''}" data-member-type="${t}">${t} ${n}</button>`;
+  }).join('');
+  $('msTotal').textContent = MEMBERS.length;
+  $('msCore').textContent = MEMBERS.filter(m=>m.type==='理事单位').length;
+  $('msMember').textContent = MEMBERS.filter(m=>m.type==='会员单位').length;
+  $('msObs').textContent = MEMBERS.filter(m=>m.type==='观察员单位').length;
+  const q = memberQuery.trim().toLowerCase();
+  const list = MEMBERS.filter(m=> (memberType==='全部'||m.type===memberType) && (!q || (m.name+' '+m.field+' '+m.short+' '+m.profile).toLowerCase().includes(q)));
+  $('memberGrid').innerHTML = list.map(m=>`
+    <div class="member-card" tabindex="0" role="button" data-member="${m.id}">
+      <div class="member-head">
+        <div class="member-logo">${esc(m.name.replace(/^贵阳|^贵州/,'').slice(0,2))}</div>
+        <div><h3>${m.name}</h3><span class="member-badge ${typeClass(m.type)}">${m.type}</span><span class="member-field">${m.field}</span></div>
+      </div>
+      <p class="member-desc">${m.short}</p>
+      <span class="member-more">查看单位简介 →</span>
+    </div>`).join('');
+  $('memberEmpty').classList.toggle('hidden', list.length>0);
+}
+function renderPolicies(){
+  $('policyFilters').innerHTML = POLICY_TAGS.map(t=>{
+    const n = t==='全部' ? POLICIES.length : POLICIES.filter(p=>p.tag===t).length;
+    return `<button type="button" class="chip ${t===policyTag?'active':''}" data-policy-tag="${t}">${t} ${n}</button>`;
+  }).join('');
+  const list = POLICIES.filter(p=> policyTag==='全部' || p.tag===policyTag);
+  $('policyList').innerHTML = list.map(p=>`
+    <div class="policy-item">
+      <div class="policy-date">${p.date}</div>
+      <div>
+        <span class="policy-tag">${p.tag}</span>
+        <h3><button type="button" data-policy="${p.id}">${p.title}</button></h3>
+        <p>${p.summary}</p>
+        <div class="policy-src">来源：本刊政策研究组整理</div>
+      </div>
+    </div>`).join('');
+  $('policyEmpty').classList.toggle('hidden', list.length>0);
+  $('policyCount').textContent = `共 ${POLICIES.length} 条政策信息 · 当前显示 ${list.length} 条`;
+}
+function openModal(title, html, wide){
+  $('modalTitle').textContent = title;
+  $('modalBody').innerHTML = html;
+  $('modalBox').classList.toggle('wide', !!wide);
+  $('modalMask').classList.add('show');
+}
+function closeModal(){ $('modalMask').classList.remove('show'); $('modalBox').classList.remove('wide'); }
+function openMember(id){
+  const m = memberById(id); if(!m) return;
+  const html = `<div class="member-avatar">${esc(m.name.replace(/^贵阳|^贵州/,'').slice(0,2))}</div>
+    <div class="member-modal-meta"><b>${esc(m.name)}</b><br>${m.type} ｜ ${m.field} ｜ 入会时间：${m.join}<br>办公地址：${m.addr}</div>
+    <div class="member-modal-text"><p style="margin:0 0 10px">${m.profile}</p><p style="margin:0;color:#7c8882;font-size:12px">以上信息由会员单位提供，仅用于行业交流。</p></div>`;
+  openModal(m.type + ' · 会员单位简介', html);
+}
+function openPolicy(id){
+  const p = policyById(id); if(!p) return;
+  const html = `<div class="policy-body"><div class="pol-meta">${p.date} ｜ 分类：${p.tag} ｜ 来源：本刊政策研究组整理</div>${p.body.map(x=>`<p>${x}</p>`).join('')}<p style="font-size:12px;color:#8b948f;border-top:1px solid #e6ebe8;padding-top:10px;margin-top:14px">说明：本文根据公开政策信息整理摘编，仅供参考；具体条款与执行要求以主管部门正式发布文件为准。</p></div>`;
+  openModal(p.title, html, true);
+}
+function openParkForm(){
+  const html = `<p style="margin-top:0">请填写以下基本信息，招商服务部将在 1–3 个工作日内与您联系。也可直接发送邮件至 park@gbio.duckdns.org。</p>
+    <form onsubmit="submitParkForm(event)">
+      <div class="form-row"><label>单位名称 *</label><input id="pfCompany" required type="text" placeholder="请输入企业或机构全称"></div>
+      <div class="form-row"><label>联系人 *</label><input id="pfName" required type="text" placeholder="姓名及职务"></div>
+      <div class="form-row"><label>联系邮箱 *</label><input id="pfEmail" required type="email" placeholder="name@example.com"></div>
+      <div class="form-row"><label>需求类型 *</label><select id="pfNeed" required><option value="">请选择</option><option>研发办公 / 企业总部</option><option>标准厂房 / 中试车间</option><option>医疗器械加速器</option><option>公共实验平台服务</option><option>其他合作事项</option></select></div>
+      <div class="form-row"><label>需求面积 / 补充说明</label><textarea id="pfNote" placeholder="例如：预计 2,000㎡ 研发办公，计划 2025 年内入驻"></textarea></div>
+      <div class="form-tip">提示：本表单仅用于园区招商意向登记，不会用于其他用途。提交后可在本页面查看登记回执。</div>
+      <button type="submit" class="btn-primary">提交意向登记</button>
+    </form>`;
+  openModal('预约看园 / 意向登记', html, true);
+}
+window.submitParkForm = function(e){
+  e.preventDefault();
+  const company = esc($('pfCompany').value.trim());
+  const name = esc($('pfName').value.trim());
+  const email = esc($('pfEmail').value.trim());
+  const need = esc($('pfNeed').value);
+  const note = esc($('pfNote').value.trim());
+  const code = 'GYBM-20250418-' + String(Math.floor(1000+Math.random()*9000));
+  $('modalBody').innerHTML = `<div class="form-success"><b>意向登记已记录</b><br>登记编号：${code}<br>单位：${company}<br>联系人：${name}（${email}）<br>需求：${need}${note?'<br>补充说明：'+note:''}<br><br>招商服务部将在 1–3 个工作日内通过邮箱与您联系。如需补充材料，可回复确认邮件或致电园区企业服务中心。</div><p class="form-tip" style="margin-top:12px">本条为页面演示回执，未向外部服务器发送数据。</p>`;
+};
+function doSearch(raw){
+  const q = (raw||'').trim();
+  if(!q) return;
+  const hash = '#/search/' + encodeURIComponent(q);
+  if(location.hash === hash){ renderSearch(q); } else { location.hash = hash; }
+}
+function renderSearch(q){
+  const query = (q||'').trim();
+  $('searchInput').value = query;
+  if(!query){ $('searchSummary').textContent = '请输入关键词进行搜索。'; $('searchResults').innerHTML=''; return; }
+  const ql = query.toLowerCase();
+  const arts = ORDER.filter(id=>{
+    const a=ARTICLES[id];
+    return (a.title+' '+a.summary+' '+a.cat.join(' ')+' '+a.author+' '+stripHtml(a.body)).toLowerCase().includes(ql);
+  });
+  const mems = MEMBERS.filter(m=> (m.name+' '+m.field+' '+m.type+' '+m.short+' '+m.profile).toLowerCase().includes(ql));
+  const pols = POLICIES.filter(p=> (p.title+' '+p.summary+' '+p.tag+' '+p.body.join(' ')).toLowerCase().includes(ql));
+  $('searchSummary').textContent = `关键词“${query}”：共找到 ${arts.length+mems.length+pols.length} 条结果（文章 ${arts.length} · 会员 ${mems.length} · 政策 ${pols.length}）`;
+  let html='';
+  if(arts.length) html += `<div class="search-group"><h3>文章（${arts.length}）</h3>${arts.map(id=>{const a=ARTICLES[id];return `<a href="#/article/${id}" class="search-hit open-article" data-id="${id}"><strong><em>${a.cat[0]}</em>${a.title}</strong><span>${a.date.slice(0,10)} · ${a.summary}</span></a>`}).join('')}</div>`;
+  if(mems.length) html += `<div class="search-group"><h3>会员单位（${mems.length}）</h3>${mems.map(m=>`<button type="button" class="search-hit" data-member="${m.id}"><strong><em>${m.type}</em>${m.name}</strong><span>${m.field} · ${m.short}</span></button>`).join('')}</div>`;
+  if(pols.length) html += `<div class="search-group"><h3>政策转载（${pols.length}）</h3>${pols.map(p=>`<button type="button" class="search-hit" data-policy="${p.id}"><strong><em>${p.tag}</em>${p.title}</strong><span>${p.date} · ${p.summary}</span></button>`).join('')}</div>`;
+  if(!html) html = '<div class="empty">没有找到相关内容，请尝试其他关键词。</div>';
+  $('searchResults').innerHTML = html;
+}
+function setFont(px){
+  $('artBody').style.fontSize = px + 'px';
+  document.querySelectorAll('[data-font]').forEach(b=>b.classList.toggle('on', b.dataset.font===String(px)));
 }
 function openArticle(id){
-  const a=ARTICLES[id]; if(!a) return;
-  document.getElementById('artTitle').textContent=a.title;
-  document.getElementById('artMeta').textContent=`${a.date} · 作者：${a.author} · 阅读 ${a.reads}`;
-  document.getElementById('artBody').innerHTML=a.body;
-  homeView.classList.add('hidden'); aboutView.classList.add('hidden'); articleView.classList.remove('hidden');
+  const a = ARTICLES[id]; if(!a) return;
+  $('artTitle').textContent = a.title;
+  $('artMeta').textContent = `${a.date} · 作者：${a.author} · 阅读 ${a.reads}`;
+  $('artTags').innerHTML = a.cat.map(c=>`<span>${c}</span>`).join('');
+  $('artBody').innerHTML = a.body;
+  $('artBody').style.fontSize = '17px';
+  document.querySelectorAll('[data-font]').forEach(b=>b.classList.toggle('on', b.dataset.font==='17'));
+  const relMap = { a1:["a2","a8","a13","a15"], a13:["a14","a15","a1","a10"], a11:["a12","a15","a9"], a14:["a9","a6","a13"], a15:["a13","a4","a1"], a9:["a6","a14","a1"] };
+  const rel = (relMap[id] || ORDER.filter(x=> x!==id && ARTICLES[x].cat.some(c=>a.cat.includes(c)))).slice(0,4);
+  $('artRelated').innerHTML = rel.length ? `<h4>相关阅读</h4><ul>${rel.map(x=>`<li><a href="#/article/${x}" class="open-article" data-id="${x}">${ARTICLES[x].title}</a></li>`).join('')}</ul>` : '';
+}
+
+function hideAllViews(){ document.querySelectorAll('.view').forEach(v=>v.classList.add('hidden')); }
+function setSidebar(key){ $('sidebar').innerHTML = SIDEBAR[key] || SIDEBAR.default; }
+function setActiveNav(route){
+  document.querySelectorAll('.mainnav a').forEach(a=>a.classList.toggle('active', a.dataset.route===route));
+}
+function renderRoute(){
+  const raw = location.hash.replace(/^#\/?/, '');
+  const parts = raw.split('/');
+  const route = parts[0] || 'home';
+  hideAllViews();
+  if(route==='article' && ARTICLES[parts[1]]){
+    openArticle(parts[1]); $('articleView').classList.remove('hidden'); setSidebar('article'); setActiveNav('news');
+  } else if(route==='news'){
+    renderNews(); $('newsView').classList.remove('hidden'); setSidebar('news'); setActiveNav('news');
+  } else if(route==='members'){
+    renderMembers(); $('membersView').classList.remove('hidden'); setSidebar('members'); setActiveNav('members');
+  } else if(route==='policy'){
+    renderPolicies(); $('policyView').classList.remove('hidden'); setSidebar('policy'); setActiveNav('policy');
+  } else if(route==='park'){
+    $('parkView').classList.remove('hidden'); setSidebar('park'); setActiveNav('park');
+  } else if(route==='about'){
+    $('aboutView').classList.remove('hidden'); setSidebar('about'); setActiveNav('about');
+  } else if(route==='search'){
+    renderSearch(decodeURIComponent(parts.slice(1).join('/'))); $('searchView').classList.remove('hidden'); setSidebar('search'); setActiveNav('');
+  } else {
+    renderHome(); $('homeView').classList.remove('hidden'); setSidebar('home'); setActiveNav('home');
+  }
   window.scrollTo(0,0);
 }
+
 document.addEventListener('click', e=>{
-  const open=e.target.closest('.open-article');
-  if(open){ e.preventDefault(); openArticle(open.dataset.id); return; }
-  if(e.target.closest('#backHome') || e.target.closest('.back-home')){ e.preventDefault(); showHome(); return; }
-  const nav=e.target.closest('[data-nav="home"]');
-  if(nav){ e.preventDefault(); showHome(); return; }
-  const m=e.target.closest('[data-modal]');
-  if(m){ e.preventDefault(); const item=MODALS[m.dataset.modal]; if(item){ document.getElementById('modalTitle').textContent=item[0]; document.getElementById('modalBody').innerHTML=item[1]; document.getElementById('modalMask').classList.add('show'); } }
+  const open = e.target.closest('.open-article');
+  if(open){ e.preventDefault(); const id=open.dataset.id; if(location.hash === '#/article/'+id){ renderRoute(); } else { location.hash = '#/article/'+id; } return; }
+  const mem = e.target.closest('[data-member]');
+  if(mem){ e.preventDefault(); openMember(mem.dataset.member); return; }
+  const pol = e.target.closest('[data-policy]');
+  if(pol){ e.preventDefault(); openPolicy(pol.dataset.policy); return; }
+  const nf = e.target.closest('[data-news-cat]');
+  if(nf){ newsCat = nf.dataset.newsCat; renderNews(); return; }
+  const mf = e.target.closest('[data-member-type]');
+  if(mf){ memberType = mf.dataset.memberType; renderMembers(); return; }
+  const pf = e.target.closest('[data-policy-tag]');
+  if(pf){ policyTag = pf.dataset.policyTag; if(location.hash === '#/policy'){ renderPolicies(); } else { location.hash = '#/policy'; } return; }
+  const font = e.target.closest('[data-font]');
+  if(font){ setFont(font.dataset.font); return; }
+  const modal = e.target.closest('[data-modal]');
+  if(modal){ e.preventDefault(); const key=modal.dataset.modal;
+    if(key==='parkForm'){ openParkForm(); return; }
+    const item = MODALS[key]; if(item){ openModal(item[0], item[1]); }
+    return;
+  }
+  if(e.target.closest('#modalClose')){ closeModal(); return; }
 });
-document.getElementById('modalClose').onclick=()=>document.getElementById('modalMask').classList.remove('show');
-document.getElementById('modalMask').addEventListener('click', e=>{ if(e.target.id==='modalMask') e.currentTarget.classList.remove('show'); });
-document.getElementById('searchBtn').onclick=()=>{ showHome(); renderList(document.getElementById('searchInput').value); };
-document.getElementById('searchInput').addEventListener('keydown', e=>{ if(e.key==='Enter'){ showHome(); renderList(e.target.value); } });
-const now=new Date(); document.getElementById('today').textContent = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')} 星期${['日','一','二','三','四','五','六'][now.getDay()]}`;
-renderList();
+document.getElementById('modalMask').addEventListener('click', e=>{ if(e.target.id==='modalMask') closeModal(); });
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape' && $('modalMask').classList.contains('show')) closeModal();
+  if(e.key==='Enter' && e.target && e.target.classList && e.target.classList.contains('member-card')){ openMember(e.target.dataset.member); }
+});
+$('searchBtn').addEventListener('click', ()=>doSearch($('searchInput').value));
+$('searchInput').addEventListener('keydown', e=>{ if(e.key==='Enter'){ doSearch(e.target.value); } });
+$('memberSearch').addEventListener('input', e=>{ memberQuery = e.target.value; renderMembers(); });
+window.addEventListener('hashchange', renderRoute);
+
+renderHome();
+renderRoute();
 </script>
 </body>
 </html>
