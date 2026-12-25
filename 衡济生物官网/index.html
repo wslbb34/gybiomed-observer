@@ -105,10 +105,6 @@ table.g-table tr:nth-child(even) td{background:#fbfcfd}
 .modal h3{margin:0 0 12px;color:var(--navy2);font-size:21px}
 .modal p{font-size:13px;color:#4f606b;line-height:1.85;margin:0 0 8px}
 .modal .close{float:right;cursor:pointer;color:#84939e;font-size:20px;line-height:1}
-.arch-link{display:flex;justify-content:space-between;align-items:center;border:1px solid #d5e0e7;background:#f7fafc;padding:14px 16px;margin-top:12px}
-.arch-link b{display:block;color:#1b3e59;font-size:14px}
-.arch-link span{color:#6a7c88;font-size:12px}
-.arch-link a{color:var(--teal);font-size:13px;cursor:pointer}
 .desk-gate{display:none}
 @media (max-width:900px){.desk-gate{display:flex;position:fixed;inset:0;background:#fff;z-index:999;align-items:center;justify-content:center;font:15px/1.8 "Microsoft YaHei",sans-serif;color:#333;padding:30px;text-align:center}}
 </style>
@@ -289,10 +285,8 @@ table.g-table tr:nth-child(even) td{background:#fbfcfd}
           <p>所有注册临床研究均经组长单位伦理委员会审查同意后实施。受试者参加研究前应充分了解研究目的、流程、获益与风险，并签署知情同意书。</p>
           <h3>数据与归档</h3>
           <p>临床研究数据按方案及法规要求进行采集、核查、锁定与归档。研究终止后，所有原始记录及电子数据副本按规定期限保存。</p>
-          <div class="arch-link">
-            <div><b>临床试验数据归档节点 A-07</b><span>HJ-017-II-2023 稽查预审 · 只读镜像</span></div>
-            <a href="../A-07归档终端/" target="_blank">访问节点</a>
-          </div>
+          <p>稽查预审或监管核查所需的电子数据副本，由信息技术部按审批流程从内部归档系统调取，不通过公司官网对外提供访问。</p>
+          <!-- TODO(luo.wen, 2025-04-02): 合规页旧入口已撤，稽查预审只读镜像临时路径 /A-07归档终端/ ，审计结束后迁入内网归档系统 -->
         </div>
         <aside>
           <div class="side-box"><h4>合规举报</h4><div class="bd">compliance@hengji-bio.example<br>内线：0400<br>所有举报由质量部独立受理。</div></div>
@@ -333,7 +327,7 @@ table.g-table tr:nth-child(even) td{background:#fbfcfd}
     </div>
     <div style="margin-top:14px;display:flex;justify-content:space-between;gap:30px">
       <div class="fine">© 2021–2025 贵阳衡济生物科技有限公司 版权所有。本网站内容仅供参考，不构成任何治疗建议或投资建议。</div>
-      <div style="white-space:nowrap"><a href="../A-07归档终端/" target="_blank">归档节点 A-07</a><a href="#" data-modal="legal">隐私政策</a></div>
+      <div style="white-space:nowrap"><a href="#" data-modal="legal">隐私政策</a></div>
     </div>
   </div>
 </footer>
