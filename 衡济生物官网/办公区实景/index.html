@@ -180,8 +180,8 @@ body.ready .loading{opacity:0}
   const detailMask = $('#detailMask'), detailBody = $('#detailBody'), detailKicker = $('#detailKicker');
 
   const MIN_Z = 1, MAX_Z = 8;
-  // notebook region (fractions of the 16:9 frame): open locker shelf, lower compartment
-  const HOT = { x: 0.668, y: 0.654, hw: 0.038, hh: 0.055, minZoom: 1.8 };
+  // notebook region (fractions of the 16:9 frame): upright handwritten page inside the open locker
+  const HOT = { x: 0.672, y: 0.626, hw: 0.036, hh: 0.064, minZoom: 1.8 };
 
   let scale = 1, tx = 0, ty = 0, vw = 0, vh = 0;
   let down = null, moved = false;
