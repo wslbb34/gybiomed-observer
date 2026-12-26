@@ -3,234 +3,627 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=1280">
+<meta name="description" content="贵阳澄明医院药物临床试验机构：机构概况、临床试验项目、受试者招募、机构动态与专业组团队（虚构示例站点）。">
 <title>贵阳澄明医院 · 药物临床试验机构</title>
 <style>
-:root{--blue:#1a5c99;--blue2:#124677;--sky:#eaf2f9;--ink:#24323d;--muted:#6d7c87;--line:#dbe4ec;--bg:#f3f6f9;--white:#fff;--accent:#c48a3f}
+:root{
+  --green:#239A86;--green-d:#177666;--green-deep:#124F45;--green-l:#DEF1EE;--mint:#F2F9F8;
+  --ink:#2E3B39;--muted:#70817E;--line:#DAE8E6;--white:#fff;--red:#D9534A;--orange:#E77C32;
+  --shadow:0 14px 34px rgba(20,80,70,.07);--shadow-lg:0 22px 48px rgba(20,80,70,.14);
+}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 html,body{margin:0;padding:0}
-body{font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;color:var(--ink);background:#fff;font-size:14px;line-height:1.75;min-width:1240px}
-a{color:inherit;text-decoration:none}
-a:hover{color:var(--blue)}
-.wrap{width:1180px;margin:0 auto}
-.top{background:var(--blue2);color:#d7e6f4;font-size:12px;height:34px;line-height:34px}
-.top .wrap{display:flex;justify-content:space-between}
-.top a{margin-left:16px;color:#d7e6f4}
-.hospital-head{background:#fff;border-bottom:1px solid var(--line)}
-.hospital-head .wrap{display:flex;align-items:center;justify-content:space-between;padding:22px 0 18px}
-.brand{display:flex;align-items:center;gap:14px}
-.crest{width:52px;height:52px;border-radius:50%;border:2px solid var(--blue);color:var(--blue);display:flex;align-items:center;justify-content:center;font-family:"SimSun",serif;font-size:24px;font-weight:700;position:relative}
-.crest:before{content:"";position:absolute;inset:4px;border:1px solid #b7cfe5;border-radius:50%}
-.brand h1{margin:0;font-family:"SimSun","Songti SC",serif;font-size:28px;letter-spacing:2px;color:#153b61;line-height:1.2}
-.brand .sub{font-size:12px;color:#7a8b97;letter-spacing:1px;margin-top:4px}
-.brand .dept{font-family:"Microsoft YaHei",sans-serif;font-size:16px;font-weight:600;color:var(--blue);letter-spacing:1px;margin-top:2px}
-.head-contact{font-size:12px;color:#6d7c87;text-align:right;line-height:1.8}
-.head-contact b{color:var(--blue2);font-size:13px}
-.nav{background:var(--blue);color:#fff;height:46px}
-.nav .wrap{display:flex;align-items:center;height:46px}
-.nav a{padding:0 24px;height:46px;line-height:46px;font-size:15px;cursor:pointer;letter-spacing:.5px}
-.nav a:hover,.nav a.active{background:var(--blue2);color:#fff}
-.notice-bar{background:#f8fafc;border-bottom:1px solid var(--line);font-size:13px;color:#546571}
-.notice-bar .wrap{height:40px;line-height:40px;display:flex;gap:16px;align-items:center;overflow:hidden}
-.notice-bar b{color:var(--accent);white-space:nowrap;font-weight:600}
-.notice-bar a{cursor:pointer;white-space:nowrap}
-.banner{background:linear-gradient(100deg,#134878 0%,#1b629c 62%,#2a7aad 100%);color:#fff;position:relative;overflow:hidden}
-.banner:before{content:"";position:absolute;right:40px;top:-70px;width:420px;height:420px;border:1px solid rgba(255,255,255,.14);border-radius:50%}
-.banner:after{content:"";position:absolute;right:170px;top:10px;width:300px;height:300px;border:1px solid rgba(255,255,255,.1);border-radius:50%}
-.banner .wrap{position:relative;z-index:2;padding:52px 0 48px}
-.banner .kicker{font-size:12px;letter-spacing:2px;color:#b8d9f3;margin-bottom:14px}
-.banner h2{font-family:"SimSun",serif;font-size:38px;line-height:1.35;margin:0 0 14px;font-weight:700;letter-spacing:2px}
-.banner p{margin:0;color:#d6e7f6;font-size:15px;max-width:700px;line-height:1.85}
-.page{padding:42px 0 64px;background:#fff}
-.page.alt{background:var(--bg)}
-.crumb{font-size:12px;color:#8796a1;margin-bottom:18px}
-.crumb a{color:#60798c;cursor:pointer}
-.page-title{margin:0 0 8px;font-size:28px;color:#163f66;letter-spacing:1px}
-.page-desc{margin:0 0 28px;color:var(--muted);font-size:14px}
-.two-col{display:grid;grid-template-columns:1fr 310px;gap:40px}
-.prose p{font-size:15px;line-height:1.95;margin:0 0 16px;color:#35444f}
-.prose h3{font-size:18px;color:#17436d;margin:26px 0 12px;padding-left:10px;border-left:3px solid var(--blue)}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:28px}
-.stat{border:1px solid var(--line);background:#fbfdff;padding:18px 20px}
-.stat .n{font-size:28px;color:var(--blue);font-weight:700;line-height:1.2}
-.stat .t{font-size:12px;color:#758591;margin-top:5px}
-.card{border:1px solid var(--line);background:#fff;margin-bottom:24px}
-.card .hd{padding:13px 18px;border-bottom:1px solid var(--line);background:#f7fafc;font-weight:600;color:#1a466f;display:flex;justify-content:space-between;align-items:center;font-size:15px}
-.card .bd{padding:16px 20px 20px}
-.card .bd p{margin:0 0 8px;font-size:13px;color:#52636f;line-height:1.8}
-.notice-list{list-style:none;margin:0;padding:0}
-.notice-list li{padding:14px 0;border-bottom:1px dashed #dbe4ec;display:grid;grid-template-columns:94px 1fr;gap:14px}
-.notice-list li:last-child{border-bottom:0}
-.notice-list .d{font-size:12px;color:#8a99a4;padding-top:3px}
-.notice-list h4{margin:0 0 4px;font-size:16px;font-weight:600;line-height:1.55}
-.notice-list h4 a{cursor:pointer}
-.notice-list p{margin:0;color:#71818c;font-size:13px}
-table.g-table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 18px}
-table.g-table th{background:#edf4fa;color:#244661;text-align:left;padding:10px 12px;border:1px solid #d7e2eb;font-weight:600}
-table.g-table td{padding:10px 12px;border:1px solid #d7e2eb;color:#3f505d;vertical-align:top}
-table.g-table tr:nth-child(even) td{background:#fbfdff}
-table.g-table th.photo-head{width:66px;text-align:center}
-table.g-table td.photo-cell{width:66px;padding:6px 8px;text-align:center;vertical-align:middle;background:#fbfdff}
-.staff-photo{display:block;width:46px;height:58px;object-fit:cover;object-position:50% 30%;border:1px solid #c7d6e3;background:#eef3f7;box-shadow:0 1px 3px rgba(20,55,85,.14)}
-.staff-photo-lg{display:block;width:96px;height:122px;object-fit:cover;object-position:50% 30%;border:1px solid #c2d2df;background:#eef3f7;box-shadow:0 2px 6px rgba(20,55,85,.14);margin:2px 0}
-.tag{display:inline-block;padding:1px 8px;font-size:12px;border:1px solid #c6d8e8;color:#1f5b8e;background:#f2f8fd}
-.tag.gray{color:#6f7c86;border-color:#d6dde3;background:#f7f9fa}
-.tag.red{color:#8b4a3d;border-color:#e4c9c1;background:#fbf3f0}
-.side-box{border:1px solid var(--line);background:#fff;margin-bottom:22px}
-.side-box h4{margin:0;padding:12px 16px;border-bottom:1px solid var(--line);background:#f7fafc;font-size:15px;color:#17436d}
-.side-box .bd{padding:13px 16px 16px;font-size:13px;color:#546571;line-height:1.85}
-.side-box .bd p{margin:0 0 8px}
-.side-box a{cursor:pointer;color:var(--blue)}
-.side-links{list-style:none;margin:0;padding:0}
-.side-links li{padding:7px 0;border-bottom:1px dotted #dce5ed}
-.side-links li:last-child{border-bottom:0}
-.article h1{font-size:27px;line-height:1.45;color:#153b61;margin:0 0 10px}
-.article .meta{font-size:12px;color:#8a99a4;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:22px}
-.article-body p{font-size:15px;line-height:2;margin:0 0 16px;color:#2f3f4b}
-.article-body p.noindent{text-indent:0}
-.article-body h3{font-size:17px;color:#17436d;margin:24px 0 10px}
-.back{display:inline-block;cursor:pointer;color:#5d7e97;font-size:13px;margin-bottom:16px}
-.info-table{width:100%;border-collapse:collapse;margin:14px 0 22px}
-.info-table th{width:150px;background:#f6f9fc;text-align:left;padding:9px 12px;border:1px solid #dbe4ec;color:#526572;font-weight:500;font-size:13px;vertical-align:top}
-.info-table td{padding:9px 12px;border:1px solid #dbe4ec;font-size:13px;color:#344754}
-.steps{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);margin:18px 0 24px}
-.step{padding:13px 10px;border-right:1px solid var(--line);text-align:center;background:#fbfdff}
-.step:last-child{border-right:0}
-.step b{display:block;color:var(--blue);font-size:13px}
-.step span{font-size:11px;color:#7a8b97}
-.poster{border:1px solid #cfdde9;background:#f7fbff;padding:30px 34px;margin:10px 0 24px;position:relative}
-.poster .stamp{position:absolute;right:30px;top:26px;border:2px solid #b8624e;color:#b8624e;padding:4px 12px;font-size:13px;transform:rotate(-6deg);letter-spacing:1px;opacity:.85}
-.poster h2{margin:0 0 8px;font-family:"SimSun",serif;font-size:28px;color:#143f68;letter-spacing:1px}
-.poster .sub{color:#60798c;font-size:13px;margin-bottom:18px}
-.poster h3{font-size:15px;color:#1d4f7c;margin:16px 0 6px}
-.poster p,.poster li{font-size:13px;color:#425666;line-height:1.85}
-.poster ul{margin:4px 0 0;padding-left:20px}
-.poster .contact{margin-top:18px;padding-top:14px;border-top:1px dashed #c3d4e3;font-size:13px;color:#294d6b}
-.footer{background:#143b5d;color:#bfd4e5;font-size:12px;line-height:1.9;padding:26px 0 32px}
-.footer .wrap{display:flex;justify-content:space-between;gap:40px}
-.footer a{color:#d6e6f3;margin-right:15px;cursor:pointer}
-.footer .fine{color:#8ba7bd;max-width:720px}
+body{font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",Arial,sans-serif;color:var(--ink);background:#fff;font-size:14px;line-height:1.8;min-width:1280px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none;cursor:pointer}
+a:hover{color:var(--green)}
+img{max-width:100%;display:block;border:0}
+button{font-family:inherit}
+.wrap{width:calc(100% - 80px);max-width:1360px;margin:0 auto}
 .hidden{display:none!important}
-.modal-mask{position:fixed;inset:0;background:rgba(6,18,30,.55);display:none;align-items:center;justify-content:center;z-index:60}
-.modal-mask.show{display:flex}
-.modal{background:#fff;width:640px;max-height:76vh;overflow:auto;padding:26px 30px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
-.modal h3{margin:0 0 12px;color:#17436d;font-size:21px}
-.modal p{font-size:13px;color:#50636f;line-height:1.85;margin:0 0 8px}
-.modal .close{float:right;color:#8697a3;font-size:20px;cursor:pointer;line-height:1}
 .desk-gate{display:none}
-@media (max-width:900px){.desk-gate{display:flex;position:fixed;inset:0;background:#fff;z-index:999;align-items:center;justify-content:center;font:15px/1.8 "Microsoft YaHei",sans-serif;color:#333;padding:30px;text-align:center}}
+@media(max-width:1024px){.desk-gate{display:flex;position:fixed;inset:0;z-index:9999;background:#239A86;color:#fff;font-size:18px;align-items:center;justify-content:center}}
+
+/* ---------- top overlay header ---------- */
+.site-top{position:absolute;top:0;left:0;right:0;z-index:90;color:#fff;background:linear-gradient(180deg,rgba(12,70,60,.52) 0%,rgba(12,70,60,.16) 62%,rgba(12,70,60,0) 100%)}
+.utility{height:36px;line-height:36px;font-size:12.5px;color:rgba(255,255,255,.92)}
+.utility .wrap{display:flex;justify-content:space-between;align-items:center}
+.utility a{margin-left:20px;color:rgba(255,255,255,.96)}
+.utility a:hover{color:#fff;text-decoration:underline}
+.head-in{display:flex;align-items:center;justify-content:space-between;padding:12px 0 16px}
+.brand{display:flex;align-items:center;gap:14px;color:#fff}
+.brand .crest{width:62px;height:62px;flex:0 0 62px;filter:drop-shadow(0 4px 10px rgba(10,70,60,.25))}
+.crest svg{width:100%;height:100%;display:block}
+.brand h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:3px;font-weight:700;color:#fff;text-shadow:0 2px 12px rgba(12,76,66,.42)}
+.brand .sub{font-size:11.5px;letter-spacing:1.1px;color:rgba(255,255,255,.9);margin-top:4px;text-transform:uppercase;text-shadow:0 1px 8px rgba(12,76,66,.42);white-space:nowrap}
+.main-nav{display:flex;align-items:center;gap:6px}
+.main-nav a{padding:10px 18px;border-radius:999px;font-size:16.5px;font-weight:600;letter-spacing:.5px;color:#fff;white-space:nowrap;text-shadow:0 2px 10px rgba(8,66,56,.4);transition:.22s}
+.main-nav a:hover{background:rgba(255,255,255,.22);color:#fff}
+.main-nav a.active{background:var(--green);box-shadow:0 8px 20px rgba(16,100,86,.3);text-shadow:none}
+.is-sub .main-nav a.active{background:#fff;color:#177666;box-shadow:0 8px 22px rgba(8,60,52,.25)}
+.is-sub .site-top{background:linear-gradient(180deg,rgba(10,64,55,.42) 0%,rgba(10,64,55,.08) 62%,rgba(10,64,55,0) 100%)}
+
+/* ---------- home hero ---------- */
+.home-hero{position:relative;height:620px;overflow:hidden;background:linear-gradient(180deg,#d2ede8 0%,#e8f7f4 45%,#f7fdfc 78%,#fff 100%)}
+.hero-bg{position:absolute;top:0;right:0;width:78%;height:100%;background:url("assets/hero_hospital.jpg") right center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 27%,#000 56%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 27%,#000 56%)}
+.home-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:105px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff);z-index:2;pointer-events:none}
+.hero-leaf{position:absolute;left:-30px;top:74px;width:360px;height:320px;opacity:.42;pointer-events:none;z-index:1}
+.hero-inner{position:relative;z-index:5;padding-top:166px}
+.hero-copy{max-width:650px}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.74);border:1px solid rgba(35,154,134,.24);color:#177666;font-size:13.5px;font-weight:600;letter-spacing:1.5px;margin-bottom:20px;backdrop-filter:blur(6px)}
+.hero-kicker i{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 0 4px rgba(35,154,134,.16)}
+.hero-copy h2{margin:0;font-size:86px;line-height:1.08;letter-spacing:10px;font-weight:800;color:#1C917C;text-shadow:0 2px 0 rgba(255,255,255,.9),0 14px 32px rgba(35,154,134,.16)}
+.hero-copy .slogan{margin:14px 0 16px;font-size:27px;letter-spacing:4px;color:var(--green-deep);font-weight:700}
+.hero-copy p{margin:0;max-width:560px;font-size:15.5px;line-height:1.95;color:#375B55}
+.hero-actions{margin-top:28px;display:flex;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 26px;border-radius:999px;font-size:15px;font-weight:600;transition:.25s;cursor:pointer;border:1px solid transparent}
+.btn-solid{background:var(--green);color:#fff;box-shadow:0 12px 26px rgba(35,154,134,.3)}
+.btn-solid:hover{background:#1C8674;color:#fff;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.8);color:#177666;border-color:rgba(35,154,134,.36)}
+.btn-ghost:hover{background:#fff;color:#177666;border-color:var(--green);transform:translateY(-2px)}
+.hero-search{position:absolute;right:0;top:452px;z-index:9;width:480px;display:flex;align-items:center;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.95);border-radius:999px;padding:8px 8px 8px 26px;box-shadow:0 18px 45px rgba(20,90,78,.18)}
+.hero-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:15px;color:#234;height:42px;font-family:inherit}
+.hero-search input::placeholder{color:#7A908D}
+.hero-search button{width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:0;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 18px rgba(35,154,134,.32);transition:.2s}
+.hero-search button:hover{background:#1C8674}
+.hero-search button svg{width:21px;height:21px}
+.search-results{display:none;position:absolute;left:0;right:0;top:64px;background:#fff;border-radius:18px;padding:12px;box-shadow:0 24px 60px rgba(20,80,70,.22);border:1px solid var(--line);z-index:30;max-height:360px;overflow:auto}
+.search-results.show{display:block}
+.search-item{display:block;padding:10px 14px;border-radius:10px;cursor:pointer}
+.search-item:hover{background:var(--mint)}
+.search-item b{display:block;font-size:14px;color:#1E7D6E;font-weight:600;line-height:1.55}
+.search-item span{display:block;font-size:12px;color:#7B8D8A;margin-top:2px}
+.search-empty{padding:14px;color:#7B8D8A;font-size:13px}
+
+/* ---------- quick operations ---------- */
+.ops{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;padding:6px 0 58px}
+.op{height:96px;border-radius:8px;color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;box-shadow:0 12px 24px rgba(20,80,70,.12);transition:.25s;position:relative;overflow:hidden}
+.op::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.24),transparent 52%)}
+.op:hover{transform:translateY(-5px);color:#fff;box-shadow:0 18px 32px rgba(20,80,70,.2)}
+.op svg{width:38px;height:38px;flex:0 0 38px;position:relative;z-index:2}
+.op .op-t{position:relative;z-index:2;line-height:1.2}
+.op b{display:block;font-size:19px;letter-spacing:1px}
+.op small{display:block;font-size:11px;opacity:.9;letter-spacing:.4px;margin-top:4px}
+.op1{background:linear-gradient(90deg,#DF582A 2%,#DC4A50 99%)}
+.op2{background:linear-gradient(90deg,#13BFBF 0%,#2598BE 100%)}
+.op3{background:linear-gradient(90deg,#8671C4 0%,#7F68D3 100%)}
+.op4{background:linear-gradient(90deg,#DE832D 0%,#F7A348 100%)}
+.op5{background:linear-gradient(90deg,#15BF7E 0%,#24BE92 100%)}
+
+/* ---------- section title ---------- */
+.sec{margin-bottom:84px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.sec-title{display:flex;align-items:baseline;gap:14px;margin:0;line-height:1;position:relative;padding-left:2px}
+.sec-title::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--green);align-self:flex-start;margin-top:2px;margin-right:2px;box-shadow:0 0 0 5px rgba(35,154,134,.13)}
+.sec-title .zh{font-size:36px;font-weight:800;color:#1D8B78;letter-spacing:2px}
+.sec-title .en{font-size:42px;font-weight:900;letter-spacing:1px;color:transparent;-webkit-text-stroke:1.5px #C6E2DD;font-family:Arial,Helvetica,sans-serif;text-transform:uppercase}
+.more-link{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:#4B6561;padding:7px 12px 7px 18px;border-radius:999px;border:1px solid #CFE5E0;transition:.2s}
+.more-link i{width:22px;height:22px;border-radius:50%;background:#D9534A;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;line-height:1}
+.more-link:hover{border-color:var(--green);color:var(--green);background:#F7FCFB}
+
+/* ---------- stats strip ---------- */
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(180deg,#F4FAF9,#FBFEFE);border:1px solid #E2F0ED;border-radius:16px;padding:26px 16px;margin:-26px 0 76px;box-shadow:0 12px 30px rgba(20,80,70,.05)}
+.stat{text-align:center;border-right:1px solid #DDEFEA}
+.stat:last-child{border-right:0}
+.stat .n{font-family:Georgia,"Times New Roman",serif;font-size:40px;line-height:1.1;color:var(--green);font-weight:700}
+.stat .t{font-size:13px;color:#6B807C;margin-top:6px;letter-spacing:.5px}
+
+/* ---------- news + notices ---------- */
+.news-notice{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.06fr);gap:34px;align-items:stretch}
+.news-grid{display:grid;grid-template-columns:1.06fr 1fr;grid-template-rows:1fr 1fr;gap:18px;min-height:404px}
+.news-feature{grid-row:1 / span 2;position:relative;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:404px;box-shadow:0 16px 36px rgba(20,80,70,.13);color:#fff;background:#1a5f55}
+.news-feature img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.5s;z-index:0}
+.news-feature::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,42,36,0) 30%,rgba(7,42,36,.86) 100%);z-index:1}
+.news-feature:hover img{transform:scale(1.05)}
+.news-feature .cap{position:relative;z-index:2;padding:26px 24px 22px}
+.news-feature .date{font-size:12px;opacity:.88;letter-spacing:.5px;margin-bottom:6px}
+.news-feature h3{margin:0;font-size:20px;line-height:1.5;font-weight:700;color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.news-feature p{margin:8px 0 0;font-size:13px;line-height:1.7;color:rgba(255,255,255,.84);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.news-mini{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #E4F0EE;border-radius:14px;padding:14px;box-shadow:0 12px 28px rgba(20,80,70,.06);transition:.25s;min-height:0;min-width:0}
+.news-mini:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(20,80,70,.12);border-color:#CBE7E1;color:inherit}
+.news-mini img{width:142px;height:104px;object-fit:cover;border-radius:10px;flex:0 0 142px}
+.news-mini .txt{min-width:0}
+.news-mini .date{font-size:12px;color:#239A86;font-weight:600;margin-bottom:5px}
+.news-mini h3{margin:0;font-size:15px;line-height:1.55;color:#2C3E3B;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.news-mini p{margin:5px 0 0;font-size:12.5px;line-height:1.6;color:#819390;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.notice-panel{background:linear-gradient(180deg,#F2FAF8 0%,#E9F6F3 100%);border-radius:14px;padding:18px 26px 8px;border:1px solid #DDEFEA}
+.notice-panel .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed #C8E2DC;padding-bottom:10px}
+.notice-panel .top b{font-size:16px;color:#1B7C6C;letter-spacing:1px}
+.notice-panel .top a{font-size:12.5px;color:#5E7D78}
+.notice-panel .top a:hover{color:var(--green)}
+.notice-panel .notice-list li{padding:15px 0;border-bottom:1px dashed rgba(35,154,134,.18)}
+.notice-panel .notice-list li:last-child{border-bottom:0}
+.notice-list{list-style:none;margin:0;padding:0}
+.notice-list li{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid #EDF6F4;align-items:flex-start}
+.notice-list li:last-child{border-bottom:0}
+.notice-list .d{flex:0 0 72px;text-align:center;padding-top:2px}
+.notice-list .d b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:30px;line-height:1;color:#219982;font-weight:700}
+.notice-list .d span{display:block;font-size:11.5px;color:#7AA39C;margin-top:5px;letter-spacing:.2px}
+.notice-list h4{margin:0 0 4px;font-size:15px;line-height:1.55;font-weight:600;color:#2B3E3A}
+.notice-list h4 a{cursor:pointer}
+.notice-list h4 a:hover{color:var(--green)}
+.notice-list p{margin:0;font-size:12.5px;line-height:1.65;color:#8A9B98;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ---------- departments architecture ---------- */
+.dept-layout{display:grid;grid-template-columns:272px minmax(0,1fr);align-items:start}
+.dept-tabs{background:linear-gradient(180deg,#239A86 0%,#1B8674 100%);border-radius:16px;padding:20px 0;box-shadow:0 18px 40px rgba(20,110,96,.22)}
+.dept-tab{display:flex;align-items:center;gap:14px;width:100%;padding:17px 28px;border:0;background:transparent;color:#fff;font-size:19px;font-weight:600;letter-spacing:1px;text-align:left;cursor:pointer;position:relative;transition:.2s}
+.dept-tab svg{width:26px;height:26px;flex:0 0 26px}
+.dept-tab:hover{background:rgba(255,255,255,.1)}
+.dept-tab.active{background:rgba(255,255,255,.17)}
+.dept-tab.active::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;background:#fff}
+.dept-stage{padding:4px 0 8px 52px;min-height:440px}
+.dept-panel{display:none;grid-template-columns:minmax(0,1fr) 282px;gap:42px}
+.dept-panel.active{display:grid}
+.dept-main h3{margin:0 0 14px;font-size:32px;line-height:1.25;color:#243532;letter-spacing:1px;font-weight:800;position:relative;padding-bottom:14px}
+.dept-main h3::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:3px;border-radius:3px;background:var(--green)}
+.dept-main .lead{font-size:15.5px;line-height:2;color:#3B5350;margin:0 0 12px}
+.dept-main p{font-size:14px;line-height:1.95;color:#5A6F6C;margin:0 0 10px}
+.dept-main .dept-facts{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 24px}
+.dept-main .fact{background:#F1F9F7;border:1px solid #DDEFEA;color:#2B7467;font-size:12.5px;padding:6px 12px;border-radius:999px}
+.btn-outline{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 26px;border:1px solid var(--green);color:#1C8775;font-size:14px;border-radius:2px;background:#fff;transition:.2s}
+.btn-outline:hover{background:var(--green);color:#fff}
+.dept-meta{border-left:1px solid var(--line);padding-left:34px}
+.dept-meta .m-block{margin-bottom:24px}
+.dept-meta .m-block:last-child{margin-bottom:0}
+.dept-meta h4{margin:0 0 9px;font-size:17px;color:#263A36;font-weight:700}
+.dept-meta .m-row{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.8;color:#5B706C;margin-bottom:4px}
+.dept-meta .m-row svg{width:17px;height:17px;flex:0 0 17px;color:var(--green);margin-top:4px}
+.dept-meta .people{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:4px}
+.dept-meta .people span{font-size:12.5px;color:#3B5E58;background:#F2F9F7;border:1px solid #E2F0ED;border-radius:4px;padding:2px 8px}
+
+/* ---------- team band ---------- */
+.team-band{background:linear-gradient(180deg,#F4FAF9 0%,#FBFEFE 100%);padding:64px 0 72px;margin-bottom:0;border-top:1px solid #EBF6F3;border-bottom:1px solid #EBF6F3}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.team-card{background:#fff;border-radius:18px;border:1px solid #E4F1EE;padding:30px 20px 24px;text-align:center;box-shadow:0 14px 30px rgba(20,80,70,.06);transition:.3s;display:flex;flex-direction:column;align-items:center}
+.team-card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(20,80,70,.13);border-color:#CBE7E1}
+.team-card .avatar{width:166px;height:166px;border-radius:50%;padding:6px;background:linear-gradient(145deg,#DEF1EE,#F7FCFB);border:1px solid #D2EAE5;margin-bottom:18px}
+.team-card .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;background:#EAF4F2}
+.team-card h3{margin:0 0 4px;font-size:22px;color:#1F8A77;letter-spacing:2px;font-weight:700}
+.team-card .role{font-size:14px;color:#4C615E;font-weight:600;min-height:24px}
+.team-card .dept{font-size:12.5px;color:#90A09D;margin:4px 0 14px;min-height:20px}
+.team-card .team-link{font-size:13px;color:#1F8A77;border-bottom:1px solid transparent;transition:.2s}
+.team-card:hover .team-link{border-color:#1F8A77}
+
+/* ---------- knowledge band ---------- */
+.know-band{padding:70px 0 78px;background:#fff}
+.know-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.know-card{background:#fff;border:1px solid #E4F0EE;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(20,80,70,.07);transition:.3s;display:flex;flex-direction:column}
+.know-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(20,80,70,.12)}
+.know-cover{height:148px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.know-cover svg{width:72px;height:72px;color:#fff;opacity:.92;position:relative;z-index:2}
+.know-cover::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.26),transparent 55%)}
+.kc1 .know-cover{background:linear-gradient(135deg,#239A86,#6BCDBB)}
+.kc2 .know-cover{background:linear-gradient(135deg,#E6803A,#F4B168)}
+.kc3 .know-cover{background:linear-gradient(135deg,#3798C9,#7CC5E2)}
+.know-body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.know-body .cat{align-self:flex-start;font-size:11.5px;color:#239A86;background:#EAF7F4;border-radius:999px;padding:2px 10px;margin-bottom:10px;letter-spacing:.5px}
+.know-body h3{margin:0 0 8px;font-size:17px;line-height:1.55;font-weight:700;color:#2B3E3A}
+.know-body p{margin:0 0 12px;font-size:13px;line-height:1.75;color:#7B8E8A;flex:1}
+.know-body a{font-size:13px;color:#1F8A77;font-weight:600;align-self:flex-start}
+
+/* ---------- sub pages ---------- */
+.sub-hero{position:relative;padding:158px 0 54px;background:linear-gradient(120deg,#1E8C7A 0%,#2EA793 52%,#68CAB9 100%);color:#fff;overflow:hidden}
+.sub-hero::after{content:"";position:absolute;right:-90px;top:-140px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.2),transparent 66%)}
+.sub-hero::before{content:"";position:absolute;left:8%;bottom:-150px;width:300px;height:300px;border-radius:50%;border:36px solid rgba(255,255,255,.08)}
+.sub-hero .wrap{position:relative;z-index:2}
+.sub-hero .crumb{font-size:13px;color:rgba(255,255,255,.84);margin-bottom:10px}
+.sub-hero .crumb a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.sub-hero .page-title{margin:0 0 8px;font-size:42px;line-height:1.3;font-weight:800;letter-spacing:3px;color:#fff}
+.sub-hero .page-desc{margin:0;font-size:14.5px;color:rgba(255,255,255,.9);letter-spacing:1px}
+.page{padding:46px 0 86px;background:#F7FBFA}
+.page .wrap{position:relative}
+.two-col{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:28px;align-items:start}
+.prose{background:#fff;border:1px solid #E4F0EE;border-radius:16px;padding:34px 40px;box-shadow:var(--shadow);font-size:15px;line-height:2;color:#3A504C}
+.prose h3{margin:26px 0 8px;font-size:19px;color:#1E7F70;padding-left:13px;border-left:4px solid var(--green);line-height:1.4}
+.prose p{margin:0 0 12px}
+.card{background:#fff;border:1px solid #E4F0EE;border-radius:16px;box-shadow:var(--shadow);margin-bottom:26px;overflow:hidden}
+.card .hd{display:flex;justify-content:space-between;align-items:center;padding:20px 28px;font-size:20px;font-weight:700;color:#1D8170;letter-spacing:1px;border-bottom:1px solid #E7F3F0;background:linear-gradient(90deg,#F5FBFA,#fff)}
+.card .hd a{font-size:13px!important;font-weight:500!important;color:#239A86!important}
+.card .bd{padding:24px 28px}
+.card .bd > p[style]{color:#7B8E8A!important}
+.side-box{background:#fff;border:1px solid #E4F0EE;border-radius:16px;padding:22px 24px;margin-bottom:20px;box-shadow:0 12px 28px rgba(20,80,70,.05)}
+.side-box h4{margin:0 0 12px;font-size:16px;color:#1D8170;padding-bottom:10px;border-bottom:2px solid #DEF1EE;letter-spacing:1px}
+.side-box .bd{padding:0}
+.side-box p{margin:0 0 6px;font-size:13.5px;line-height:1.8;color:#536B67}
+.side-box a{color:#1F8A77}
+.side-box a:hover{text-decoration:underline}
+
+/* ---------- tables & tags ---------- */
+.g-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.g-table thead th{background:#EAF6F3;color:#1E7D6E;font-weight:600;padding:13px 14px;text-align:left;border-bottom:1px solid #D5EAE5;white-space:nowrap;letter-spacing:.3px}
+.g-table thead th:first-child{border-radius:8px 0 0 8px}
+.g-table thead th:last-child{border-radius:0 8px 8px 0}
+.g-table tbody td{padding:13px 14px;border-bottom:1px solid #EEF6F4;vertical-align:middle;color:#3A4F4C;line-height:1.65}
+.g-table tbody tr:last-child td{border-bottom:0}
+.g-table tbody tr:hover td{background:#F8FCFB}
+.g-table a{color:#1F8A77!important;font-weight:600}
+.g-table a:hover{text-decoration:underline}
+.photo-head{width:76px}
+.photo-cell{width:76px}
+.staff-photo{width:52px;height:52px;object-fit:cover;border-radius:10px;border:2px solid #E3F2EF;background:#EDF6F4}
+.staff-photo-lg{width:168px;height:200px;object-fit:cover;border-radius:14px;border:1px solid #DCEEE9;background:#EDF6F4;box-shadow:0 12px 26px rgba(20,80,70,.1)}
+.tag{display:inline-block;padding:2px 11px;border-radius:999px;font-size:12px;line-height:1.7;background:#E4F5F1;color:#1A8A77;white-space:nowrap;font-weight:600}
+.tag.red{background:#FCEBE9;color:#C8463C}
+.tag.gray{background:#EEF1F1;color:#7B8C8A}
+.info-table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.info-table th{width:176px;text-align:left;vertical-align:top;padding:12px 16px;color:#52706B;font-weight:600;background:#F7FBFA;border-bottom:1px solid #EEF6F4;white-space:nowrap}
+.info-table td{padding:12px 16px;border-bottom:1px solid #EEF6F4;color:#344A46;line-height:1.85}
+.info-table tr:last-child th,.info-table tr:last-child td{border-bottom:0}
+.info-table tr:first-child th{border-top-left-radius:8px}
+.info-table tr:first-child td{border-top-right-radius:8px}
+
+/* ---------- recruit poster ---------- */
+.poster{position:relative;background:linear-gradient(135deg,#F3FBF9 0%,#fff 58%,#EEF8F6 100%);border:1px solid #D9ECE7;border-radius:18px;padding:38px 46px 36px;margin-bottom:26px;box-shadow:0 16px 38px rgba(20,80,70,.08);overflow:hidden}
+.poster::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#239A86,#7ED1C2)}
+.poster .stamp{position:absolute;right:36px;top:32px;border:2px solid #D9534A;color:#D9534A;padding:5px 16px;border-radius:6px;font-size:15px;font-weight:700;letter-spacing:2px;transform:rotate(6deg);opacity:.9;background:rgba(255,255,255,.65)}
+.poster h2{margin:0 70px 8px 0;font-size:27px;line-height:1.45;color:#1E4E46;font-weight:800;letter-spacing:1px}
+.poster .sub{font-size:14px;color:#239A86;font-weight:600;margin-bottom:16px}
+.poster p{font-size:14.5px;line-height:1.95;color:#405752;margin:0 0 14px;max-width:940px}
+.poster h3{display:inline-block;margin:14px 0 8px;font-size:17px;color:#1C7E6E;padding-left:12px;border-left:4px solid var(--green);line-height:1.4}
+.poster ul{margin:4px 0 12px;padding-left:22px;color:#405752;font-size:14px;line-height:1.95}
+.poster .contact{margin-top:18px;padding:14px 18px;background:#EAF7F4;border-radius:10px;color:#1E665B;font-size:14px;line-height:1.9;font-weight:600}
+
+/* ---------- detail / article ---------- */
+.detail-panel{padding:34px 42px 40px}
+.back{display:inline-flex;align-items:center;gap:6px;color:#239A86!important;font-size:13.5px;margin-bottom:16px;cursor:pointer}
+.back:hover{text-decoration:underline}
+.article h1,.article-title{margin:0 0 10px;font-size:27px;line-height:1.5;color:#1D4A43;letter-spacing:.5px}
+.article .meta{font-size:13px;color:#819693;padding-bottom:16px;border-bottom:1px solid #E7F3F0;margin-bottom:20px}
+.article-body{font-size:15px;line-height:2.05;color:#374D49}
+.article-body p{margin:0 0 14px}
+.article-body p.noindent{font-weight:600;color:#2A413D}
+.article-body h3{font-size:19px;color:#1E7F70;margin:24px 0 8px;padding-left:12px;border-left:4px solid var(--green);line-height:1.4}
+.article-head{margin-bottom:16px}
+.detail-panel .info-table{margin-bottom:6px}
+
+/* ---------- staff page dynamic ---------- */
+.staff-top{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;margin-bottom:24px;align-items:stretch}
+.staff-top .card{margin-bottom:0}
+.staff-main{padding:28px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(180deg,#F4FBF9,#fff);border:1px solid #E4F0EE;border-radius:16px;box-shadow:var(--shadow)}
+.staff-main .staff-photo-lg{width:150px;height:190px;margin-bottom:14px}
+.staff-main .staff-name{font-size:24px;font-weight:700;color:#1E7F70;letter-spacing:3px;line-height:1.4}
+.staff-main .staff-role{font-size:13.5px;color:#4A635E;margin-top:4px}
+.staff-main .staff-dept{font-size:12.5px;color:#8A9C99;margin-top:4px}
+.staff-top .info-table th{width:130px}
+.staff-top .card .bd{padding:20px 24px}
+.mono{font-family:Consolas,"SFMono-Regular",Menlo,monospace;letter-spacing:.3px;background:#F1F8F6;padding:1px 6px;border-radius:4px}
+
+/* ---------- footer ---------- */
+.site-footer{background:linear-gradient(180deg,#EFF9F7 0%,#E6F4F1 100%);padding:48px 0 26px;border-top:1px solid #D9EDE8}
+.foot-brand{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:26px;text-align:center}
+.foot-brand .crest{width:62px;height:62px}
+.foot-brand h2{margin:2px 0 0;font-size:28px;letter-spacing:4px;color:#1B7C6C;font-weight:700;line-height:1.35}
+.foot-brand .en{font-size:12.5px;letter-spacing:2px;color:#6F9B92;text-transform:uppercase}
+.foot-brand .motto{font-size:13px;letter-spacing:4px;color:#2C9885;margin-top:2px}
+.foot-grid{display:grid;grid-template-columns:1.15fr 1.15fr 1.05fr;gap:40px;padding:24px 0 22px;border-top:1px solid #D5EAE5;border-bottom:1px solid #D5EAE5}
+.foot-col h4{margin:0 0 10px;font-size:14px;color:#1F7D6E;letter-spacing:1px}
+.foot-col p{margin:0 0 5px;font-size:13px;line-height:1.85;color:#526E69}
+.foot-col a{display:block;font-size:13px;line-height:1.95;color:#3D655F}
+.foot-col a:hover{color:var(--green);text-decoration:underline}
+.foot-col .inline-links a{display:inline;margin-right:14px}
+.foot-fine{padding-top:18px;text-align:center;font-size:12px;line-height:1.9;color:#829B96}
+
+/* ---------- modal ---------- */
+.modal-mask{display:none;position:fixed;inset:0;background:rgba(12,48,42,.55);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
+.modal-mask.show{display:flex}
+.modal{position:relative;width:640px;max-width:calc(100% - 60px);max-height:80vh;overflow:auto;background:#fff;border-radius:16px;padding:32px 36px;box-shadow:0 30px 80px rgba(8,40,34,.35)}
+.modal .close{position:absolute;right:20px;top:16px;width:34px;height:34px;border-radius:50%;background:#EAF7F4;color:#1F8A77;font-size:22px;line-height:32px;text-align:center;cursor:pointer;font-weight:400}
+.modal .close:hover{background:#239A86;color:#fff}
+.modal h3{margin:0 0 14px;font-size:21px;color:#1D7F6F;padding-bottom:10px;border-bottom:2px solid #DEF1EE;letter-spacing:1px}
+.modal p{margin:0 0 10px;font-size:14px;line-height:1.9;color:#405752}
 </style>
 </head>
 <body>
 <div class="desk-gate">本页面仅支持桌面端浏览器访问。</div>
 
-<div class="top">
-  <div class="wrap">
-    <span>贵阳澄明医院 · 三级甲等综合医院（示例）</span>
-    <span><a data-go="home">机构首页</a><a data-modal="legal">法律声明</a><a data-modal="contact">联系我们</a></span>
+<!-- 顶部栏 + 主导航（叠在首屏上） -->
+<div class="site-top">
+  <div class="utility">
+    <div class="wrap">
+      <span>贵阳澄明医院 · 药物临床试验机构（虚构示例站点）&nbsp;&nbsp;|&nbsp;&nbsp;GCP 机构办公室 · 内线 6160</span>
+      <span><a data-go="home" href="#">机构首页</a><a href="#" data-modal="legal">法律声明</a><a href="#" data-modal="contact">联系我们</a></span>
+    </div>
   </div>
-</div>
-
-<header class="hospital-head">
-  <div class="wrap">
-    <div class="brand">
-      <div class="crest">澄</div>
-      <div>
+  <div class="wrap head-in">
+    <a class="brand" data-go="home" href="#">
+      <span class="crest"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="rgba(255,255,255,.16)" stroke="currentColor" stroke-width="1.8"/><circle cx="32" cy="32" r="25.5" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"/><path d="M32 10c8 7 12.5 15.5 12.5 24.6C44.5 43 39 49.4 32 52.5c-7-3.1-12.5-9.5-12.5-17.9C19.5 25.5 24 17 32 10z" fill="#fff" opacity=".96"/><path d="M32 21.5v19M22.5 31h19" stroke="#239A86" stroke-width="4.2" stroke-linecap="round"/></svg></span>
+      <span>
         <h1>贵阳澄明医院</h1>
-        <div class="sub">GUIYANG CHENGMING HOSPITAL · 药物临床试验机构</div>
-        <div class="dept">药物临床试验机构 · GCP 机构办公室</div>
-      </div>
-    </div>
-    <div class="head-contact">
-      <b>机构办公室</b><br>
-      内线 6160 · 伦理办公室 内线 6161<br>
-      gcp@235.com
-    </div>
-  </div>
-</header>
-
-<nav class="nav">
-  <div class="wrap" id="mainNav">
-    <a data-go="home" class="active">首页</a>
-    <a data-go="about">机构概况</a>
-    <a data-go="projects">临床试验项目</a>
-    <a data-go="recruit">受试者招募</a>
-    <a data-go="news">机构动态</a>
-    <a data-go="teams">专业组与团队</a>
-    <a data-go="contact">联系我们</a>
-  </div>
-</nav>
-
-<div class="notice-bar">
-  <div class="wrap">
-    <b>通知公告</b>
-    <a data-go="news" data-open-notice="nt2">关于临床试验药房温控系统旧版节点只读迁移的通知</a>
-    <span style="color:#a9b6c1">|</span>
-    <a data-go="news" data-open-notice="nt1">关于开展 2024 年度药物临床试验质量控制专项检查的通知</a>
+        <div class="sub">Guiyang Chengming Hospital · GCP Institution</div>
+      </span>
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a data-go="home" href="#" class="active">首页</a>
+      <a data-go="about" href="#">机构概况</a>
+      <a data-go="projects" href="#">临床试验项目</a>
+      <a data-go="recruit" href="#">受试者招募</a>
+      <a data-go="news" href="#">机构动态</a>
+      <a data-go="teams" href="#">专业组与团队</a>
+      <a data-go="contact" href="#">联系我们</a>
+    </nav>
   </div>
 </div>
 
-<!-- 首页 -->
+<!-- ================= 首页 ================= -->
 <section id="view-home">
-  <div class="banner">
-    <div class="wrap">
-      <div class="kicker">规范 · 严谨 · 受试者权益优先</div>
-      <h2>贵阳澄明医院药物临床试验机构</h2>
-      <p>2018 年完成药物临床试验机构备案，现设麻醉科、消化内科、肿瘤科、心血管内科四个专业组，承担Ⅱ期至Ⅳ期药物临床试验及研究者发起研究。</p>
+  <div class="home-hero">
+    <div class="hero-bg"></div>
+    <svg class="hero-leaf" viewBox="0 0 320 280" fill="none" aria-hidden="true"><path d="M-20 210C70 160 130 95 230 20" stroke="#5FB8A8" stroke-width="3"/><ellipse cx="60" cy="170" rx="38" ry="15" transform="rotate(-32 60 170)" fill="#7BCABB"/><ellipse cx="110" cy="140" rx="42" ry="16" transform="rotate(-38 110 140)" fill="#8ED3C6"/><ellipse cx="150" cy="95" rx="40" ry="15" transform="rotate(-42 150 95)" fill="#7BCABB"/><ellipse cx="205" cy="55" rx="38" ry="14" transform="rotate(-35 205 55)" fill="#9ADBD0"/><ellipse cx="30" cy="130" rx="34" ry="13" transform="rotate(-60 30 130)" fill="#A9E1D7"/><ellipse cx="185" cy="140" rx="36" ry="13" transform="rotate(-48 185 140)" fill="#A9E1D7"/></svg>
+    <div class="hero-inner wrap">
+      <div class="hero-copy">
+        <div class="hero-kicker"><i></i>国家药物临床试验机构 · 2018 年完成备案</div>
+        <h2>以人为本</h2>
+        <div class="slogan">规范 · 严谨 · 受试者权益优先</div>
+        <p>贵阳澄明医院药物临床试验机构现设麻醉科、消化内科、肿瘤科、心血管内科四个备案专业组，承担Ⅱ期至Ⅳ期药物临床试验及研究者发起研究，为受试者提供规范的试验参与与随访保障。</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" data-go="about" href="#">了解机构</a>
+          <a class="btn btn-ghost" data-go="recruit" href="#">受试者招募 →</a>
+        </div>
+      </div>
+      <form class="hero-search" id="siteSearchForm" autocomplete="off">
+        <input id="siteSearchInput" type="text" placeholder="请输入您要搜索的内容，如：HJ-017、招募、质控">
+        <button type="submit" aria-label="搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.6"/><path d="M15.8 15.8L21 21"/></svg></button>
+        <div class="search-results" id="searchResults"></div>
+      </form>
     </div>
   </div>
-  <div class="page alt">
-    <div class="wrap">
-      <div class="grid4">
-        <div class="stat"><div class="n">4</div><div class="t">备案专业组</div></div>
-        <div class="stat"><div class="n">11</div><div class="t">在研及已结题项目</div></div>
-        <div class="stat"><div class="n">46</div><div class="t">主要研究者及研究团队人员</div></div>
-        <div class="stat"><div class="n">2018</div><div class="t">完成药物临床试验机构备案</div></div>
-      </div>
-      <div class="two-col">
-        <div>
-          <div class="card">
-            <div class="hd"><span>机构动态</span><a data-go="news" style="font-size:12px;font-weight:400;cursor:pointer;color:#1a5c99">更多 →</a></div>
-            <div class="bd">
-              <ul class="notice-list">
-                <li><div class="d">2025-01-12</div><div><h4><a class="open-notice" data-id="nt2">关于临床试验药房温控系统旧版节点只读迁移的通知</a></h4><p>旧版 ColdTrace 冷链监测节点已停止实时同步，仅保留历史数据查询。</p></div></li>
-                <li><div class="d">2024-08-16</div><div><h4><a class="open-notice" data-id="nt3">关于临床试验药房温控系统网关切换的通知</a></h4><p>8 月 16 日 18:00 起切换至新网关，原网关数据保留。</p></div></li>
-                <li><div class="d">2024-08-12</div><div><h4><a class="open-notice" data-id="nt1">关于开展 2024 年度药物临床试验质量控制专项检查的通知</a></h4><p>检查范围覆盖在研项目 6 项，重点核查试验用药品管理与不良事件记录。</p></div></li>
-                <li><div class="d">2024-03-18</div><div><h4><a class="open-notice" data-id="nt4">HJ-017 Ⅱ期临床研究受试者招募启动</a></h4><p>麻醉科开展术后中重度疼痛临床研究，现面向社会招募受试者。</p></div></li>
-              </ul>
-            </div>
-          </div>
-          <div class="card">
-            <div class="hd"><span>在研与已结题项目</span><a data-go="projects" style="font-size:12px;font-weight:400;cursor:pointer;color:#1a5c99">全部项目 →</a></div>
-            <div class="bd">
-              <table class="g-table">
-                <thead><tr><th>项目编号</th><th>适应症</th><th>分期</th><th>主要研究者</th><th>状态</th></tr></thead>
-                <tbody>
-                  <tr><td><a class="open-project" data-id="hj017" style="cursor:pointer;color:#1a5c99">HJ-017-II-2023</a></td><td>腹腔镜手术后中重度疼痛</td><td>Ⅱ期</td><td>顾明远</td><td><span class="tag red">已终止</span></td></tr>
-                  <tr><td>CM-ANE-2024-002</td><td>术后镇痛泵多模式镇痛</td><td>研究者发起</td><td>顾明远</td><td><span class="tag">进行中</span></td></tr>
-                  <tr><td>CM-GI-2023-006</td><td>非静脉曲张性上消化道出血</td><td>Ⅲ期</td><td>罗建平</td><td><span class="tag gray">已完成</span></td></tr>
-                  <tr><td>CM-ONC-2022-014</td><td>晚期实体瘤</td><td>Ⅰ期</td><td>魏岚</td><td><span class="tag gray">已完成</span></td></tr>
-                </tbody>
-              </table>
-            </div>
+
+  <div class="ops wrap">
+    <a class="op op1" data-go="recruit" href="#">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17v8h5l10 7V10L12 17H7z"/><path d="M27 15c1.8 1.4 2.8 3.2 2.8 5.2S28.8 24 27 25.4"/><path d="M31 11c2.8 2.2 4.3 5.2 4.3 9.1S33.8 27 31 29.2"/></svg>
+      <span class="op-t"><b>受试者招募</b><small>Subject Recruitment</small></span>
+    </a>
+    <a class="op op2" data-go="projects" href="#">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="7" y="7" width="11" height="11" rx="2.5"/><rect x="22" y="7" width="11" height="11" rx="2.5"/><rect x="7" y="22" width="11" height="11" rx="2.5"/><rect x="22" y="22" width="11" height="11" rx="2.5"/></svg>
+      <span class="op-t"><b>项目查询</b><small>Clinical Projects</small></span>
+    </a>
+    <a class="op op3" data-go="recruit" href="#">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="13"/><path d="M24.8 15.2l-3.2 6.4-6.4 3.2 3.2-6.4 6.4-3.2z"/></svg>
+      <span class="op-t"><b>访视指南</b><small>Visit Guide</small></span>
+    </a>
+    <a class="op op4" data-go="contact" href="#">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10" width="26" height="20" rx="2.5"/><path d="M8 12l12 9 12-9"/></svg>
+      <span class="op-t"><b>主任信箱</b><small>Dean's Mailbox</small></span>
+    </a>
+    <a class="op op5" data-go="contact" href="#">
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h24a2 2 0 012 2v14a2 2 0 01-2 2H19l-7 5v-5H8a2 2 0 01-2-2V12a2 2 0 012-2z"/><path d="M13 17h14M13 22h9"/></svg>
+      <span class="op-t"><b>投诉建议</b><small>Complaint &amp; Advice</small></span>
+    </a>
+  </div>
+
+  <div class="stats-strip wrap">
+    <div class="stat"><div class="n">4</div><div class="t">备案专业组</div></div>
+    <div class="stat"><div class="n">11</div><div class="t">在研及已结题项目</div></div>
+    <div class="stat"><div class="n">46</div><div class="t">主要研究者及研究团队人员</div></div>
+    <div class="stat"><div class="n">2018</div><div class="t">完成药物临床试验机构备案</div></div>
+  </div>
+
+  <!-- 机构动态 + 通知公告 -->
+  <div class="sec wrap">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="zh">机构动态</span><span class="en">News</span></h2>
+      <a class="more-link" data-go="news" href="#">更多 <i>→</i></a>
+    </div>
+    <div class="news-notice">
+      <div class="news-grid">
+        <div class="news-feature open-notice" data-id="nt2" role="button" tabindex="0">
+          <img src="assets/news_pharmacy.jpg" alt="临床试验药房药品核对">
+          <div class="cap">
+            <div class="date">2025-01-12 · 机构办公室</div>
+            <h3>关于临床试验药房温控系统旧版节点只读迁移的通知</h3>
+            <p>旧版 ColdTrace 冷链监测节点已停止实时同步，仅保留历史数据查询。</p>
           </div>
         </div>
-        <aside>
-          <div class="side-box"><h4>机构办公室</h4><div class="bd"><p>主任：陈国栋</p><p>内线：6160</p><p>邮箱：gcp@235.com</p></div></div>
-          <div class="side-box"><h4>伦理审查</h4><div class="bd"><p>贵阳澄明医院医学伦理委员会</p><p>审查时间：每月第二周周四</p><p>内线：6161</p></div></div>
-          <div class="side-box"><h4>友情链接</h4><div class="bd"><a href="../" target="_blank">贵阳生物医药行业观察</a><br><a href="../衡济生物官网/" target="_blank">贵阳衡济生物科技有限公司</a></div></div>
-        </aside>
+        <a class="news-mini open-notice" data-id="nt5" href="#">
+          <img src="assets/news_training.jpg" alt="研究资料归档培训">
+          <div class="txt">
+            <div class="date">2024-11-21</div>
+            <h3>关于 HJ-017 Ⅱ期临床研究终止后的资料归档通知</h3>
+            <p>请项目组于 12 月 15 日前完成纸质资料交接及电子数据备份。</p>
+          </div>
+        </a>
+        <a class="news-mini open-notice" data-id="nt1" href="#">
+          <img src="assets/news_qa.jpg" alt="质量控制资料检查">
+          <div class="txt">
+            <div class="date">2024-08-12</div>
+            <h3>关于开展 2024 年度药物临床试验质量控制专项检查的通知</h3>
+            <p>检查范围覆盖在研项目 6 项，重点核查试验用药品管理与不良事件记录。</p>
+          </div>
+        </a>
+      </div>
+      <aside class="notice-panel">
+        <div class="top"><b>通知公告</b><a data-go="news" href="#">查看全部 →</a></div>
+        <ul class="notice-list">
+          <li><div class="d"><b>12</b><span>2025-01</span></div><div><h4><a class="open-notice" data-id="nt2">关于临床试验药房温控系统旧版节点只读迁移的通知</a></h4></div></li>
+          <li><div class="d"><b>21</b><span>2024-11</span></div><div><h4><a class="open-notice" data-id="nt5">关于 HJ-017 Ⅱ期临床研究终止后的资料归档通知</a></h4></div></li>
+          <li><div class="d"><b>16</b><span>2024-08</span></div><div><h4><a class="open-notice" data-id="nt3">关于临床试验药房温控系统网关切换的通知</a></h4></div></li>
+          <li><div class="d"><b>18</b><span>2024-03</span></div><div><h4><a class="open-notice" data-id="nt4">HJ-017 Ⅱ期临床研究受试者招募启动</a></h4></div></li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <!-- 备案专业组 -->
+  <div class="sec wrap">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="zh">备案专业组</span><span class="en">Architecture</span></h2>
+      <a class="more-link" data-go="teams" href="#">更多 <i>→</i></a>
+    </div>
+    <div class="dept-layout">
+      <div class="dept-tabs" role="tablist">
+        <button class="dept-tab active" data-dept="0" type="button"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h6l3-7 5 14 4-10 2 3h6"/></svg>麻醉科</button>
+        <button class="dept-tab" data-dept="1" type="button"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="8" y="12" width="17" height="8" rx="4" transform="rotate(-38 16 16)"/><path d="M13 19l6-6"/></svg>消化内科</button>
+        <button class="dept-tab" data-dept="2" type="button"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="16" cy="11" r="5"/><circle cx="8.5" cy="22" r="4"/><circle cx="23.5" cy="22" r="4"/></svg>肿瘤科</button>
+        <button class="dept-tab" data-dept="3" type="button"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M16 27S5 20.4 5 12.3C5 8.3 8 5 12 5c1.7 0 3.2.7 4 1.8C16.8 5.7 18.3 5 20 5c4 0 7 3.3 7 7.3C27 20.4 16 27 16 27z"/><path d="M8 15h4l2-3.5 3 6 2-3h5" stroke-linecap="round"/></svg>心血管内科</button>
+        <button class="dept-tab" data-dept="4" type="button"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h8M14 5v8l-5 9a3 3 0 002.6 4.5h8.8A3 3 0 0023 22l-5-9V5"/><path d="M11.5 21h9"/></svg>临床试验药房</button>
+      </div>
+      <div class="dept-stage">
+        <div class="dept-panel active" data-panel="0">
+          <div class="dept-main">
+            <h3>麻醉科</h3>
+            <p class="lead">麻醉科专业组以术后镇痛与围术期安全为特色，承担 HJ-017 注射液Ⅱ期临床研究等药物临床试验项目，具备完善的受试者筛选、随机给药与术后随访流程。</p>
+            <p>专业组主要研究者顾明远主任医师，团队成员包括研究护士吴敏、李倩及派驻临床研究协调员（CRC）周小满（2023-06 至 2024-10）。试验用药品由临床试验药房统一储存、按随机号发放。</p>
+            <div class="dept-facts"><span class="fact">主要研究者：顾明远 主任医师</span><span class="fact">备案专业组</span><span class="fact">项目 2 项</span></div>
+            <a class="btn-outline" data-go="teams" href="#">了解详情</a>
+          </div>
+          <div class="dept-meta">
+            <div class="m-block"><h4>科室位置</h4><div class="m-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s7-5.3 7-11a7 7 0 10-14 0c0 5.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>住院楼 B 座 3 层 · 麻醉科专业组</span></div></div>
+            <div class="m-block"><h4>联系电话</h4><div class="m-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2.2 2A16 16 0 013 6.2 2 2 0 015 4z"/></svg><span>内线 6121（机构办 6160）</span></div></div>
+            <div class="m-block"><h4>科室人员</h4><div class="people"><span>顾明远</span><span>吴敏</span><span>李倩</span><span>周小满（派驻）</span></div></div>
+          </div>
+        </div>
+        <div class="dept-panel" data-panel="1">
+          <div class="dept-main">
+            <h3>消化内科</h3>
+            <p class="lead">消化内科专业组主要开展消化系统疾病药物临床试验，已完成非静脉曲张性上消化道出血Ⅲ期临床研究，具备规范的内镜与随访评估流程。</p>
+            <p>主要研究者罗建平主任医师，长期从事消化内科临床与研究工作，负责本专业组项目立项、方案实施与质量控制。</p>
+            <div class="dept-facts"><span class="fact">主要研究者：罗建平 主任医师</span><span class="fact">备案专业组</span><span class="fact">项目 2 项</span></div>
+            <a class="btn-outline" data-go="teams" href="#">了解详情</a>
+          </div>
+          <div class="dept-meta">
+            <div class="m-block"><h4>科室位置</h4><div class="m-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s7-5.3 7-11a7 7 0 10-14 0c0 5.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>住院楼 B 座 3 层 · 消化内科专业组</span></div></div>
+            <div class="m-block"><h4>联系电话</h4><div class="m-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2.2 2A16 16 0 013 6.2 2 2 0 015 4z"/></svg><span>内线 6201（机构办 6160）</span></div></div>
+            <div class="m-block"><h4>科室人员</h4><div class="people"><span>罗建平</span></div></div>
+          </div>
+        </div>
+        <div class="dept-panel" data-panel="2">
+          <div class="dept-main">
+            <h3>肿瘤科</h3>
+            <p class="lead">肿瘤科专业组承担晚期实体瘤Ⅰ期临床研究，规范开展受试者筛选、给药观察、安全性评价及样本采集。</p>
+            <p>主要研究者魏岚主任医师，具有丰富的肿瘤临床诊疗与临床研究经验，负责本专业组研究方案实施与医学判断。</p>
+            <div class="dept-facts"><span class="fact">主要研究者：魏岚 主任医师</span><span class="fact">备案专业组</span><span class="fact">项目 3 项</span></div>
+            <a class="btn-outline" data-go="teams" href="#">了解详情</a>
+          </div>
+          <div class="dept-meta">
+            <div class="m-block"><h4>科室位置</h4><div class="m-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s7-5.3 7-11a7 7 0 10-14 0c0 5.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>住院楼 B 座 3 层 · 肿瘤科专业组</span></div></div>
+            <div class="m-block"><h4>联系电话</h4><div class="m-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2.2 2A16 16 0 013 6.2 2 2 0 015 4z"/></svg><span>机构办内线 6160</span></div></div>
+            <div class="m-block"><h4>科室人员</h4><div class="people"><span>魏岚</span></div></div>
+          </div>
+        </div>
+        <div class="dept-panel" data-panel="3">
+          <div class="dept-main">
+            <h3>心血管内科</h3>
+            <p class="lead">心血管内科专业组正在开展射血分数保留型心力衰竭Ⅱ期临床研究，配备完善的心功能评估与安全性监测流程。</p>
+            <p>主要研究者周启明主任医师，负责本专业组临床研究方案实施、知情同意及医学判断。</p>
+            <div class="dept-facts"><span class="fact">主要研究者：周启明 主任医师</span><span class="fact">备案专业组</span><span class="fact">项目 1 项</span></div>
+            <a class="btn-outline" data-go="teams" href="#">了解详情</a>
+          </div>
+          <div class="dept-meta">
+            <div class="m-block"><h4>科室位置</h4><div class="m-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s7-5.3 7-11a7 7 0 10-14 0c0 5.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>住院楼 B 座 3 层 · 心血管内科专业组</span></div></div>
+            <div class="m-block"><h4>联系电话</h4><div class="m-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2.2 2A16 16 0 013 6.2 2 2 0 015 4z"/></svg><span>机构办内线 6160</span></div></div>
+            <div class="m-block"><h4>科室人员</h4><div class="people"><span>周启明</span></div></div>
+          </div>
+        </div>
+        <div class="dept-panel" data-panel="4">
+          <div class="dept-main">
+            <h3>临床试验药房</h3>
+            <p class="lead">临床试验药房位于住院楼 B 座 3 层，配备试验用药品专用冰箱、温湿度监测系统及独立锁闭的药品储存柜，由药物管理员统一管理。</p>
+            <p>试验用药品的接收、储存、发放、回收与退回均留存完整记录。温控系统旧版 ColdTrace 节点现已完成只读迁移，历史数据保留查询。</p>
+            <div class="dept-facts"><span class="fact">药物管理员：贺霖 主管药师</span><span class="fact">试验用药品管理</span><span class="fact">温控监测</span></div>
+            <a class="btn-outline" data-go="news" data-open-notice="nt2" href="#">查看迁移通知</a>
+          </div>
+          <div class="dept-meta">
+            <div class="m-block"><h4>科室位置</h4><div class="m-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s7-5.3 7-11a7 7 0 10-14 0c0 5.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>住院楼 B 座 3 层 · 临床试验药房</span></div></div>
+            <div class="m-block"><h4>联系电话</h4><div class="m-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 005 5L15 13l5 2v4a2 2 0 01-2.2 2A16 16 0 013 6.2 2 2 0 015 4z"/></svg><span>内线 6178（机构办 6160）</span></div></div>
+            <div class="m-block"><h4>科室人员</h4><div class="people"><span>贺霖</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主要研究者 -->
+  <div class="team-band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="zh">主要研究者</span><span class="en">Team</span></h2>
+        <a class="more-link" data-go="teams" href="#">更多 <i>→</i></a>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="avatar"><img data-portrait="gu_mingyuan" alt="顾明远 照片"></div>
+          <h3>顾明远</h3>
+          <div class="role">主任医师 · 麻醉科主任</div>
+          <div class="dept">麻醉科专业组 · 主要研究者（PI）</div>
+          <a class="team-link" href="#" data-staff="gu.mingyuan">查看详情 →</a>
+        </div>
+        <div class="team-card">
+          <div class="avatar"><img data-portrait="luo_jianping" alt="罗建平 照片"></div>
+          <h3>罗建平</h3>
+          <div class="role">主任医师 · 消化内科主任</div>
+          <div class="dept">消化内科专业组 · 主要研究者（PI）</div>
+          <a class="team-link" href="#" data-staff="luo.jianping">查看详情 →</a>
+        </div>
+        <div class="team-card">
+          <div class="avatar"><img data-portrait="wei_lan" alt="魏岚 照片"></div>
+          <h3>魏岚</h3>
+          <div class="role">主任医师</div>
+          <div class="dept">肿瘤科专业组 · 主要研究者（PI）</div>
+          <a class="team-link" href="#" data-staff="wei.lan">查看详情 →</a>
+        </div>
+        <div class="team-card">
+          <div class="avatar"><img data-portrait="zhou_qiming" alt="周启明 照片"></div>
+          <h3>周启明</h3>
+          <div class="role">主任医师</div>
+          <div class="dept">心血管内科专业组 · 主要研究者（PI）</div>
+          <a class="team-link" href="#" data-staff="zhou.qiming">查看详情 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 受试者须知 / 科普 -->
+  <div class="know-band">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="zh">受试者须知</span><span class="en">Knowledge</span></h2>
+        <a class="more-link" data-go="recruit" href="#">更多 <i>→</i></a>
+      </div>
+      <div class="know-grid">
+        <div class="know-card kc1">
+          <div class="know-cover"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 12v40M20 24h24M20 40h24"/><rect x="14" y="8" width="36" height="48" rx="6"/></svg></div>
+          <div class="know-body">
+            <span class="cat">受试者须知</span>
+            <h3>参加药物临床试验前，您需要了解这几件事</h3>
+            <p>临床试验必须经过伦理委员会审查批准，参加前研究医生会向您充分说明研究目的、流程、可能的风险与获益。</p>
+            <a data-go="recruit" href="#">查看招募信息 →</a>
+          </div>
+        </div>
+        <div class="know-card kc2">
+          <div class="know-cover"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 54S10 41 10 25c0-8 6-14 13-14 4 0 7 1.7 9 4.5 2-2.8 5-4.5 9-4.5 7 0 13 6 13 14 0 16-22 29-22 29z"/><path d="M18 32h8l4-7 6 13 3-6h7"/></svg></div>
+          <div class="know-body">
+            <span class="cat">权益保障</span>
+            <h3>受试者权益如何保障？了解伦理审查与知情同意</h3>
+            <p>知情同意是自愿的、可随时退出的。您的个人资料将按规定保密，研究期间有权了解与自身健康相关的信息。</p>
+            <a data-go="about" href="#">了解机构质量体系 →</a>
+          </div>
+        </div>
+        <div class="know-card kc3">
+          <div class="know-cover"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="20" width="36" height="30" rx="5"/><path d="M14 30h36M24 20v-5a4 4 0 014-4h8a4 4 0 014 4v5M32 30v12M26 36h12"/></svg></div>
+          <div class="know-body">
+            <span class="cat">药品管理</span>
+            <h3>试验用药品如何储存、发放与回收</h3>
+            <p>试验用药品由临床试验药房专柜储存、全程温控监测，凭随机号发放，剩余药品按规定回收并统一退回。</p>
+            <a data-go="teams" href="#">查看临床试验药房 →</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 机构概况 -->
+<!-- ================= 机构概况 ================= -->
 <section id="view-about" class="hidden">
-  <div class="page">
+  <div class="sub-hero">
     <div class="wrap">
-      <div class="crumb"><a data-go="home">首页</a> &gt; 机构概况</div>
+      <div class="crumb"><a data-go="home" href="#">首页</a> &gt; 机构概况</div>
       <h1 class="page-title">机构概况</h1>
       <p class="page-desc">贵阳澄明医院药物临床试验机构</p>
+    </div>
+  </div>
+  <div class="page">
+    <div class="wrap">
       <div class="two-col">
         <div class="prose">
           <p>贵阳澄明医院药物临床试验机构成立于 2018 年，负责全院药物临床试验的组织、协调、质量管理和档案管理。机构下设机构办公室、临床试验药房、资料档案室及四个备案专业组。</p>
@@ -251,40 +644,51 @@ table.g-table td.photo-cell{width:66px;padding:6px 8px;text-align:center;vertica
   </div>
 </section>
 
-<!-- 项目列表 -->
+<!-- ================= 临床试验项目 ================= -->
 <section id="view-projects" class="hidden">
-  <div class="page alt">
+  <div class="sub-hero">
     <div class="wrap">
-      <div class="crumb"><a data-go="home">首页</a> &gt; 临床试验项目</div>
+      <div class="crumb"><a data-go="home" href="#">首页</a> &gt; 临床试验项目</div>
       <h1 class="page-title">临床试验项目</h1>
       <p class="page-desc">在研、已完成及已终止项目</p>
-      <div id="projectList">
-        <table class="g-table">
-          <thead><tr><th>项目编号</th><th>项目名称</th><th>专业组</th><th>分期</th><th>主要研究者</th><th>计划例数</th><th>状态</th></tr></thead>
-          <tbody>
-            <tr><td><a class="open-project" data-id="hj017" style="cursor:pointer;color:#1a5c99">HJ-017-II-2023</a></td><td>HJ-017 注射液用于腹腔镜手术后中重度疼痛的随机、双盲、安慰剂对照Ⅱ期临床研究</td><td>麻醉科</td><td>Ⅱ期</td><td>顾明远</td><td>60</td><td><span class="tag red">已终止</span></td></tr>
-            <tr><td>CM-ANE-2024-002</td><td>术后镇痛泵多模式镇痛方案的真实世界研究</td><td>麻醉科</td><td>研究者发起</td><td>顾明远</td><td>120</td><td><span class="tag">进行中</span></td></tr>
-            <tr><td>CM-GI-2023-006</td><td>XX 注射液治疗非静脉曲张性上消化道出血的Ⅲ期临床研究</td><td>消化内科</td><td>Ⅲ期</td><td>罗建平</td><td>240</td><td><span class="tag gray">已完成</span></td></tr>
-            <tr><td>CM-ONC-2022-014</td><td>XX 片治疗晚期实体瘤的Ⅰ期临床研究</td><td>肿瘤科</td><td>Ⅰ期</td><td>魏岚</td><td>30</td><td><span class="tag gray">已完成</span></td></tr>
-            <tr><td>CM-CAR-2023-009</td><td>XX 胶囊治疗射血分数保留型心力衰竭的Ⅱ期临床研究</td><td>心血管内科</td><td>Ⅱ期</td><td>周启明</td><td>80</td><td><span class="tag">进行中</span></td></tr>
-          </tbody>
-        </table>
+    </div>
+  </div>
+  <div class="page">
+    <div class="wrap">
+      <div id="projectList" class="card">
+        <div class="hd">项目列表</div>
+        <div class="bd">
+          <table class="g-table">
+            <thead><tr><th>项目编号</th><th>项目名称</th><th>专业组</th><th>分期</th><th>主要研究者</th><th>计划例数</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td><a class="open-project" data-id="hj017" href="#">HJ-017-II-2023</a></td><td>HJ-017 注射液用于腹腔镜手术后中重度疼痛的随机、双盲、安慰剂对照Ⅱ期临床研究</td><td>麻醉科</td><td>Ⅱ期</td><td>顾明远</td><td>60</td><td><span class="tag red">已终止</span></td></tr>
+              <tr><td>CM-ANE-2024-002</td><td>术后镇痛泵多模式镇痛方案的真实世界研究</td><td>麻醉科</td><td>研究者发起</td><td>顾明远</td><td>120</td><td><span class="tag">进行中</span></td></tr>
+              <tr><td>CM-GI-2023-006</td><td>XX 注射液治疗非静脉曲张性上消化道出血的Ⅲ期临床研究</td><td>消化内科</td><td>Ⅲ期</td><td>罗建平</td><td>240</td><td><span class="tag gray">已完成</span></td></tr>
+              <tr><td>CM-ONC-2022-014</td><td>XX 片治疗晚期实体瘤的Ⅰ期临床研究</td><td>肿瘤科</td><td>Ⅰ期</td><td>魏岚</td><td>30</td><td><span class="tag gray">已完成</span></td></tr>
+              <tr><td>CM-CAR-2023-009</td><td>XX 胶囊治疗射血分数保留型心力衰竭的Ⅱ期临床研究</td><td>心血管内科</td><td>Ⅱ期</td><td>周启明</td><td>80</td><td><span class="tag">进行中</span></td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
-      <div id="projectDetail" class="hidden" style="background:#fff;border:1px solid #dbe4ec;padding:28px 34px 34px">
-        <a class="back" id="backProjects">← 返回项目列表</a>
+      <div id="projectDetail" class="hidden card detail-panel">
+        <a class="back" id="backProjects" href="#">← 返回项目列表</a>
         <div id="projectDetailBody"></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 招募 -->
+<!-- ================= 受试者招募 ================= -->
 <section id="view-recruit" class="hidden">
-  <div class="page">
+  <div class="sub-hero">
     <div class="wrap">
-      <div class="crumb"><a data-go="home">首页</a> &gt; 受试者招募</div>
+      <div class="crumb"><a data-go="home" href="#">首页</a> &gt; 受试者招募</div>
       <h1 class="page-title">受试者招募</h1>
       <p class="page-desc">当前招募项目</p>
+    </div>
+  </div>
+  <div class="page">
+    <div class="wrap">
       <div class="poster">
         <div class="stamp">已结束招募</div>
         <h2>腹腔镜手术后中重度疼痛患者招募</h2>
@@ -322,13 +726,17 @@ table.g-table td.photo-cell{width:66px;padding:6px 8px;text-align:center;vertica
   </div>
 </section>
 
-<!-- 机构动态 -->
+<!-- ================= 机构动态 ================= -->
 <section id="view-news" class="hidden">
-  <div class="page alt">
+  <div class="sub-hero">
     <div class="wrap">
-      <div class="crumb"><a data-go="home">首页</a> &gt; 机构动态</div>
+      <div class="crumb"><a data-go="home" href="#">首页</a> &gt; 机构动态</div>
       <h1 class="page-title">机构动态</h1>
       <p class="page-desc">通知公告与机构新闻</p>
+    </div>
+  </div>
+  <div class="page">
+    <div class="wrap">
       <div class="two-col">
         <div id="noticeListWrap"></div>
         <aside>
@@ -336,35 +744,39 @@ table.g-table td.photo-cell{width:66px;padding:6px 8px;text-align:center;vertica
           <div class="side-box"><h4>机构办公室</h4><div class="bd"><p>内线 6160</p><p>工作日 08:30–17:30</p></div></div>
         </aside>
       </div>
-      <div id="noticeDetail" class="hidden" style="background:#fff;border:1px solid #dbe4ec;padding:28px 34px 34px;max-width:860px">
-        <a class="back" id="backNews">← 返回机构动态</a>
+      <div id="noticeDetail" class="hidden card detail-panel">
+        <a class="back" id="backNews" href="#">← 返回机构动态</a>
         <div id="noticeDetailBody"></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 专业组与团队 -->
+<!-- ================= 专业组与团队 ================= -->
 <section id="view-teams" class="hidden">
-  <div class="page">
+  <div class="sub-hero">
     <div class="wrap">
-      <div class="crumb"><a data-go="home">首页</a> &gt; 专业组与团队</div>
+      <div class="crumb"><a data-go="home" href="#">首页</a> &gt; 专业组与团队</div>
       <h1 class="page-title">专业组与团队</h1>
       <p class="page-desc">备案专业组及主要研究人员</p>
+    </div>
+  </div>
+  <div class="page">
+    <div class="wrap">
       <div class="card">
         <div class="hd">麻醉科专业组</div>
         <div class="bd">
           <table class="g-table">
             <thead><tr><th class="photo-head">照片</th><th>姓名</th><th>职称 / 角色</th><th>科室</th><th>项目职责</th></tr></thead>
             <tbody>
-              <tr><td class="photo-cell"><img class="staff-photo" data-portrait="gu_mingyuan" alt="顾明远 照片"></td><td><a href="#" data-staff="gu.mingyuan" style="color:#1a5c99;text-decoration:underline">顾明远</a></td><td>主任医师</td><td>麻醉科</td><td>主要研究者（PI）</td></tr>
-              <tr><td class="photo-cell"><img class="staff-photo" data-portrait="he_lin" alt="贺霖 照片"></td><td><a href="#" data-staff="he.lin" style="color:#1a5c99;text-decoration:underline">贺霖</a></td><td>主管药师</td><td>临床试验药房</td><td>试验用药品管理</td></tr>
-              <tr><td class="photo-cell"><img class="staff-photo" data-portrait="zhou_xiaoman" alt="周小满 照片"></td><td><a href="#" data-staff="zhou.xiaoman" style="color:#1a5c99;text-decoration:underline">周小满</a></td><td>临床研究协调员（CRC）</td><td>驻澄明医院</td><td>受试者随访、数据录入</td></tr>
-              <tr><td class="photo-cell"><img class="staff-photo" data-portrait="wu_min" alt="吴敏 照片"></td><td><a href="#" data-staff="wu.min" style="color:#1a5c99;text-decoration:underline">吴敏</a></td><td>护师</td><td>麻醉科恢复室</td><td>研究护士</td></tr>
-              <tr><td class="photo-cell"><img class="staff-photo" data-portrait="li_qian" alt="李倩 照片"></td><td><a href="#" data-staff="li.qian" style="color:#1a5c99;text-decoration:underline">李倩</a></td><td>护士</td><td>麻醉科恢复室</td><td>研究护士</td></tr>
+              <tr><td class="photo-cell"><img class="staff-photo" data-portrait="gu_mingyuan" alt="顾明远 照片"></td><td><a href="#" data-staff="gu.mingyuan">顾明远</a></td><td>主任医师</td><td>麻醉科</td><td>主要研究者（PI）</td></tr>
+              <tr><td class="photo-cell"><img class="staff-photo" data-portrait="he_lin" alt="贺霖 照片"></td><td><a href="#" data-staff="he.lin">贺霖</a></td><td>主管药师</td><td>临床试验药房</td><td>试验用药品管理</td></tr>
+              <tr><td class="photo-cell"><img class="staff-photo" data-portrait="zhou_xiaoman" alt="周小满 照片"></td><td><a href="#" data-staff="zhou.xiaoman">周小满</a></td><td>临床研究协调员（CRC）</td><td>驻澄明医院</td><td>受试者随访、数据录入</td></tr>
+              <tr><td class="photo-cell"><img class="staff-photo" data-portrait="wu_min" alt="吴敏 照片"></td><td><a href="#" data-staff="wu.min">吴敏</a></td><td>护师</td><td>麻醉科恢复室</td><td>研究护士</td></tr>
+              <tr><td class="photo-cell"><img class="staff-photo" data-portrait="li_qian" alt="李倩 照片"></td><td><a href="#" data-staff="li.qian">李倩</a></td><td>护士</td><td>麻醉科恢复室</td><td>研究护士</td></tr>
             </tbody>
           </table>
-          <p style="font-size:13px;color:#70828f;margin:0">点击姓名可查看人员备案信息。CRC 由第三方临床研究服务公司派驻，周小满于 2023 年 6 月至 2024 年 10 月在本机构工作。</p>
+          <p style="font-size:13px;color:#70828f;margin:14px 0 0">点击姓名可查看人员备案信息。CRC 由第三方临床研究服务公司派驻，周小满于 2023 年 6 月至 2024 年 10 月在本机构工作。</p>
         </div>
       </div>
       <div class="card">
@@ -373,12 +785,12 @@ table.g-table td.photo-cell{width:66px;padding:6px 8px;text-align:center;vertica
           <table class="g-table">
             <thead><tr><th class="photo-head">照片</th><th>专业组</th><th>主要研究者</th><th>职称</th><th>在研/已完成项目</th></tr></thead>
             <tbody>
-              <tr><td class="photo-cell"><img class="staff-photo" data-portrait="luo_jianping" alt="罗建平 照片"></td><td>消化内科</td><td><a href="#" data-staff="luo.jianping" style="color:#1a5c99;text-decoration:underline">罗建平</a></td><td>主任医师</td><td>2 项</td></tr>
-              <tr><td class="photo-cell"><img class="staff-photo" data-portrait="wei_lan" alt="魏岚 照片"></td><td>肿瘤科</td><td><a href="#" data-staff="wei.lan" style="color:#1a5c99;text-decoration:underline">魏岚</a></td><td>主任医师</td><td>3 项</td></tr>
-              <tr><td class="photo-cell"><img class="staff-photo" data-portrait="zhou_qiming" alt="周启明 照片"></td><td>心血管内科</td><td><a href="#" data-staff="zhou.qiming" style="color:#1a5c99;text-decoration:underline">周启明</a></td><td>主任医师</td><td>1 项</td></tr>
+              <tr><td class="photo-cell"><img class="staff-photo" data-portrait="luo_jianping" alt="罗建平 照片"></td><td>消化内科</td><td><a href="#" data-staff="luo.jianping">罗建平</a></td><td>主任医师</td><td>2 项</td></tr>
+              <tr><td class="photo-cell"><img class="staff-photo" data-portrait="wei_lan" alt="魏岚 照片"></td><td>肿瘤科</td><td><a href="#" data-staff="wei.lan">魏岚</a></td><td>主任医师</td><td>3 项</td></tr>
+              <tr><td class="photo-cell"><img class="staff-photo" data-portrait="zhou_qiming" alt="周启明 照片"></td><td>心血管内科</td><td><a href="#" data-staff="zhou.qiming">周启明</a></td><td>主任医师</td><td>1 项</td></tr>
             </tbody>
           </table>
-          <p style="font-size:13px;color:#70828f;margin:12px 0 0">点击主要研究者姓名可查看人员备案信息。</p>
+          <p style="font-size:13px;color:#70828f;margin:14px 0 0">点击主要研究者姓名可查看人员备案信息。</p>
         </div>
       </div>
     </div>
@@ -387,16 +799,20 @@ table.g-table td.photo-cell{width:66px;padding:6px 8px;text-align:center;vertica
 
 <!-- 研究人员备案信息（动态视图） -->
 <section id="view-staff" class="hidden">
-  <div class="page alt" id="staffView"></div>
+  <div id="staffView"></div>
 </section>
 
-<!-- 联系我们 -->
+<!-- ================= 联系我们 ================= -->
 <section id="view-contact" class="hidden">
-  <div class="page alt">
+  <div class="sub-hero">
     <div class="wrap">
-      <div class="crumb"><a data-go="home">首页</a> &gt; 联系我们</div>
+      <div class="crumb"><a data-go="home" href="#">首页</a> &gt; 联系我们</div>
       <h1 class="page-title">联系我们</h1>
       <p class="page-desc">贵阳澄明医院药物临床试验机构</p>
+    </div>
+  </div>
+  <div class="page">
+    <div class="wrap">
       <div class="two-col">
         <div class="prose">
           <p>地址：贵阳市观山湖区·贵阳澄明医院住院楼 B 座 3 层（示例地址）</p>
@@ -409,13 +825,34 @@ table.g-table td.photo-cell{width:66px;padding:6px 8px;text-align:center;vertica
   </div>
 </section>
 
-<footer class="footer">
+<!-- ================= 页脚 ================= -->
+<footer class="site-footer">
   <div class="wrap">
-    <div>
-      <strong>贵阳澄明医院 · 药物临床试验机构</strong><br>
-      <span style="color:#8ba7bd">贵阳市观山湖区·住院楼 B 座 3 层（示例地址）</span>
+    <div class="foot-brand">
+      <div class="crest"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#239A86"/><circle cx="32" cy="32" r="25.5" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1"/><path d="M32 10c8 7 12.5 15.5 12.5 24.6C44.5 43 39 49.4 32 52.5c-7-3.1-12.5-9.5-12.5-17.9C19.5 25.5 24 17 32 10z" fill="#fff" opacity=".96"/><path d="M32 21.5v19M22.5 31h19" stroke="#239A86" stroke-width="4.2" stroke-linecap="round"/></svg></div>
+      <h2>贵阳澄明医院</h2>
+      <div class="en">Guiyang Chengming Hospital</div>
+      <div class="motto">以人为本 · 规范严谨 · 受试者权益优先</div>
     </div>
-    <div class="fine">© 2021–2025 贵阳澄明医院 版权所有。本机构页面内容不构成医疗建议，受试者参加任何临床研究前请咨询研究医生。</div>
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h4>机构地址</h4>
+        <p>贵阳市观山湖区·贵阳澄明医院住院楼 B 座 3 层（示例地址）</p>
+        <p>药物临床试验机构 · GCP 机构办公室</p>
+      </div>
+      <div class="foot-col">
+        <h4>联系方式</h4>
+        <p>机构办公室内线：6160</p>
+        <p>伦理办公室内线：6161　临床试验药房：6178</p>
+        <p>邮箱：gcp@235.com</p>
+      </div>
+      <div class="foot-col">
+        <h4>快速链接</h4>
+        <div class="inline-links"><a data-modal="legal" href="#">法律声明</a><a data-modal="contact" href="#">联系我们</a><a data-go="recruit" href="#">受试者招募</a></div>
+        <p style="margin-top:8px">友情链接：<a href="../" target="_blank" style="display:inline">贵阳生物医药行业观察</a>　<a href="../衡济生物官网/" target="_blank" style="display:inline">贵阳衡济生物科技有限公司</a></p>
+      </div>
+    </div>
+    <div class="foot-fine">© 2021–2025 贵阳澄明医院 版权所有。本机构页面内容不构成医疗建议，受试者参加任何临床研究前请咨询研究医生。</div>
   </div>
 </footer>
 
@@ -426,7 +863,7 @@ table.g-table td.photo-cell{width:66px;padding:6px 8px;text-align:center;vertica
 <script>
 const NOTICES = {
   nt3: {date:"2024-08-16", title:"关于临床试验药房温控系统网关切换的通知", body:`<p class="noindent">各专业组、相关科室：</p><p>因临床试验药房温控监测系统网关老化，信息科定于 2024 年 8 月 16 日 18:00 起对临床试验药房（CT-03、CT-04）温控网关进行切换。</p><p>切换期间，原 ColdTrace 旧节点将停止实时写入，历史数据保留。新网关启用后，旧节点仅作为历史查询入口使用。</p><p>请药物管理员于切换前确认设备数据已完整上传。</p><p style="text-align:right">贵阳澄明医院信息科<br>2024 年 8 月 16 日</p>`},
-  nt2: {date:"2025-01-12", title:"关于临床试验药房温控系统旧版节点只读迁移的通知", body:`<p class="noindent">各专业组、相关科室：</p><p>原 ColdTrace 冷链监测云旧节点已完成只读迁移，历史数据查询范围为 2024 年 8 月 1 日至 2024 年 9 月 30 日。</p><p>旧版节点仅支持查看与导出，不再接收实时数据。相关历史记录已同步至临床试验数据归档节点 A-07（只读镜像），供稽查预审核查使用。该节点由申办方信息技术部管理，未接入本院门户。</p><p><a href="../冷链监测旧节点/" target="_blank" style="color:#1a5c99;text-decoration:underline">访问 ColdTrace 旧版只读节点</a></p><p style="text-align:right">信息科 · 药物临床试验机构办公室<br>2025 年 1 月 12 日</p>`},
+  nt2: {date:"2025-01-12", title:"关于临床试验药房温控系统旧版节点只读迁移的通知", body:`<p class="noindent">各专业组、相关科室：</p><p>原 ColdTrace 冷链监测云旧节点已完成只读迁移，历史数据查询范围为 2024 年 8 月 1 日至 2024 年 9 月 30 日。</p><p>旧版节点仅支持查看与导出，不再接收实时数据。相关历史记录已同步至临床试验数据归档节点 A-07（只读镜像），供稽查预审核查使用。该节点由申办方信息技术部管理，未接入本院门户。</p><p><a href="../冷链监测旧节点/" target="_blank" style="color:#1F8A77;text-decoration:underline">访问 ColdTrace 旧版只读节点</a></p><p style="text-align:right">信息科 · 药物临床试验机构办公室<br>2025 年 1 月 12 日</p>`},
   nt1: {date:"2024-08-12", title:"关于开展 2024 年度药物临床试验质量控制专项检查的通知", body:`<p class="noindent">各专业组：</p><p>为进一步加强药物临床试验质量管理，机构办定于 2024 年 8 月 13 日至 8 月 16 日开展年度质量控制专项检查。</p><p>检查范围：在研项目 6 项。检查重点包括知情同意过程、试验用药品管理、温控记录、不良事件记录及数据溯源。</p><p>请各项目组提前做好资料准备，检查结果将以书面形式反馈。</p><p style="text-align:right">药物临床试验机构办公室<br>2024 年 8 月 12 日</p>`},
   nt4: {date:"2024-03-18", title:"HJ-017 Ⅱ期临床研究受试者招募启动", body:`<p class="noindent">贵阳澄明医院麻醉科正在开展“HJ-017 注射液用于腹腔镜手术后中重度疼痛的随机、双盲、安慰剂对照Ⅱ期临床研究”。</p><p>该研究已获本院医学伦理委员会批准，计划招募 60 例受试者。有意参加者可通过研究协调员了解详情。</p><p>联系内线：6172（周小满）</p>`},
   nt5: {date:"2024-11-21", title:"关于 HJ-017 Ⅱ期临床研究终止后的资料归档通知", body:`<p class="noindent">麻醉科专业组：</p><p>根据申办者贵阳衡济生物科技有限公司来函，HJ-017 Ⅱ期临床研究（HJ-017-II-2023）已终止。请项目组按照机构档案管理要求，于 2024 年 12 月 15 日前完成纸质资料交接及电子数据备份。</p><p>已入组受试者的后续医疗照护按临床常规进行。</p><p style="text-align:right">药物临床试验机构办公室<br>2024 年 11 月 21 日</p>`}
@@ -450,6 +887,7 @@ function hydratePortraits(){
 const VIEWS = ["home","about","projects","recruit","news","teams","staff","contact"];
 let currentStaff = "zhou.xiaoman";
 function go(view){
+  document.body.classList.toggle('is-sub', view !== 'home');
   VIEWS.forEach(v=>document.getElementById('view-'+v).classList.toggle('hidden', v!==view));
   document.querySelectorAll('#mainNav a').forEach(a=>a.classList.toggle('active', a.dataset.go===view));
   if(view==='projects'){ document.getElementById('projectList').classList.remove('hidden'); document.getElementById('projectDetail').classList.add('hidden'); }
@@ -751,33 +1189,16 @@ function renderStaff(id){
   const s = STAFF[id] || STAFF['zhou.xiaoman'];
   const pkey = NAME_KEY[s.name];
   const photo = (pkey && PORTRAITS[pkey]) ? `<img class="staff-photo-lg" src="${PORTRAITS[pkey]}" alt="${s.name} 证件照">` : '';
-  const html = `<div class="wrap">
-    <div class="crumb"><a href="#" data-go="teams">专业组与团队</a> &gt; ${s.crumb}</div>
-    <h1 class="page-title">${s.title}</h1>
-    <p class="page-desc">${s.desc}</p>
-    <div class="card">
-      <div class="hd">人员基本信息</div>
-      <div class="bd">
-        <table class="info-table">
-          <tbody>
-            <tr><th style="width:170px">人员照片</th><td>${photo}</td></tr>
-            ${s.rows.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}
-          </tbody>
-        </table>
-      </div>
+  const roleRow = s.rows.find(r=>r[0]==='备案岗位'||r[0]==='派驻岗位');
+  const deptRow = s.rows.find(r=>r[0]==='所在科室'||r[0]==='派驻科室');
+  const html = `<div class="sub-hero"><div class="wrap"><div class="crumb"><a href="#" data-go="teams">专业组与团队</a> &gt; ${s.crumb}</div><h1 class="page-title">${s.title}</h1><p class="page-desc">${s.desc}</p></div></div>
+  <div class="page"><div class="wrap">
+    <div class="staff-top">
+      <div class="staff-main">${photo}<div class="staff-name">${s.name}</div><div class="staff-role">${roleRow ? roleRow[1] : ''}</div><div class="staff-dept">${deptRow ? deptRow[1] : ''}</div></div>
+      <div class="card"><div class="hd">人员基本信息</div><div class="bd"><table class="info-table"><tbody>${s.rows.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table></div></div>
     </div>
-    <div class="card">
-      <div class="hd">${s.recordsTitle}</div>
-      <div class="bd">
-        <table class="info-table">
-          <tbody>
-            ${s.records.map(([k,v])=>`<tr><th style="width:170px">${k}</th><td>${v}</td></tr>`).join('')}
-          </tbody>
-        </table>
-        <p style="font-size:12.5px;color:#70828f;margin:14px 0 0">${s.note}</p>
-      </div>
-    </div>
-  </div>`;
+    <div class="card"><div class="hd">${s.recordsTitle}</div><div class="bd"><table class="info-table"><tbody>${s.records.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table><p style="font-size:12.5px;color:#7B8E8A;margin:14px 0 0">${s.note}</p></div></div>
+  </div></div>`;
   document.getElementById('staffView').innerHTML = html;
 }
 function openStaff(id){
@@ -787,7 +1208,7 @@ function openStaff(id){
 function staffLink(name){
   const id = STAFF_ID[name];
   if(!id || !STAFF[id]) return name;
-  return `<a href="#" data-staff="${id}" style="color:#1a5c99;text-decoration:underline">${name}</a>`;
+  return `<a href="#" data-staff="${id}" style="color:#1F8A77;text-decoration:underline">${name}</a>`;
 }
 const PROJ = {
   hj017: {
@@ -819,10 +1240,10 @@ function openProject(id){
   go('projects');
   document.getElementById('projectList').classList.add('hidden');
   document.getElementById('projectDetail').classList.remove('hidden');
-  let html = `<h1 style="font-size:24px;line-height:1.5;color:#153b61;margin:0 0 10px">${p.title}</h1><div style="margin-bottom:20px">${p.tag}</div>`;
+  let html = `<div class="article-head"><h1 class="article-title">${p.title}</h1><div>${p.tag}</div></div>`;
   html += `<table class="info-table">` + p.info.map(([k,v])=>`<tr><th>${k}</th><td>${v}</td></tr>`).join('') + `</table>`;
-  html += `<h3 style="font-size:18px;color:#17436d;margin:24px 0 10px">研究团队</h3><table class="g-table"><thead><tr><th class="photo-head">照片</th><th>姓名</th><th>项目角色</th><th>所在单位 / 科室</th></tr></thead><tbody>` + p.team.map(t=>`<tr><td class="photo-cell">${portraitTag(t[0])}</td><td>${staffLink(t[0])}</td><td>${t[1]}</td><td>${t[2]}</td></tr>`).join('') + `</tbody></table>`;
-  html += `<div class="article-body" style="margin-top:20px">${p.body}</div>`;
+  html += `<h3 style="font-size:20px;color:#1E7F70;margin:26px 0 14px;border-left:4px solid #239A86;padding-left:12px;line-height:1.4">研究团队</h3><table class="g-table"><thead><tr><th class="photo-head">照片</th><th>姓名</th><th>项目角色</th><th>所在单位 / 科室</th></tr></thead><tbody>` + p.team.map(t=>`<tr><td class="photo-cell">${portraitTag(t[0])}</td><td>${staffLink(t[0])}</td><td>${t[1]}</td><td>${t[2]}</td></tr>`).join('') + `</tbody></table>`;
+  html += `<div class="article-body" style="margin-top:24px">${p.body}</div>`;
   document.getElementById('projectDetailBody').innerHTML = html;
   window.scrollTo(0,0);
 }
@@ -830,8 +1251,8 @@ const noticeListWrap=document.getElementById('noticeListWrap');
 const noticeDetail=document.getElementById('noticeDetail');
 function renderNotices(){
   noticeListWrap.innerHTML = `<div class="card"><div class="hd">通知公告</div><div class="bd"><ul class="notice-list">` + ORDER.map(id=>{
-    const n=NOTICES[id];
-    return `<li><div class="d">${n.date}</div><div><h4><a class="open-notice" data-id="${id}">${n.title}</a></h4><p>${n.body.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,64)}…</p></div></li>`;
+    const n=NOTICES[id]; const parts=n.date.split('-');
+    return `<li><div class="d"><b>${parts[2]}</b><span>${parts[0]}-${parts[1]}</span></div><div><h4><a class="open-notice" data-id="${id}" href="#">${n.title}</a></h4><p>${n.body.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,78)}…</p></div></li>`;
   }).join('') + `</ul></div></div>`;
 }
 function openNotice(id){
@@ -860,5 +1281,79 @@ document.getElementById('modalMask').addEventListener('click', e=>{ if(e.target.
 hydratePortraits();
 go('home');
 </script>
+<script>
+/* ---------- 备案专业组切换 ---------- */
+(function(){
+  var tabs = document.querySelectorAll('.dept-tab');
+  var panels = document.querySelectorAll('.dept-panel');
+  tabs.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      tabs.forEach(function(b){ b.classList.toggle('active', b === btn); });
+      panels.forEach(function(p){ p.classList.toggle('active', p.dataset.panel === btn.dataset.dept); });
+    });
+  });
+})();
+/* ---------- 首页站内搜索 ---------- */
+(function(){
+  var form = document.getElementById('siteSearchForm');
+  var input = document.getElementById('siteSearchInput');
+  var panel = document.getElementById('searchResults');
+  if(!form || !input || !panel) return;
+  var index = [];
+  function build(){
+    index = [];
+    var pages = [
+      {id:'about', title:'机构概况', desc:'机构简介、临床试验药房、质量保证与档案管理'},
+      {id:'projects', title:'临床试验项目', desc:'在研、已完成及已终止项目列表'},
+      {id:'recruit', title:'受试者招募', desc:'当前招募项目与主要入选条件'},
+      {id:'news', title:'机构动态', desc:'通知公告与机构新闻'},
+      {id:'teams', title:'专业组与团队', desc:'备案专业组及主要研究人员'},
+      {id:'contact', title:'联系我们', desc:'机构办公室、伦理办公室、临床试验药房联系方式'}
+    ];
+    pages.forEach(function(p){ index.push({type:'栏目', title:p.title, desc:p.desc, kind:'go', id:p.id}); });
+    ORDER.forEach(function(id){ var n = NOTICES[id]; if(n) index.push({type:'通知公告', title:n.title, desc:n.date + ' · 机构办公室', kind:'notice', id:id}); });
+    index.push({type:'临床试验项目', title:PROJ.hj017.title, desc:'项目编号 HJ-017-II-2023 · 已终止', kind:'project', id:'hj017'});
+    [
+      ['CM-ANE-2024-002','术后镇痛泵多模式镇痛方案的真实世界研究','麻醉科 · 研究者发起 · 进行中'],
+      ['CM-GI-2023-006','XX 注射液治疗非静脉曲张性上消化道出血的Ⅲ期临床研究','消化内科 · Ⅲ期 · 已完成'],
+      ['CM-ONC-2022-014','XX 片治疗晚期实体瘤的Ⅰ期临床研究','肿瘤科 · Ⅰ期 · 已完成'],
+      ['CM-CAR-2023-009','XX 胶囊治疗射血分数保留型心力衰竭的Ⅱ期临床研究','心血管内科 · Ⅱ期 · 进行中']
+    ].forEach(function(p){ index.push({type:'临床试验项目', title:p[0] + ' ' + p[1], desc:p[2], kind:'go', id:'projects'}); });
+    Object.keys(STAFF).forEach(function(id){ var s = STAFF[id]; index.push({type:'专业人员', title:s.name + ' · ' + s.title, desc:s.desc, kind:'staff', id:id}); });
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function run(){
+    var q = input.value.trim().toLowerCase();
+    if(!q){ panel.classList.remove('show'); panel.innerHTML = ''; return; }
+    var terms = q.split(/\s+/);
+    var hits = index.filter(function(it){
+      var hay = (it.type + ' ' + it.title + ' ' + it.desc).toLowerCase();
+      return terms.every(function(t){ return hay.indexOf(t) >= 0; });
+    }).slice(0, 8);
+    if(!hits.length){ panel.innerHTML = '<div class="search-empty">未找到相关内容，请尝试其他关键词。</div>'; }
+    else {
+      panel.innerHTML = hits.map(function(it){
+        return '<a class="search-item" href="#" data-kind="' + it.kind + '" data-id="' + encodeURIComponent(it.id) + '"><b>' + esc(it.title) + '</b><span>' + esc(it.type) + ' · ' + esc(it.desc) + '</span></a>';
+      }).join('');
+    }
+    panel.classList.add('show');
+  }
+  build();
+  form.addEventListener('submit', function(e){ e.preventDefault(); run(); });
+  input.addEventListener('input', run);
+  panel.addEventListener('click', function(e){
+    var it = e.target.closest('.search-item'); if(!it) return;
+    e.preventDefault();
+    var kind = it.dataset.kind, id = decodeURIComponent(it.dataset.id || '');
+    panel.classList.remove('show'); input.value = '';
+    if(kind === 'go') go(id);
+    else if(kind === 'notice') openNotice(id);
+    else if(kind === 'project') openProject(id);
+    else if(kind === 'staff') openStaff(id);
+  });
+  document.addEventListener('click', function(e){ if(!form.contains(e.target)) panel.classList.remove('show'); });
+})();
+</script>
+
 </body>
 </html>
