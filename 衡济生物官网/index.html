@@ -44,6 +44,21 @@ nav.main a:hover,nav.main a.active{color:var(--navy);border-bottom-color:var(--t
 .stat{border:1px solid var(--line);padding:22px 24px;background:#fff}
 .stat .num{font-size:28px;color:var(--navy);font-weight:700;line-height:1.2}
 .stat .lab{color:var(--muted);font-size:13px;margin-top:6px}
+.promo-head-meta{font-size:12px;color:#8897a0;letter-spacing:.6px}
+.promo-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:30px;align-items:stretch}
+.promo-player{background:#0a2233;border:1px solid #dbe3e8;overflow:hidden;box-shadow:0 12px 30px rgba(15,45,65,.12)}
+.promo-player video{display:block;width:100%;aspect-ratio:16/9;background:#061722;object-fit:cover}
+.promo-side{border:1px solid var(--line);background:#fbfcfd;padding:22px 22px 18px;display:flex;flex-direction:column}
+.promo-side h3{margin:0 0 8px;font-size:19px;color:var(--navy2)}
+.promo-side .sub{font-size:12px;color:#6f8590;line-height:1.7;margin-bottom:12px}
+.promo-side p{font-size:13px;line-height:1.85;color:#586a75;margin:0}
+.promo-side .note{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);color:#7d8d97;font-size:12px;line-height:1.8}
+.promo-facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}
+.promo-facts span{font-size:11px;color:#4f6f7d;background:#eef4f6;border:1px solid #dce7ea;padding:4px 8px}
+.promo-chapters{list-style:none;margin:2px 0 14px;padding:0;display:grid;gap:7px;font-size:12px;color:#586f7c}
+.promo-chapters li{display:flex;align-items:center;gap:9px;padding:5px 0;border-bottom:1px dotted #dde4e8}
+.promo-chapters li:last-child{border-bottom:0}
+.promo-chapters b{color:var(--teal);font-weight:700;font-size:11px;letter-spacing:.5px}
 .news-home{display:grid;grid-template-columns:1fr 360px;gap:40px}
 .news-feature h3{margin:8px 0 12px;font-size:22px;line-height:1.5;color:#1c2c37;font-weight:700}
 .news-feature .date{font-size:12px;color:#8a98a1}
@@ -149,6 +164,7 @@ table.g-table tr:nth-child(even) td{background:#fbfcfd}
       <div class="actions">
         <a class="btn solid" data-go="pipeline">查看研发管线</a>
         <a class="btn" data-go="about">了解衡济生物</a>
+        <a class="btn" href="#promo" id="watchPromoBtn">观看产品介绍片</a>
       </div>
     </div>
   </div>
@@ -158,6 +174,33 @@ table.g-table tr:nth-child(even) td{background:#fbfcfd}
         <div class="stat"><div class="num">3</div><div class="lab">在研项目覆盖围术期与肝病治疗领域</div></div>
         <div class="stat"><div class="num">1</div><div class="lab">进入Ⅱ期临床阶段的核心产品 HJ-017 注射液</div></div>
         <div class="stat"><div class="num">2018</div><div class="lab">公司成立于贵阳国家高新技术产业开发区</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>产品介绍片</h2><span class="promo-head-meta">HJ-017 注射液 · 2024-08</span></div>
+      <!-- 2025-03-18: 首页产品片音轨已按安全整改要求重新压制（信息技术部） -->
+      <div class="promo-grid" id="promo">
+        <div class="promo-player">
+          <video id="hj017Video" controls preload="metadata" poster="../assets/promo/hj017_poster.jpg">
+            <source src="../assets/promo/hj017_promo.mp4" type="video/mp4">
+            您的浏览器不支持 HTML5 视频播放。
+          </video>
+        </div>
+        <aside class="promo-side">
+          <h3>HJ-017 注射液</h3>
+          <div class="sub">腹腔镜手术后中重度疼痛 · 临床研究阶段</div>
+          <p>本片介绍 HJ-017 注射液的项目背景、Ⅱ期临床研究进展与质量管理安排。</p>
+          <div class="promo-facts"><span>时长 00:42</span><span>2024 年 8 月</span><span>医学事务部</span></div>
+          <ul class="promo-chapters">
+            <li><b>01</b> 临床需求：术后疼痛管理</li>
+            <li><b>02</b> 产品概况：HJ-017 注射液</li>
+            <li><b>03</b> 临床开发：Ⅱ期研究进展</li>
+            <li><b>04</b> 质量与研究：规范化管理</li>
+          </ul>
+          <p class="note">本片仅供企业介绍及医学专业人士参考，不构成医疗建议。建议佩戴耳机观看。</p>
+        </aside>
       </div>
     </div>
   </div>
@@ -426,6 +469,10 @@ document.addEventListener('click', e=>{
 });
 document.getElementById('modalClose').onclick=()=>document.getElementById('modalMask').classList.remove('show');
 document.getElementById('modalMask').addEventListener('click', e=>{ if(e.target.id==='modalMask') e.currentTarget.classList.remove('show'); });
+document.getElementById('watchPromoBtn').addEventListener('click', e=>{
+  e.preventDefault(); go('home');
+  setTimeout(()=>{ const el=document.getElementById('promo'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); }, 40);
+});
 go('home');
 </script>
 </body>
