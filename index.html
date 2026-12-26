@@ -277,6 +277,11 @@ img{border:0}
 .member-field{font-size:12px;color:#7c8da1}
 .member-desc{margin:0 0 8px;font-size:12.5px;line-height:1.75;color:#617389;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:44px}
 .member-more{font-size:12px;color:#1a5aa3}
+.member-site-link{color:#14539a;text-decoration:none;border-bottom:1px solid rgba(20,83,154,.35);transition:color .15s,border-color .15s}
+.member-site-link:hover,.member-site-link:focus{color:#0b4da2;border-bottom-color:#0b4da2}
+.member-site-row{clear:both;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;padding:9px 12px;background:#f2f7fd;border:1px solid #d6e4f4;border-radius:2px;font-size:13px;color:#3c5674;line-height:1.6}
+.member-site-row a{flex:none;color:#14539a;text-decoration:none;font-weight:700}
+.member-site-row a:hover{text-decoration:underline}
 .member-note{margin-top:14px;padding-top:10px;border-top:1px solid #e6ecf3;font-size:12px;color:#8594a6;line-height:1.8}
 .member-avatar{width:52px;height:52px;background:#eaf2fb;border:1px solid #c7dcf2;color:#14539a;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;float:left;margin:0 14px 10px 0}
 .member-modal-meta{font-size:13px;color:#4f6380;line-height:1.85;margin-bottom:10px}
@@ -774,7 +779,7 @@ const ARTICLES = {
       </figure>
       <p>记者注意到，衡济生物官网“投资者关系”栏目此前披露的 2024 年半年度业绩说明会实录，目前已无法正常打开。公司方面未回应本刊关于“数据一致性核查”的置评请求。</p>
       <p>截至发稿，贵阳澄明医院药物临床试验机构未就 HJ-017 项目的具体入组及随访情况接受采访。本报将继续关注后续进展。</p>
-      <p class="noindent" style="font-family:'Microsoft YaHei',sans-serif;font-size:13px;color:#6c7a74;border-top:1px solid #e2e7e4;padding-top:12px;margin-top:22px">相关链接：<a href="./衡济生物官网/" target="_blank" style="color:#0e5a4a;text-decoration:underline">衡济生物官网</a> ｜ <a href="./澄明医院药物临床试验机构/" target="_blank" style="color:#0e5a4a;text-decoration:underline">贵阳澄明医院药物临床试验机构</a></p>
+      <p class="noindent" style="font-family:'Microsoft YaHei',sans-serif;font-size:13px;color:#6c7a74;border-top:1px solid #e2e7e4;padding-top:12px;margin-top:22px">相关链接：<a href="https://hj.gbio.duckdns.org/" target="_blank" style="color:#0e5a4a;text-decoration:underline">衡济生物官网</a> ｜ <a href="https://chengming.gbio.duckdns.org/" target="_blank" style="color:#0e5a4a;text-decoration:underline">贵阳澄明医院药物临床试验机构</a></p>
     `,
     summary: "从 10 月宣布完成全部受试者随访，到 11 月悄然终止，前后不足六周。对于一款曾被公司列为重点管线的术后镇痛新药，衡济生物给出的理由只有八个字：整体研发布局调整。"
   },
@@ -797,7 +802,7 @@ const ARTICLES = {
       <p>10 月 9 日，贵阳衡济生物科技有限公司发布消息称，其自主研发的 HJ-017 注射液用于腹腔镜手术后中重度疼痛的Ⅱ期临床研究已完成全部 60 例受试者的末次随访。</p>
       <p>消息称，该研究由贵阳澄明医院药物临床试验机构承担，主要研究者为顾明远主任医师。研究期间“未发生与研究药物相关的严重不良事件”，整体安全性良好。</p>
       <p>衡济生物表示，下一步将结合完整数据开展统计分析，并评估后续临床开发计划。截至发稿，公司未披露具体的数据读出时间。</p>
-      <p class="noindent" style="font-family:'Microsoft YaHei',sans-serif;font-size:13px;color:#6c7a74;border-top:1px solid #e2e7e4;padding-top:12px;margin-top:22px"><a href="./衡济生物官网/" target="_blank" style="color:#0e5a4a;text-decoration:underline">衡济生物官网原文</a></p>
+      <p class="noindent" style="font-family:'Microsoft YaHei',sans-serif;font-size:13px;color:#6c7a74;border-top:1px solid #e2e7e4;padding-top:12px;margin-top:22px"><a href="https://hj.gbio.duckdns.org/" target="_blank" style="color:#0e5a4a;text-decoration:underline">衡济生物官网原文</a></p>
     `,
     summary: "研究由贵阳澄明医院药物临床试验机构承担，主要研究者为顾明远主任医师。研究期间未发生与研究药物相关的严重不良事件。"
   },
@@ -831,7 +836,7 @@ const ARTICLES = {
       <p>记者从贵阳高新生物医药产业园管委会获悉，园区近日完成对公共区域微气象站的集中巡检。此次巡检覆盖 2024 年在生物医药产业园 B3 栋建成投用的 HJ-2024 号站点，重点检查温湿度、风向、降水传感器及数据回传链路。</p>
       <p>据现场运维人员介绍，HJ-2024 号站点位于 B3 栋研发中心一侧，承担该楼及周边入驻企业的园区气象监测服务，日常数据通过园区平台同步给企业安全接入与来访提示系统。</p>
       <p>园区方面表示，各站点后续将按季度开展校准，相关观测信息可在园区企业官网的园区位置页面查看。</p>
-      <p class="noindent" style="font-family:'Microsoft YaHei',sans-serif;font-size:13px;color:#6c7a74;border-top:1px solid #e2e7e4;padding-top:12px;margin-top:22px">相关链接：<a href="./衡济生物官网/" target="_blank" style="color:#0e5a4a;text-decoration:underline">衡济生物官网</a></p>
+      <p class="noindent" style="font-family:'Microsoft YaHei',sans-serif;font-size:13px;color:#6c7a74;border-top:1px solid #e2e7e4;padding-top:12px;margin-top:22px">相关链接：<a href="https://hj.gbio.duckdns.org/" target="_blank" style="color:#0e5a4a;text-decoration:underline">衡济生物官网</a></p>
     `,
     summary: "此次巡检覆盖 2024 年在生物医药产业园 B3 栋建成投用的 HJ-2024 号站点，承担该楼及周边入驻企业的园区气象监测服务。"
   },
@@ -881,10 +886,10 @@ const ARTICLE_MEDIA = {
 
 const MEMBERS = [
   {id:"m1",name:"贵阳高新生物医药产业园",type:"理事单位",field:"园区运营",join:"2016 年",short:"园区规划面积 2.6 平方公里，聚焦创新药、医疗器械与诊断试剂，配套公共实验平台与中试载体。",profile:"贵阳高新生物医药产业园是贵阳生物医药产业的主要承载区之一，已建成研发办公、标准厂房、中试车间及公共实验平台等载体。园区现有生物医药相关企业 94 家，重点布局创新药、高端制剂、体外诊断、医疗器械和数字医疗方向。",addr:"贵阳国家高新技术产业开发区·生物医药产业园综合服务中心"},
-  {id:"m2",name:"贵阳衡济生物科技有限公司",type:"理事单位",field:"创新药研发",join:"2018 年",short:"聚焦围手术期镇痛与抗感染领域的小分子创新药研发，HJ-017 注射液为其在研管线之一。",profile:"衡济生物成立于 2018 年，是一家以临床需求为导向的小分子创新药研发企业，研发中心设在贵阳高新生物医药产业园。公司主要管线覆盖围手术期镇痛、术后抗感染等领域，其中 HJ-017 注射液曾进入Ⅱ期临床研究阶段。",addr:"生物医药产业园 B 区 3 号楼"},
+  {id:"m2",name:"贵阳衡济生物科技有限公司",type:"理事单位",field:"创新药研发",join:"2018 年",site:"https://hj.gbio.duckdns.org/",short:"聚焦围手术期镇痛与抗感染领域的小分子创新药研发，HJ-017 注射液为其在研管线之一。",profile:"衡济生物成立于 2018 年，是一家以临床需求为导向的小分子创新药研发企业，研发中心设在贵阳高新生物医药产业园。公司主要管线覆盖围手术期镇痛、术后抗感染等领域，其中 HJ-017 注射液曾进入Ⅱ期临床研究阶段。",addr:"生物医药产业园 B 区 3 号楼"},
   {id:"m3",name:"贵州博岭生物技术有限公司",type:"理事单位",field:"生物药 / 技术服务",join:"2017 年",short:"从事蛋白表达、抗体筛选与生物制品小试工艺开发，为省内外研发团队提供技术服务。",profile:"贵州博岭生物技术有限公司建有分子生物学、细胞培养和蛋白纯化实验室，主要为生物制品研发企业及高校科研团队提供靶点验证、稳定细胞株构建和小试工艺开发服务。",addr:"生物医药产业园 A 区 5 号楼"},
   {id:"m4",name:"贵阳启衡医疗器械有限公司",type:"理事单位",field:"医疗器械",join:"2015 年",short:"专注手术室耗材与微创手术器械研发生产，拥有十万级洁净生产车间。",profile:"贵阳启衡医疗器械有限公司主要产品包括一次性使用手术辅巾、腹腔镜穿刺器及配套手术器械，产品销往省内外医疗机构。公司已建立覆盖设计开发、采购、生产和售后服务的质量管理体系。",addr:"生物医药产业园 C 区 2 号楼"},
-  {id:"m5",name:"贵阳澄明医院",type:"会员单位",field:"医疗机构",join:"2019 年",short:"三级综合医院，2018 年完成药物临床试验机构备案，设麻醉科、消化内科、肿瘤科、心血管内科四个专业组。",profile:"贵阳澄明医院是一所三级综合医院，承担临床诊疗、医学教学及科研任务。医院药物临床试验机构成立于 2018 年，备案专业组包括麻醉科、消化内科、肿瘤科和心血管内科，可承担Ⅱ期至Ⅳ期药物临床试验及研究者发起研究。",addr:"贵阳市观山湖区启明路 18 号"},
+  {id:"m5",name:"贵阳澄明医院",type:"会员单位",field:"医疗机构",join:"2019 年",site:"https://chengming.gbio.duckdns.org/",short:"三级综合医院，2018 年完成药物临床试验机构备案，设麻醉科、消化内科、肿瘤科、心血管内科四个专业组。",profile:"贵阳澄明医院是一所三级综合医院，承担临床诊疗、医学教学及科研任务。医院药物临床试验机构成立于 2018 年，备案专业组包括麻醉科、消化内科、肿瘤科和心血管内科，可承担Ⅱ期至Ⅳ期药物临床试验及研究者发起研究。",addr:"贵阳市观山湖区启明路 18 号"},
   {id:"m6",name:"冷迹数字科技（贵阳）有限公司",type:"会员单位",field:"数字医疗 / 冷链",join:"2019 年",short:"提供冷链温湿度监测终端、云平台与数据归档服务，产品用于医药仓储、临床试验药房及样本库。",profile:"冷迹数字科技（贵阳）有限公司聚焦医药与临床研究场景的冷链温湿度监测，主要产品包括 ColdTrace 监测终端、网关设备及数据管理平台。公司为医疗机构药房、生物样本库和医药流通企业提供布点安装、校准和年度维护服务。",addr:"贵阳国家高新技术产业开发区·数创大厦 12 层"},
   {id:"m7",name:"贵州黔岭药业有限公司",type:"会员单位",field:"化学制药",join:"2014 年",short:"以口服固体制剂、中药提取物及特色仿制药为主，现有片剂、胶囊剂和颗粒剂生产线。",profile:"贵州黔岭药业有限公司是一家集药品研发、生产与销售于一体的制药企业，生产基地设在贵阳高新生物医药产业园。公司现有口服固体制剂、颗粒剂及中药前处理提取车间，多个品种通过仿制药质量和疗效一致性评价。",addr:"生物医药产业园 A 区 1 号楼"},
   {id:"m8",name:"贵州山禾中药饮片有限公司",type:"会员单位",field:"中药",join:"2015 年",short:"从事中药饮片炮制、配方颗粒工艺研究与质量检测，年加工能力约 2,000 吨。",profile:"贵州山禾中药饮片有限公司主要经营中药饮片炮制加工、质量检测及中药配方颗粒工艺研究。公司建有规范化中药材仓储和质量检验中心，原料主要来自贵州本地道地药材种植基地。",addr:"生物医药产业园 D 区 2 号楼"},
@@ -934,10 +939,10 @@ const SIDEBAR = {
       </div>
     </div>
     <div class="side-box"><h4>编辑推荐</h4><div class="body"><ul class="side-list">
-      <li><a href="./衡济生物官网/" target="_blank">衡济生物官网：关于终止 HJ-017 Ⅱ期临床研究的公告</a></li>
-      <li><a href="./澄明医院药物临床试验机构/" target="_blank">贵阳澄明医院药物临床试验机构：机构概况与在研项目</a></li>
       <li><a href="#" class="open-article" data-id="a16">公共实验平台二期进入设备调试，预计三季度试运行</a></li>
       <li><a href="#" class="open-article" data-id="a13">临床试验机构监督检查：三个常见关注点</a></li>
+      <li><a href="#" class="open-article" data-id="a15">澄明医院开展第一季度例行检查</a></li>
+      <li><a href="#" class="open-article" data-id="a12">黔岭药业两个品种通过一致性评价</a></li>
     </ul></div></div>
     <div class="side-box"><h4>会员动态</h4><div class="body">
       <div class="member clickable" data-member="m2"><span>贵阳衡济生物科技有限公司</span><small>理事单位</small></div>
@@ -1086,10 +1091,10 @@ function renderMembers(){
     <div class="member-card" tabindex="0" role="button" data-member="${m.id}">
       <div class="member-head">
         <div class="member-logo">${esc(m.name.replace(/^贵阳|^贵州/,'').slice(0,2))}</div>
-        <div><h3>${m.name}</h3><span class="member-badge ${typeClass(m.type)}">${m.type}</span><span class="member-field">${m.field}</span></div>
+        <div><h3>${m.site ? `<a class="member-site-link" href="${m.site}" target="_blank" rel="noopener" title="访问${esc(m.name)}官网">${esc(m.name)} ↗</a>` : esc(m.name)}</h3><span class="member-badge ${typeClass(m.type)}">${m.type}</span><span class="member-field">${m.field}</span></div>
       </div>
       <p class="member-desc">${m.short}</p>
-      <span class="member-more">查看单位简介 →</span>
+      <span class="member-more">查看单位简介${m.site?' / 访问官网':''} →</span>
     </div>`).join('');
   $('memberEmpty').classList.toggle('hidden', list.length>0);
 }
@@ -1121,8 +1126,10 @@ function openModal(title, html, wide){
 function closeModal(){ $('modalMask').classList.remove('show'); $('modalBox').classList.remove('wide'); }
 function openMember(id){
   const m = memberById(id); if(!m) return;
+  const siteRow = m.site ? `<div class="member-site-row"><span>官方网站：${esc(m.site.replace(/^https?:\/\//,'').replace(/\/$/,''))}</span><a href="${m.site}" target="_blank" rel="noopener">访问官网 →</a></div>` : '';
   const html = `<div class="member-avatar">${esc(m.name.replace(/^贵阳|^贵州/,'').slice(0,2))}</div>
     <div class="member-modal-meta"><b>${esc(m.name)}</b><br>${m.type} ｜ ${m.field} ｜ 入会时间：${m.join}<br>办公地址：${m.addr}</div>
+    ${siteRow}
     <div class="member-modal-text"><p style="margin:0 0 10px">${m.profile}</p><p style="margin:0;color:#7c8882;font-size:12px">以上信息由会员单位提供，仅用于行业交流。</p></div>`;
   openModal(m.type + ' · 会员单位简介', html);
 }
@@ -1233,6 +1240,7 @@ document.addEventListener('click', e=>{
   if(ld){ leadId = ld.dataset.lead; renderLead(); return; }
   const open = e.target.closest('.open-article');
   if(open){ e.preventDefault(); const id=open.dataset.id; if(location.hash === '#/article/'+id){ renderRoute(); } else { location.hash = '#/article/'+id; } return; }
+  if(e.target.closest('.member-site-link')){ return; }
   const mem = e.target.closest('[data-member]');
   if(mem){ e.preventDefault(); openMember(mem.dataset.member); return; }
   const pol = e.target.closest('[data-policy]');
