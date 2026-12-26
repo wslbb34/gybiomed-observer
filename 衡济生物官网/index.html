@@ -170,11 +170,28 @@ nav.main a.active:after{content:"";position:absolute;left:50%;bottom:-3px;width:
 .news-thumb:before{content:"";position:absolute;inset:0;background:linear-gradient(112deg,rgba(24,63,133,.94) 0%,rgba(40,89,166,.78) 48%,rgba(68,124,203,.4) 100%)}
 .news-thumb:after{content:"";position:absolute;right:-26px;top:-26px;width:120px;height:120px;border:1px solid rgba(255,255,255,.22);border-radius:50%;box-shadow:0 0 0 18px rgba(255,255,255,.06)}
 .news-thumb span{position:absolute;left:24px;top:50%;transform:translateY(-50%);z-index:2;font-family:var(--serif);font-weight:700;font-size:27px;color:#fff;letter-spacing:2px;line-height:1.25;text-shadow:0 2px 12px rgba(12,38,92,.3)}
+.t0{background-image:url(../assets/company/hq.jpg)}
 .t1{background-image:url(../assets/company/lab.jpg)}
 .t2{background-image:url(../assets/company/operating.jpg)}
 .t3{background-image:url(../assets/company/review.jpg)}
 .t4{background-image:url(../assets/company/conference.jpg)}
 .t5{background-image:url(../assets/company/production.jpg)}
+/* 实习生招募小广告 */
+.intern-ad{position:relative;display:grid;grid-template-columns:112px minmax(0,1fr) auto auto;align-items:center;gap:26px;margin-top:34px;padding:24px 30px;border-radius:18px;overflow:hidden;color:#fff;background:linear-gradient(108deg,#173f80 0%,#2859a6 58%,#3a73c4 100%);box-shadow:0 18px 38px rgba(24,60,130,.18);transition:transform .25s ease,box-shadow .25s ease}
+.intern-ad:hover{color:#fff;transform:translateY(-3px);box-shadow:0 24px 46px rgba(24,60,130,.26)}
+.intern-ad:before{content:"";position:absolute;right:-70px;top:-90px;width:250px;height:250px;border:1px solid rgba(255,255,255,.15);border-radius:50%;box-shadow:0 0 0 32px rgba(255,255,255,.045),0 0 0 68px rgba(255,255,255,.03);pointer-events:none}
+.intern-mark{padding-right:22px;border-right:1px solid rgba(255,255,255,.24);position:relative;z-index:1}
+.intern-mark em{display:inline-block;font-style:normal;background:#ffd166;color:#143469;font-size:10.5px;font-weight:700;letter-spacing:1.6px;line-height:1.5;padding:2px 8px;border-radius:4px;margin-bottom:6px}
+.intern-mark strong{display:block;font-family:var(--serif);font-size:25px;font-weight:700;letter-spacing:2px;line-height:1.2;white-space:nowrap}
+.intern-copy{position:relative;z-index:1;min-width:0}
+.intern-copy h3{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.8px;line-height:1.35;margin:0 0 5px;color:#fff}
+.intern-copy p{margin:0;font-size:13px;line-height:1.7;color:rgba(224,236,255,.84);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.intern-roles{display:flex;gap:8px;position:relative;z-index:1}
+.intern-roles span{font-size:12px;line-height:1.4;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);white-space:nowrap}
+.intern-go{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#22509a;border-radius:999px;padding:11px 20px;font-size:13.5px;font-weight:700;letter-spacing:.4px;line-height:1.2;white-space:nowrap;box-shadow:0 8px 18px rgba(9,30,70,.22);transition:transform .22s ease,background .22s ease}
+.intern-go i{font-style:normal;font-size:12px;transition:transform .22s ease}
+.intern-ad:hover .intern-go{background:#eaf2ff}
+.intern-ad:hover .intern-go i{transform:translateX(3px)}
 
 /* ============ 研发体系 ============ */
 .system{padding:104px 0 118px;background:#fff}
@@ -461,7 +478,7 @@ table.g-table tr:nth-child(even) td{background:#fafcff}
   <div class="news-band">
     <div class="wrap">
       <div class="sec-head row">
-        <div><h2>焦点新闻</h2><p>公司公告、研发进展与质量合规动态。</p></div>
+        <div><h2>焦点新闻</h2><p>公司公告、研发进展、质量合规与人才招募动态。</p></div>
         <a class="pill pill-outline" data-go="news" href="#">全部新闻</a>
       </div>
       <div class="news-list">
@@ -491,6 +508,15 @@ table.g-table tr:nth-child(even) td{background:#fafcff}
           <div class="news-thumb t5"><span>获批临床</span></div>
         </a>
       </div>
+      <a class="intern-ad open-news" data-id="n0" href="#" aria-label="查看衡济生物 2026 年实习生招募详情">
+        <div class="intern-mark"><em>JOIN US</em><strong>实习招募</strong></div>
+        <div class="intern-copy">
+          <h3>衡济生物 2026 年实习生招募</h3>
+          <p>药学、临床医学、生物技术、数据管理等相关专业在读 · 贵阳 · B3 栋</p>
+        </div>
+        <div class="intern-roles"><span>质量研究</span><span>临床运营</span><span>药物警戒</span><span>数据管理</span></div>
+        <span class="intern-go">查看岗位 <i>→</i></span>
+      </a>
     </div>
   </div>
 
@@ -593,7 +619,7 @@ table.g-table tr:nth-child(even) td{background:#fafcff}
     <div class="wrap">
       <div class="breadcrumb"><a data-go="home" href="#">首页</a><span>/</span>新闻中心</div>
       <h1>新闻中心</h1>
-      <p>公司公告、研发进展与质量合规动态</p>
+      <p>公司公告、研发进展、质量合规与人才招募动态</p>
     </div>
   </div>
   <div class="page-body">
@@ -794,6 +820,7 @@ table.g-table tr:nth-child(even) td{background:#fafcff}
         <a data-go="news">新闻中心</a>
         <a data-go="compliance">合规与质量</a>
         <a data-go="contact">联系我们</a>
+        <a class="open-news" data-id="n0" href="#">加入我们</a>
       </div>
       <div class="foot-col">
         <h5>联系我们</h5>
@@ -808,7 +835,7 @@ table.g-table tr:nth-child(even) td{background:#fafcff}
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2021–2025 贵阳衡济生物科技有限公司 版权所有。本网站内容仅供参考，不构成任何治疗建议或投资建议。</span>
+      <span>© 2021–2026 贵阳衡济生物科技有限公司 版权所有。本网站内容仅供参考，不构成任何治疗建议或投资建议。</span>
       <span><a data-modal="legal">法律声明</a><a data-modal="legal">隐私政策</a></span>
     </div>
   </div>
@@ -820,6 +847,25 @@ table.g-table tr:nth-child(even) td{background:#fafcff}
 
 <script>
 const NEWS = {
+  n0: {
+    date: "2026-12-18", title: "衡济生物 2026 年实习生招募启动", cat: "人才招募", thumb: "实习招募",
+    meta: "衡济生物人力资源部　招募编号：HR-2026-11",
+    body: `
+      <p class="noindent">衡济生物 2026—2027 年度实习生招募现已启动。本次招募面向药学、临床医学、生物技术、数据管理等相关专业在读学生，实习地点为贵阳国家高新技术产业开发区生物医药产业园 B3 栋。</p>
+      <h3>一、招募岗位</h3>
+      <p><b>质量研究实习生（2 名）</b>：协助开展分析方法确认、样品收发与实验记录整理；药学、药物分析、制药工程等相关专业优先。</p>
+      <p><b>临床运营实习生（2 名）</b>：协助临床试验中心文档管理、受试者随访提醒与项目会议纪要整理；药学、临床医学、护理学等相关专业优先。</p>
+      <p><b>药物警戒实习生（1 名）</b>：协助安全性报告录入、文献检索与安全性信息归档；药学、医学相关专业优先。</p>
+      <p><b>数据管理实习生（1 名）</b>：协助电子数据采集系统（EDC）的数据录入核查、疑问清单整理与归档；药学、医学信息工程、数据管理等相关专业优先。</p>
+      <h3>二、岗位要求</h3>
+      <p>本科二年级及以上或研究生在读，每周可到岗不少于 3 天，实习期不少于 3 个月，寒假期间可连续到岗者优先；工作细致，具备良好的文献检索、文字表达与团队协作能力；有实验室或临床研究相关实践经历者优先。</p>
+      <h3>三、实习安排</h3>
+      <p>公司提供实习津贴、工作日午餐及高新区通勤班车，为每位实习生安排带教导师；实习期满且考核合格者出具实习证明，表现优秀者可在毕业后优先进入校园招聘通道。</p>
+      <h3>四、投递方式</h3>
+      <p>请将个人简历（PDF）发送至 <b>hr@hengji-bio.example</b>，邮件主题及简历文件请命名为「实习生应聘－岗位－姓名－学校」。本轮招募自即日起长期有效，首批面试于 2027 年 1 月滚动安排。</p>
+      <p class="sign">衡济生物人力资源部<br>2026 年 12 月 18 日</p>
+    `
+  },
   n1: {
     date: "2024-11-20", title: "关于终止 HJ-017 注射液Ⅱ期临床研究的公告", cat: "公司公告", thumb: "公告",
     meta: "证券代码：835017（示例）　公告编号：2024-063",
@@ -872,7 +918,7 @@ const NEWS = {
     `
   }
 };
-const ORDER = ["n1","n2","n3","n4","n5"];
+const ORDER = ["n0","n1","n2","n3","n4","n5"];
 const VIEWS = ["home","about","pipeline","news","compliance","contact"];
 const headerEl = document.getElementById('siteHeader');
 function updateHeader(){
@@ -898,7 +944,7 @@ function newsRowHtml(id, idx){
       <h3>${n.title}</h3>
       <p>${plain.slice(0,96)}…</p>
     </div>
-    <div class="news-thumb t${idx+1}"><span>${n.thumb||'新闻'}</span></div>
+    <div class="news-thumb t${id.replace('n','')}"><span>${n.thumb||'新闻'}</span></div>
   </a>`;
 }
 function showNewsList(){
