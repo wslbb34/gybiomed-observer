@@ -930,6 +930,92 @@ body.ready .loading{opacity:0;pointer-events:none}
     box(pod, 0.014, 0.58, 0.014, mGraphite, cx + 0.95, 2.905, cz);
   }
 
+  /* ---------------- staff lockers (open office, right wall) ---------------- */
+  const lockerUnit = new THREE.Group();
+  lockerUnit.position.set(5.745, 0, -1.38);
+  lockerUnit.rotation.y = -Math.PI / 2; // front faces -X, into the open office
+  scene.add(lockerUnit);
+  const mLockerBody = std(0xb2bdc1, .5, .28);
+  const mLockerDoor = std(0xcbd3d5, .58, .22);
+  const mLockerEdge = std(0x8a979c, .52, .35);
+  const mLockerInner = std(0x5d696f, .82, .08);
+  const mLockerShelf = std(0x939fa3, .72, .18);
+  // outer shell & frame
+  box(lockerUnit, 1.28, 0.045, 0.45, mLockerEdge, 0, 1.815, 0);
+  box(lockerUnit, 1.28, 0.115, 0.46, std(0x667379, .62, .22), 0, 0.0575, 0.005);
+  box(lockerUnit, 1.26, 1.67, 0.026, mLockerBody, 0, 0.945, -0.207);
+  box(lockerUnit, 0.03, 1.72, 0.42, mLockerBody, -0.626, 0.94, 0);
+  box(lockerUnit, 0.03, 1.72, 0.42, mLockerBody, 0.626, 0.94, 0);
+  box(lockerUnit, 0.024, 1.70, 0.41, mLockerBody, -0.207, 0.94, -0.01);
+  box(lockerUnit, 0.024, 1.70, 0.41, mLockerBody, 0.207, 0.94, -0.01);
+  box(lockerUnit, 1.24, 0.03, 0.42, mLockerInner, 0, 0.135, 0);
+  box(lockerUnit, 1.24, 0.022, 0.42, mLockerInner, 0, 1.778, 0);
+  // Luo Wen's compartment (middle bay): dark liner + shelf + coat hook
+  box(lockerUnit, 0.374, 1.62, 0.012, mLockerInner, 0, 0.95, -0.19);
+  box(lockerUnit, 0.012, 1.62, 0.36, mLockerInner, -0.191, 0.95, -0.005);
+  box(lockerUnit, 0.012, 1.62, 0.36, mLockerInner, 0.191, 0.95, -0.005);
+  box(lockerUnit, 0.374, 0.02, 0.375, mLockerShelf, 0, 0.955, 0.005, {rs:true});
+  box(lockerUnit, 0.018, 0.07, 0.016, mChrome, 0.12, 1.58, -0.175);
+
+  function lockerLabelTex(name, dept){
+    return canvasTexture(256, 116, function(g){
+      g.fillStyle = '#f6f5ee'; g.fillRect(0, 0, 256, 116);
+      g.strokeStyle = '#b9c0be'; g.lineWidth = 5; g.strokeRect(4, 4, 248, 108);
+      g.fillStyle = '#1c3546'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = 'bold 46px "Microsoft YaHei","PingFang SC",sans-serif'; g.fillText(name, 128, 48);
+      g.fillStyle = '#667a82'; g.font = '21px "Microsoft YaHei","PingFang SC",sans-serif'; g.fillText(dept, 128, 90);
+    });
+  }
+  const lockerDoorW = 0.375, lockerDoorH = 1.655, lockerDoorZ = 0.21;
+  const lockerSpecs = [
+    {x:-0.414, name:'沈澈', dept:'数据管理部', openable:false},
+    {x:0, name:'罗文', dept:'信息技术部', openable:true},
+    {x:0.414, name:'唐婧', dept:'临床运营部', openable:false}
+  ];
+  let luoDoorPivot = null;
+  lockerSpecs.forEach(function(spec){
+    const pivot = new THREE.Group();
+    pivot.position.set(spec.x - lockerDoorW / 2, 0.125, lockerDoorZ);
+    lockerUnit.add(pivot);
+    const W = lockerDoorW, H = lockerDoorH;
+    box(pivot, W, H, 0.018, mLockerDoor, W / 2, H / 2, 0, {cs:true});
+    // louver vents top & bottom
+    const mLouver = std(0x5d696e, .78);
+    for(let i = 0; i < 3; i++){
+      box(pivot, 0.22, 0.012, 0.006, mLouver, W / 2, H - 0.12 - i * 0.045, 0.011);
+      box(pivot, 0.17, 0.012, 0.006, mLouver, W / 2, 0.14 + i * 0.045, 0.011);
+    }
+    // nameplate with frame
+    box(pivot, 0.242, 0.108, 0.006, mChrome, W / 2, 1.31, 0.010);
+    const labelMat = new THREE.MeshBasicMaterial({map:lockerLabelTex(spec.name, spec.dept), toneMapped:false});
+    pl(pivot, 0.232, 0.098, labelMat, W / 2, 1.31, 0.0135);
+    // handle + lock cylinder
+    box(pivot, 0.02, 0.17, 0.022, mChrome, W - 0.055, 0.96, 0.021, {cs:true});
+    cyl(pivot, 0.016, 0.016, 0.012, 14, mChrome, W - 0.055, 1.09, 0.014, {rx:Math.PI / 2});
+    cyl(pivot, 0.008, 0.008, 0.014, 10, mGraphite, W - 0.055, 1.09, 0.017, {rx:Math.PI / 2});
+    if(spec.openable) luoDoorPivot = pivot;
+  });
+  // ---- notebook stored inside Luo Wen's locker ----
+  const notebook = new THREE.Group();
+  notebook.position.set(0.0, 0.966, 0.008);
+  notebook.rotation.y = -0.06;
+  notebook.scale.setScalar(0.62);
+  box(notebook, 0.5, 0.018, 0.34, mNavy, 0, 0.009, 0, {cs:true});
+  box(notebook, 0.47, 0.022, 0.31, std(0xf3ead6, .92), 0.004, 0.028, 0, {cs:true});
+  const nbPageMat = new THREE.MeshStandardMaterial({map:notebookTex, roughness:.9, metalness:0, emissive:0x2b2418, emissiveIntensity:.18});
+  pl(notebook, 0.46, 0.303, nbPageMat, 0.004, 0.0402, 0, {rx:-Math.PI/2});
+  for(let i = 0; i < 4; i++){
+    box(notebook, 0.466 - i * 0.004, 0.0015, 0.306, std(0xe6dcc6, .95), 0.004, 0.019 + i * 0.004, 0);
+  }
+  for(let i = 0; i < 6; i++){
+    box(notebook, 0.012, 0.01, 0.06, mChrome, -0.236, 0.028, -0.12 + i * 0.048);
+  }
+  const nbHit = box(notebook, 0.58, 0.075, 0.4, new THREE.MeshBasicMaterial({transparent:true, opacity:0, depthWrite:false, side:THREE.DoubleSide}), 0.004, 0.04, 0);
+  lockerUnit.add(notebook);
+  // pen on the shelf beside notebook
+  cyl(lockerUnit, 0.0045, 0.0045, 0.105, 10, std(0x1d3d55, .35, .3), 0.153, 0.972, 0.02, {rx:Math.PI / 2});
+  let lockerOpen = false, lockerProgress = 0, lockerAnim = null;
+
   /* ---------------- back solid wall: copier + pinboard + clock ---------------- */
   box(scene, 1.36, 0.7, 0.5, mWhite, -0.88, 0.35, -3.7, {cs:true, rs:true});
   box(scene, 1.4, 0.035, 0.54, mOakTop, -0.88, 0.72, -3.7);
@@ -975,31 +1061,7 @@ body.ready .loading{opacity:0;pointer-events:none}
   for(let i = 0; i < 4; i++) cyl(meet, 0.034, 0.028, 0.03, 14, mWhite, -4.45, 0.897 + i * 0.025, -3.72);
   // small succulent
   const meetPlant = makePlant(0.42, mPotWhite, false); meetPlant.position.set(-4.12, 0.882, -3.7); meet.add(meetPlant);
-  // ---- interactive notebook ----
-  const notebook = new THREE.Group();
-  notebook.position.set(-3.52, 0.89, -3.68);
-  notebook.rotation.y = 0.17;
-  box(notebook, 0.5, 0.018, 0.34, mNavy, 0, 0.009, 0, {cs:true});
-  box(notebook, 0.47, 0.022, 0.31, std(0xf3ead6, .92), 0.004, 0.028, 0, {cs:true});
-  const nbPageMat = new THREE.MeshStandardMaterial({map:notebookTex, roughness:.9, metalness:0, emissive:0x2b2418, emissiveIntensity:.12});
-  pl(notebook, 0.46, 0.303, nbPageMat, 0.004, 0.0402, 0, {rx:-Math.PI/2});
-  // page edge lines
-  for(let i = 0; i < 4; i++){
-    box(notebook, 0.466 - i * 0.004, 0.0015, 0.306, std(0xe6dcc6, .95), 0.004, 0.019 + i * 0.004, 0);
-  }
-  // binding rings
-  for(let i = 0; i < 6; i++){
-    box(notebook, 0.012, 0.01, 0.06, mChrome, -0.236, 0.028, -0.12 + i * 0.048);
-  }
-  // pen next to notebook
-  const pen = new THREE.Group(); pen.position.set(0.29, 0.012, 0.02); pen.rotation.y = 0.55; notebook.add(pen);
-  cyl(pen, 0.0065, 0.0065, 0.155, 10, std(0x1d3d55, .35, .3), 0, 0, 0, {rx:Math.PI / 2});
-  cyl(pen, 0.007, 0.007, 0.035, 10, std(0xc9a65a, .3, .8), 0, 0, -0.09, {rx:Math.PI / 2});
-  box(pen, 0.005, 0.006, 0.055, std(0xc9a65a, .3, .8), 0.008, 0.004, 0.035);
-  // invisible larger hit box for notebook
-  const nbHit = box(notebook, 0.6, 0.07, 0.42, new THREE.MeshBasicMaterial({transparent:true, opacity:0, depthWrite:false, side:THREE.DoubleSide}), 0.01, 0.04, 0);
-  meet.add(notebook);
-  // mug & coaster to right of notebook
+  // mug & coaster on sideboard
   cyl(meet, 0.075, 0.075, 0.008, 20, mOakTop, -3.15, 0.886, -3.74);
   cyl(meet, 0.04, 0.035, 0.092, 16, mWhite, -3.15, 0.936, -3.74, {cs:true});
   cyl(meet, 0.033, 0.033, 0.004, 16, std(0x3d2b1d, .5), -3.15, 0.983, -3.74);
@@ -1008,10 +1070,9 @@ body.ready .loading{opacity:0;pointer-events:none}
   cyl(mt, 0.53, 0.53, 0.035, 36, std(0xedf1f2, .3, .08), 0, 0.735, 0, {cs:true});
   cyl(mt, 0.045, 0.045, 0.7, 16, mGraphite, 0, 0.37, 0);
   cyl(mt, 0.29, 0.31, 0.035, 28, mGraphite, 0, 0.02, 0);
-  // items on table
-  box(mt, 0.24, 0.025, 0.32, std(0x2a6285, .7), -0.08, 0.765, 0.08, {ry:0.3});
-  box(mt, 0.22, 0.02, 0.3, mWhite, -0.06, 0.785, 0.09, {ry:0.18});
-  cyl(mt, 0.036, 0.032, 0.085, 14, mWhite, 0.26, 0.795, -0.12);
+  // items on table: coaster + cup
+  cyl(mt, 0.075, 0.075, 0.008, 20, std(0xdfe4e4, .55), 0.18, 0.757, 0.06);
+  cyl(mt, 0.036, 0.032, 0.085, 14, mWhite, 0.18, 0.803, 0.06);
   // meeting chairs
   function seatAtChair(x, z, tx, tz, tint){
     const c = makeChair(tint ? std(0x355660, .92) : mChair, mGraphite);
@@ -1179,6 +1240,7 @@ body.ready .loading{opacity:0;pointer-events:none}
       if(o.isMesh){ o.userData.ownerKind = kind; pickables.push(o); }
     });
   }
+  registerPick(luoDoorPivot, 'locker');
   registerPick(notebook, 'notebook');
   registerPick(wb, 'whiteboard');
 
@@ -1193,13 +1255,15 @@ body.ready .loading{opacity:0;pointer-events:none}
   const goal = {target:new THREE.Vector3(), radius:5, theta:0, phi:1.3};
   let camTween = null;
 
+  function camParams(cx, cy, cz, tx, ty, tz){
+    const camPos = new THREE.Vector3(cx, cy, cz);
+    const tgt = new THREE.Vector3(tx, ty, tz);
+    const sph = new THREE.Spherical().setFromVector3(camPos.sub(tgt));
+    return {target:tgt, radius:sph.radius, theta:sph.theta, phi:sph.phi};
+  }
   function viewParams(name){
     const v = VIEWS[name];
-    const target = new THREE.Vector3(v.cam[0], v.cam[1], v.cam[2]);
-    const tgt = new THREE.Vector3(v.target[0], v.target[1], v.target[2]);
-    const off = target.clone().sub(tgt);
-    const sph = new THREE.Spherical().setFromVector3(off);
-    return {target:tgt, radius:sph.radius, theta:sph.theta, phi:sph.phi};
+    return camParams(v.cam[0], v.cam[1], v.cam[2], v.target[0], v.target[1], v.target[2]);
   }
   function applyCamera(){
     const sinPhi = Math.sin(state.phi);
@@ -1229,11 +1293,26 @@ body.ready .loading{opacity:0;pointer-events:none}
   }
   setViewInstant('entry');
 
+  function focusLocker(){
+    const p = camParams(3.55, 1.72, -1.08, 5.46, 1.0, -1.38);
+    let toTheta = p.theta;
+    while(toTheta - state.theta > Math.PI) toTheta -= Math.PI * 2;
+    while(toTheta - state.theta < -Math.PI) toTheta += Math.PI * 2;
+    document.querySelectorAll('.view-btn').forEach(function(b){ b.classList.remove('active'); });
+    camTween = {t:0, dur:0.95, from:{target:state.target.clone(), radius:state.radius, theta:state.theta, phi:state.phi}, to:{target:p.target, radius:p.radius, theta:toTheta, phi:p.phi}};
+  }
+  function toggleLocker(){
+    lockerOpen = !lockerOpen;
+    lockerAnim = {from:lockerProgress, to:lockerOpen ? 1 : 0, t:0, dur:0.68};
+    if(lockerOpen) focusLocker();
+    hideTip();
+  }
+
   /* ---------------- modal detail ---------------- */
   const detailMask = $('#detailMask'), detailBody = $('#detailBody'), detailKicker = $('#detailKicker');
   function openDetail(kind){
     if(kind === 'notebook'){
-      detailKicker.textContent = '办公区实景 · 会议角 · 矮柜上的笔记本';
+      detailKicker.textContent = '办公区实景 · 开放办公区 · 罗文储物柜内的笔记本';
       detailBody.innerHTML =
         '<div class="note-wrap"><div class="note-book">' +
         '<div class="note-date">2025.03.18　<em>安全整改</em></div>' +
@@ -1286,10 +1365,21 @@ body.ready .loading{opacity:0;pointer-events:none}
   function hitKind(){
     raycaster.setFromCamera(pointer, camera);
     const hits = raycaster.intersectObjects(pickables, false);
-    return hits.length ? hits[0].object.userData.ownerKind : null;
+    for(let i = 0; i < hits.length; i++){
+      const k = hits[i].object.userData.ownerKind;
+      if(k === 'notebook' && lockerProgress < 0.45) continue;
+      return k;
+    }
+    return null;
+  }
+  function tipForKind(kind){
+    if(kind === 'notebook') return '柜内笔记本 · 点击查看';
+    if(kind === 'whiteboard') return '白板 · 点击查看';
+    if(kind === 'locker') return lockerOpen ? '罗文 · 信息技术部 · 点击关闭柜门' : '罗文 · 信息技术部 · 点击打开柜门';
+    return '';
   }
   function showTip(kind, x, y){
-    tip.textContent = kind === 'notebook' ? '笔记本 · 点击查看' : '白板 · 点击查看';
+    tip.textContent = tipForKind(kind);
     tip.classList.add('show');
     const w = tip.offsetWidth, h = tip.offsetHeight;
     tip.style.left = Math.min(window.innerWidth - w - 12, x + 16) + 'px';
@@ -1328,7 +1418,8 @@ body.ready .loading{opacity:0;pointer-events:none}
     if(!moved){
       setPointer(e);
       const kind = hitKind();
-      if(kind) openDetail(kind);
+      if(kind === 'locker') toggleLocker();
+      else if(kind) openDetail(kind);
       else hideTip();
     }
     canvas.style.cursor = 'grab';
@@ -1351,7 +1442,7 @@ body.ready .loading{opacity:0;pointer-events:none}
   let firstFrame = true;
   function animate(now){
     requestAnimationFrame(animate);
-    const dt = Math.min(0.05, (now - lastT) / 1000) || 0.016;
+    const dt = Math.min(0.12, (now - lastT) / 1000) || 0.016;
     lastT = now;
     if(camTween){
       camTween.t += dt / camTween.dur;
@@ -1370,6 +1461,14 @@ body.ready .loading{opacity:0;pointer-events:none}
       state.radius += (goal.radius - state.radius) * Math.min(1, dt * 8);
       state.theta += (goal.theta - state.theta) * Math.min(1, dt * 10);
       state.phi += (goal.phi - state.phi) * Math.min(1, dt * 10);
+    }
+    if(lockerAnim){
+      lockerAnim.t += dt / lockerAnim.dur;
+      const k = Math.min(1, lockerAnim.t);
+      const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      lockerProgress = lockerAnim.from + (lockerAnim.to - lockerAnim.from) * e;
+      if(k >= 1){ lockerProgress = lockerAnim.to; lockerAnim = null; }
+      luoDoorPivot.rotation.y = -1.92 * lockerProgress;
     }
     applyCamera();
     renderer.render(scene, camera);
@@ -1392,6 +1491,17 @@ body.ready .loading{opacity:0;pointer-events:none}
     goView: goView,
     openDetail: openDetail,
     closeDetail: closeDetail,
+    toggleLocker: toggleLocker,
+    lockerState: function(){ return {open:lockerOpen, progress:lockerProgress}; },
+    lockerPoint: function(name){
+      scene.updateMatrixWorld(true);
+      camera.updateMatrixWorld(true);
+      let v;
+      if(name === 'notebook') v = notebook.localToWorld(new THREE.Vector3(0.004, 0.04, 0));
+      else v = luoDoorPivot.localToWorld(new THREE.Vector3(lockerDoorW / 2, lockerDoorH * 0.55, 0.014));
+      v.project(camera);
+      return {x:(v.x * 0.5 + 0.5) * window.innerWidth, y:(-v.y * 0.5 + 0.5) * window.innerHeight};
+    },
     views: Object.keys(VIEWS)
   };
 
