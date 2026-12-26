@@ -109,6 +109,40 @@ table.g-table tr:nth-child(even) td{background:#fbfcfd}
 .contact-card{border:1px solid var(--line);padding:22px 24px;background:#fff}
 .contact-card h3{margin:0 0 10px;font-size:17px;color:var(--navy2)}
 .contact-card p{margin:0 0 6px;color:#50616c;font-size:14px}
+.visit-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px;margin:0 0 18px}
+.visit-head h2{margin:0;font-size:19px;color:var(--navy2);letter-spacing:.5px}
+.visit-head span{font-size:12px;color:#8897a0}
+.visit-grid{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:24px;margin:0 0 30px;align-items:stretch}
+.visit-map{position:relative;display:block;height:428px;border:1px solid var(--line);background:#e9efec;overflow:hidden;cursor:pointer;box-shadow:0 6px 18px rgba(18,60,99,.06)}
+.visit-map>svg{position:absolute;inset:0;width:100%;height:100%;display:block;transition:transform .7s ease}
+.visit-map:hover>svg{transform:scale(1.025)}
+.visit-map .map-search{position:absolute;left:16px;top:14px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.94);border:1px solid #d8e2df;border-radius:3px;padding:7px 12px;font-size:12.5px;color:#324852;box-shadow:0 3px 10px rgba(20,50,60,.1)}
+.visit-map .map-search i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 3px rgba(22,138,134,.16)}
+.visit-map .map-legend{position:absolute;left:16px;bottom:14px;font-size:11px;color:#6f827f;background:rgba(255,255,255,.8);padding:3px 8px;border:1px solid rgba(210,222,218,.8)}
+.visit-map .map-cta{position:absolute;right:16px;bottom:14px;display:flex;align-items:center;gap:7px;background:var(--navy);color:#fff;font-size:13px;padding:9px 15px;border:1px solid rgba(255,255,255,.16);box-shadow:0 6px 16px rgba(13,47,79,.28);transition:background .18s ease}
+.visit-map:hover .map-cta{background:var(--teal)}
+.visit-map .map-pin-label{position:absolute;left:61%;top:47%;transform:translate(12px,-50%);background:#fff;border:1px solid #cfe1de;padding:8px 13px;font-size:12px;line-height:1.55;color:#263f4b;box-shadow:0 5px 16px rgba(17,52,66,.16);white-space:nowrap}
+.visit-map .map-pin-label b{display:block;color:var(--navy2);font-size:13px;letter-spacing:.3px}
+.visit-map .map-pin-label span{color:#7a8c95;font-size:11px}
+.visit-card{border:1px solid var(--line);background:#fbfdfd;padding:22px 24px 20px;display:flex;flex-direction:column;min-height:428px}
+.visit-card .station{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#5e7782;border-bottom:1px dotted #d8e2e6;padding-bottom:11px}
+.visit-card .station b{color:var(--navy2);font-size:14px;letter-spacing:.5px}
+.visit-card .station em{font-style:normal;color:#1c7a70;font-size:11px;background:#edf8f6;border:1px solid #c9e6e2;padding:2px 7px}
+.visit-weather{display:flex;align-items:center;gap:16px;padding:18px 0 14px}
+.visit-weather svg{width:58px;height:58px;flex:none;display:block}
+.visit-weather .temp{font-size:38px;line-height:1;color:var(--navy2);font-weight:700;letter-spacing:-1px}
+.visit-weather .desc{font-size:13px;color:#536b77;margin-top:5px}
+.visit-weather .meta{font-size:11.5px;color:#84959e;margin-top:3px}
+.visit-weather .cond{margin-left:auto;text-align:right;font-size:12px;line-height:1.9;color:#58707c}
+.visit-facts{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line);margin:2px 0 14px}
+.visit-facts div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:9px 11px;background:#fff}
+.visit-facts small{display:block;font-size:10.5px;color:#8a9aa3;letter-spacing:.4px;margin-bottom:2px}
+.visit-facts b{font-size:12.5px;color:#2d4654;font-weight:600}
+.visit-card .addr{font-size:12.5px;line-height:1.85;color:#5e727d;margin:0 0 15px}
+.visit-card .addr b{color:#2d4654}
+.visit-cta{display:block;text-align:center;background:var(--navy);color:#fff;font-size:14px;padding:11px 16px;margin-top:auto;letter-spacing:.6px;transition:background .18s ease}
+.visit-cta:hover{background:var(--teal);color:#fff}
+.visit-cta small{display:block;font-size:10.5px;color:rgba(233,246,247,.72);margin-top:3px;letter-spacing:.2px}
 .footer{background:#0d2233;color:#b9c8d4;font-size:12px;line-height:1.9;padding:30px 0 36px}
 .footer .top{display:flex;justify-content:space-between;gap:40px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.12)}
 .footer a{color:#d4e0e9;margin-right:16px;cursor:pointer}
@@ -304,7 +338,7 @@ table.g-table tr:nth-child(even) td{background:#fbfcfd}
         <div id="newsListView"></div>
         <aside>
           <div class="side-box"><h4>媒体联系</h4><div class="bd">pr@hengji-bio.example<br>工作时间：工作日 09:00–17:30</div></div>
-          <div class="side-box"><h4>相关链接</h4><div class="bd"><a href="../" target="_blank">贵阳生物医药行业观察</a><br><a href="../澄明医院药物临床试验机构/" target="_blank">贵阳澄明医院药物临床试验机构</a></div></div>
+          <div class="side-box"><h4>相关链接</h4><div class="bd"><a href="https://4kku8e1xst8dq.doubao.link/app/app_17mnugfg6s0" target="_blank">贵阳生物医药行业观察</a><br><a href="https://4kku8e1xst8dq.doubao.link/app/app_17mnuhjnhyq" target="_blank">贵阳澄明医院药物临床试验机构</a></div></div>
         </aside>
       </div>
       <div id="newsDetailView" class="hidden" style="max-width:840px">
@@ -349,6 +383,118 @@ table.g-table tr:nth-child(even) td{background:#fbfcfd}
       <div class="breadcrumb"><a data-go="home">首页</a> &gt; 联系我们</div>
       <h1 class="page-title">联系我们</h1>
       <p class="page-sub">贵阳国家高新技术产业开发区·生物医药产业园 B3 栋（示例地址）</p>
+      <div class="visit-head"><h2>园区位置与气象</h2><span>贵阳国家高新技术产业开发区 · 生物医药产业园</span></div>
+      <div class="visit-grid">
+        <a class="visit-map" href="办公区实景/" aria-label="查看衡济生物研发中心办公区 3D 实景">
+          <svg viewBox="0 0 760 428" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <pattern id="mapGrid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#dce6e1" stroke-width=".8"/></pattern>
+              <filter id="mapShadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#123c50" flood-opacity=".18"/></filter>
+            </defs>
+            <rect width="760" height="428" fill="#edf3ef"/>
+            <rect width="760" height="428" fill="url(#mapGrid)" opacity=".75"/>
+            <path d="M-30 20c70-32 138-18 190 12 38 22 22 64-36 75-77 14-138-4-178-26z" fill="#d9e9dc"/>
+            <path d="M560-20c62 8 120 38 150 82 16 25-8 45-52 43-70-4-118-34-132-75-8-25 6-48 34-50z" fill="#dcebdf"/>
+            <path d="M-30 300c34-28 92-34 140-14 30 13 36 44 20 82-12 28-64 38-118 30-26-4-42-16-42-36z" fill="#d9e9dc"/>
+            <path d="M615 258c42-36 104-28 146 2v168H596c-14-54-8-140 19-170z" fill="#d8eade"/>
+            <path d="M-20 392c80-34 154-46 232-32 74 13 112 42 104 68H-20z" fill="#d5e8ef"/>
+            <g fill="#f8faf8" stroke="#d5e0db" stroke-width="1">
+              <rect x="44" y="104" width="138" height="98" rx="2"/>
+              <rect x="42" y="220" width="150" height="86" rx="2"/>
+              <rect x="220" y="42" width="112" height="78" rx="2"/>
+              <rect x="364" y="34" width="112" height="72" rx="2"/>
+              <rect x="380" y="216" width="110" height="78" rx="2"/>
+              <rect x="522" y="280" width="126" height="84" rx="2"/>
+              <rect x="210" y="324" width="102" height="72" rx="2"/>
+            </g>
+            <g fill="none" stroke="#cfdad5" stroke-width="1.3" opacity=".95">
+              <rect x="56" y="114" width="52" height="34"/><rect x="118" y="114" width="52" height="34"/>
+              <rect x="56" y="156" width="52" height="34"/><rect x="118" y="156" width="52" height="34"/>
+              <rect x="54" y="232" width="60" height="28"/><rect x="122" y="232" width="58" height="28"/>
+              <rect x="54" y="268" width="60" height="26"/><rect x="122" y="268" width="58" height="26"/>
+              <rect x="232" y="54" width="86" height="24"/><rect x="232" y="86" width="42" height="24"/><rect x="278" y="86" width="40" height="24"/>
+              <rect x="376" y="46" width="86" height="24"/><rect x="376" y="78" width="40" height="18"/><rect x="422" y="78" width="40" height="18"/>
+              <rect x="392" y="228" width="86" height="24"/><rect x="392" y="260" width="40" height="22"/><rect x="438" y="260" width="40" height="22"/>
+              <rect x="534" y="292" width="44" height="26"/><rect x="586" y="292" width="50" height="26"/><rect x="534" y="326" width="102" height="26"/>
+              <rect x="222" y="336" width="76" height="22"/><rect x="222" y="366" width="36" height="18"/><rect x="264" y="366" width="34" height="18"/>
+            </g>
+            <path d="M-20 188C118 176 282 196 462 172S674 146 790 162" fill="none" stroke="#cfdad5" stroke-width="27"/>
+            <path d="M-20 188C118 176 282 196 462 172S674 146 790 162" fill="none" stroke="#ffffff" stroke-width="20"/>
+            <path d="M-20 188C118 176 282 196 462 172S674 146 790 162" fill="none" stroke="#eadfc7" stroke-width="1.2" stroke-dasharray="10 12"/>
+            <path d="M334-20C316 88 346 214 302 448" fill="none" stroke="#cfdad5" stroke-width="23"/>
+            <path d="M334-20C316 88 346 214 302 448" fill="none" stroke="#ffffff" stroke-width="17"/>
+            <path d="M-20 334C174 308 420 354 790 304" fill="none" stroke="#cfdad5" stroke-width="19"/>
+            <path d="M-20 334C174 308 420 354 790 304" fill="none" stroke="#ffffff" stroke-width="13"/>
+            <path d="M660-20C642 112 672 268 634 448" fill="none" stroke="#cfdad5" stroke-width="18"/>
+            <path d="M660-20C642 112 672 268 634 448" fill="none" stroke="#ffffff" stroke-width="12"/>
+            <g fill="#8a9b94" font-size="10" font-family="'Microsoft YaHei',sans-serif" letter-spacing="2">
+              <text x="92" y="183" transform="rotate(-4 92 183)">科 创 南 路</text>
+              <text x="588" y="153" transform="rotate(-6 588 153)">科 创 南 路</text>
+              <text x="318" y="372" transform="rotate(82 318 372)">园 区 一 路</text>
+              <text x="102" y="346" transform="rotate(5 102 346)">高 新 路</text>
+              <text x="668" y="250" transform="rotate(-78 668 250)">生 物 医 药 园 二 路</text>
+            </g>
+            <g fill="#7d918a" font-size="9.5" font-family="Arial,'Microsoft YaHei',sans-serif">
+              <text x="70" y="154">A1</text><text x="70" y="272">A2</text><text x="250" y="108">B1</text><text x="394" y="94">B2</text><text x="548" y="348">C1</text>
+            </g>
+            <path d="M482 94L616 94L616 200L482 200Z" fill="rgba(22,138,134,.10)" stroke="#168a86" stroke-width="1.4" stroke-dasharray="5 4"/>
+            <g filter="url(#mapShadow)">
+              <path d="M502 174L502 132L584 132L584 174Z" fill="#168a86"/>
+              <path d="M502 132L520 117L602 117L584 132Z" fill="#4fb5ad"/>
+              <path d="M584 132L602 117L602 158L584 174Z" fill="#0f6c69"/>
+              <g stroke="#bfe8e4" stroke-width="1" opacity=".75">
+                <path d="M513 143h16M538 143h16M513 154h16M538 154h16"/>
+              </g>
+            </g>
+            <g fill="#88bda6" opacity=".85">
+              <circle cx="468" cy="146" r="5"/><circle cx="462" cy="164" r="4"/><circle cx="470" cy="183" r="4.5"/>
+              <circle cx="624" cy="111" r="4.5"/><circle cx="634" cy="127" r="4"/><circle cx="627" cy="211" r="5"/><circle cx="479" cy="214" r="4"/>
+            </g>
+            <g>
+              <circle cx="548" cy="86" r="22" fill="none" stroke="#168a86" stroke-opacity=".18" stroke-width="2"/>
+              <circle cx="548" cy="86" r="13" fill="none" stroke="#168a86" stroke-opacity=".35" stroke-width="1.5"/>
+              <path d="M548 100c-7.5-9.6-12-14.8-12-20.3a12 12 0 1124 0c0 5.5-4.5 10.7-12 20.3z" fill="#168a86" stroke="#fff" stroke-width="1.6"/>
+              <circle cx="548" cy="79.5" r="4.2" fill="#e9fbf8"/>
+            </g>
+            <g transform="translate(712,34)">
+              <circle r="15" fill="rgba(255,255,255,.88)" stroke="#cfdad5"/>
+              <path d="M0-9L4 3H-4Z" fill="#168a86"/><text x="-3" y="12" font-size="7" fill="#168a86" font-family="Arial">N</text>
+            </g>
+            <rect x="26" y="386" width="58" height="6" fill="none" stroke="#94a49e"/>
+            <path d="M26 389h58M26 386v6M84 386v6" stroke="#94a49e"/><text x="92" y="394" font-size="9" fill="#7f918b" font-family="'Microsoft YaHei',sans-serif">100 m</text>
+          </svg>
+          <div class="map-search"><i></i>贵阳高新生物医药产业园 · B3 栋</div>
+          <div class="map-pin-label"><b>衡济生物 · B3 栋</b><span>研发中心 · 办公区</span></div>
+          <div class="map-legend">区位示意图 · 非精确比例</div>
+          <div class="map-cta">点击进入 3D 实景 <span>→</span></div>
+        </a>
+        <div class="visit-card">
+          <div class="station"><b>园区微气象站 · HJ-2024</b><em>运行正常</em></div>
+          <div class="visit-weather">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="24" cy="24" r="12" fill="#f6c96b"/>
+              <g stroke="#f0b94f" stroke-width="2" stroke-linecap="round">
+                <path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.5 10.5l3.6 3.6M33.9 33.9l3.6 3.6M37.5 10.5l-3.6 3.6"/>
+              </g>
+              <path d="M18 48c-5.5 0-9-3.6-9-8.2 0-4.2 3-7.2 7-7.6 2-5 6.6-8.2 12.1-8.2 7.2 0 13 5.2 13.7 12.2 4.2.2 7.2 3.1 7.2 7 0 2.9-1.6 5.4-4.2 6.5-1.6.8-3.3 1.1-5.4 1.1H18z" fill="#f2f8f9" stroke="#bcd8de" stroke-width="2"/>
+            </svg>
+            <div>
+              <div class="temp">23℃</div>
+              <div class="desc">多云 · 体感舒适</div>
+              <div class="meta">观测时间 2024-08-20 09:00</div>
+            </div>
+            <div class="cond">湿度 78%<br>东南风 2 级<br>能见度 12 km</div>
+          </div>
+          <div class="visit-facts">
+            <div><small>站 点 坐 标</small><b>26.6469°N, 106.6267°E</b></div>
+            <div><small>海 拔</small><b>约 1,240 m</b></div>
+            <div><small>站 点 编 号</small><b>HJ-2024（2024 年建站）</b></div>
+            <div><small>覆 盖 区 域</small><b>生物医药产业园 B3 栋</b></div>
+          </div>
+          <p class="addr"><b>衡济生物研发中心</b> · 贵阳国家高新技术产业开发区生物医药产业园 B3 栋<br>园区微气象站 HJ-2024 为园区企业提供温度、湿度、风向与降水监测服务。</p>
+          <a class="visit-cta" href="办公区实景/">查看研发中心办公区 3D 实景 →<small>点击地图或按钮进入 · 拖动环视 · 点击物品查看</small></a>
+        </div>
+      </div>
       <div class="contact-grid">
         <div class="contact-card"><h3>商务合作</h3><p>bd@hengji-bio.example</p><p>内线：0410</p></div>
         <div class="contact-card"><h3>媒体联络</h3><p>pr@hengji-bio.example</p><p>内线：0411</p></div>
@@ -475,7 +621,8 @@ document.getElementById('watchPromoBtn').addEventListener('click', e=>{
   e.preventDefault(); go('home');
   setTimeout(()=>{ const el=document.getElementById('promo'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); }, 40);
 });
-go('home');
+window.addEventListener('hashchange', ()=>{ if(location.hash==='#contact') go('contact'); });
+go(location.hash === '#contact' ? 'contact' : 'home');
 </script>
 </body>
 </html>

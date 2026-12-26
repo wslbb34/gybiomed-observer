@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>研发中心办公区 3D 实景 · 衡济生物</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0e1f2b;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;color:#e9f1f4}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%;cursor:grab;outline:none}
+#stage canvas:active{cursor:grabbing}
+.loading{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(ellipse at 50% 35%,#17384e 0%,#0b1d29 72%);transition:opacity .55s ease}
+body.ready .loading{opacity:0;pointer-events:none}
+.loading .mark{width:58px;height:58px;border:2px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font:700 24px/1 Georgia,"Times New Roman",serif;letter-spacing:1px;color:#fff;border-radius:4px;background:rgba(22,138,134,.35)}
+.loading b{font-size:17px;font-weight:500;letter-spacing:3px;color:#eaf4f8}
+.loading small{font-size:12px;color:#8fa9b8;letter-spacing:1px}
+.loading .bar{width:170px;height:2px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:4px}
+.loading .bar i{display:block;width:42%;height:100%;background:#38b6ae;animation:ld 1.15s ease-in-out infinite}
+@keyframes ld{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+.fallback{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:#0d202c;padding:30px;text-align:center}
+.fallback.show{display:flex}
+.fallback .box{max-width:460px;border:1px solid rgba(255,255,255,.16);padding:30px 32px;background:rgba(255,255,255,.04)}
+.fallback h2{margin:0 0 12px;font-size:19px;font-weight:500;letter-spacing:1px}
+.fallback p{margin:0 0 18px;font-size:13px;line-height:1.9;color:#a8bfcd}
+.fallback a{color:#eaf6f6;border-bottom:1px solid rgba(234,246,246,.5);text-decoration:none;font-size:13px}
+.hud-top{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:16px 26px 22px;background:linear-gradient(180deg,rgba(7,21,31,.82) 0%,rgba(7,21,31,.42) 62%,rgba(7,21,31,0) 100%);pointer-events:none}
+.hud-top .brand{display:flex;align-items:center;gap:12px;pointer-events:auto}
+.hud-top .logo{width:38px;height:38px;border:1.5px solid rgba(255,255,255,.72);border-radius:3px;display:flex;align-items:center;justify-content:center;font:700 15px/1 Georgia,serif;letter-spacing:.5px;background:rgba(18,80,104,.55)}
+.hud-top .brand b{display:block;font-size:15px;font-weight:600;letter-spacing:1.2px;color:#f4fafc}
+.hud-top .brand small{display:block;font-size:11px;color:#b5cbd6;letter-spacing:.8px;margin-top:3px}
+.hud-top .back{pointer-events:auto;font-size:12.5px;color:#e2eef2;text-decoration:none;border:1px solid rgba(255,255,255,.34);background:rgba(10,30,44,.36);padding:7px 14px;letter-spacing:.8px;transition:background .2s ease,border-color .2s ease}
+.hud-top .back:hover{background:rgba(22,138,134,.7);border-color:rgba(255,255,255,.6)}
+.hud-bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;flex-direction:column;align-items:center;gap:10px;padding:42px 20px 18px;background:linear-gradient(0deg,rgba(7,21,31,.82) 0%,rgba(7,21,31,.38) 56%,rgba(7,21,31,0) 100%);pointer-events:none}
+.view-bar{display:flex;align-items:center;gap:2px;background:rgba(9,27,40,.66);border:1px solid rgba(255,255,255,.2);padding:4px;border-radius:3px;backdrop-filter:blur(6px);pointer-events:auto}
+.view-btn{appearance:none;border:0;background:transparent;color:#d6e5ec;font:inherit;font-size:12.5px;letter-spacing:1px;padding:8px 17px;cursor:pointer;border-radius:2px;transition:background .18s ease,color .18s ease}
+.view-btn:hover{background:rgba(255,255,255,.12);color:#fff}
+.view-btn.active{background:#168a86;color:#fff}
+.hud-hint{font-size:11.5px;color:#c3d5de;letter-spacing:.8px;text-shadow:0 1px 4px rgba(0,0,0,.55)}
+.tip{position:fixed;z-index:40;display:none;pointer-events:none;background:rgba(8,25,37,.9);border:1px solid rgba(255,255,255,.22);color:#f1f8fb;font-size:12px;letter-spacing:.6px;padding:6px 11px;border-radius:2px;box-shadow:0 4px 14px rgba(0,0,0,.35);white-space:nowrap}
+.tip.show{display:block}
+.detail-mask{position:fixed;inset:0;z-index:50;background:rgba(6,18,28,.64);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .24s ease;padding:24px}
+.detail-mask.show{opacity:1;pointer-events:auto}
+.detail-card{width:min(710px,calc(100vw - 48px));max-height:calc(100vh - 70px);overflow:auto;background:#f7f8f6;border-top:4px solid #168a86;box-shadow:0 30px 90px rgba(0,0,0,.5);transform:translateY(14px) scale(.985);transition:transform .28s cubic-bezier(.2,.8,.25,1)}
+.detail-mask.show .detail-card{transform:none}
+.detail-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px 12px 22px;background:#fff;border-bottom:1px solid #dbe2e1}
+.detail-head span{font-size:12.5px;color:#5e737e;letter-spacing:.5px}
+.detail-close{appearance:none;border:0;background:none;color:#778a94;font-size:26px;line-height:1;cursor:pointer;padding:0 2px 2px;transition:color .18s ease}
+.detail-close:hover{color:#1d3b4e}
+.note-wrap{padding:26px 30px 28px;background:radial-gradient(ellipse at 50% 18%,#eee9df 0%,#cfc6b6 78%,#bdb3a1 100%)}
+.note-book{position:relative;background:#fbf6e8;box-shadow:0 16px 36px rgba(48,37,20,.32);padding:30px 42px 28px 68px;border-radius:3px 6px 6px 3px;transform:rotate(-.45deg);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,rgba(76,121,158,.22) 31px,rgba(76,121,158,.22) 32px);font-family:"KaiTi","STKaiti","楷体","Microsoft YaHei",serif;color:#213a50}
+.note-book::before{content:"";position:absolute;left:15px;top:18px;bottom:18px;width:16px;background:radial-gradient(circle at 8px 11px,rgba(96,86,70,.78) 0 4.2px,transparent 4.8px) 0 0/16px 30px repeat-y}
+.note-book::after{content:"";position:absolute;left:54px;top:0;bottom:0;width:1px;background:rgba(188,82,72,.32)}
+.note-date{font-size:27px;font-weight:700;letter-spacing:1px;margin:0 0 16px;line-height:1.3}
+.note-date em{font-style:normal;color:#b23d32;border-bottom:3px solid rgba(184,65,52,.55);padding:0 2px 2px}
+.note-book p{font-size:20px;line-height:32px;margin:0 0 8px}
+.note-rule{margin:14px 0 12px;padding:11px 18px 13px;border:2px solid rgba(33,74,112,.48);border-radius:7px;background:rgba(255,255,255,.28);font-size:26px;line-height:40px;font-weight:700;text-align:center;letter-spacing:2px;box-shadow:0 0 0 3px rgba(33,74,112,.06) inset}
+.note-rule span{color:#b23d32;margin:0 9px;font-weight:400}
+.note-book .note-site{font-size:22px;line-height:32px;color:#2a5268;margin-top:12px}
+.note-book .note-sign{text-align:right;font-size:21px;line-height:32px;margin-top:12px;margin-bottom:0}
+.wb-wrap{padding:24px 28px 28px;background:#dde3e0}
+.wb-board{background:#fbfbf7;border:9px solid #c7d0d3;border-radius:2px;box-shadow:0 12px 28px rgba(30,45,50,.26);padding:24px 30px 22px;font-family:"KaiTi","STKaiti","楷体","Microsoft YaHei",serif;color:#1f3650;transform:rotate(.2deg)}
+.wb-title{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-bottom:2px solid rgba(180,65,52,.45);padding-bottom:8px;margin-bottom:16px}
+.wb-title b{font-size:30px;letter-spacing:1.5px;color:#1a3550}
+.wb-title small{font-size:13px;color:#5a727d;font-family:"Microsoft YaHei",sans-serif}
+.wb-cols{display:flex;gap:22px;align-items:flex-start}
+.wb-list{flex:1;margin:0;padding:0;list-style:none;font-size:19px;line-height:1.95}
+.wb-list li{position:relative;padding-left:26px}
+.wb-list li::before{content:"";position:absolute;left:4px;top:12px;width:9px;height:9px;border-radius:50%;background:#2f6f9b}
+.wb-list li:nth-child(3)::before{background:#b44a3d}
+.wb-flow{flex:0 0 148px;display:flex;flex-direction:column;align-items:center;gap:5px;font-family:"Microsoft YaHei",sans-serif}
+.wb-chip{width:100%;text-align:center;padding:7px 4px;font-size:14px;font-weight:600;letter-spacing:1px;border:1.5px solid #2d6c99;color:#1e5074;background:#eaf4fa;border-radius:3px}
+.wb-chip:nth-of-type(3){border-color:#168a86;color:#0f6461;background:#e8f7f5}
+.wb-chip:nth-of-type(5){border-color:#8d6a2a;color:#6a4f1d;background:#fbf3df}
+.wb-arrow{color:#6e8795;font-size:14px;line-height:1.1}
+.wb-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:10px;font-family:"Microsoft YaHei",sans-serif}
+.wb-note{display:inline-block;background:#fff1a6;color:#5d4a1d;font-family:"KaiTi","Microsoft YaHei",serif;font-size:17px;padding:6px 16px;box-shadow:0 2px 5px rgba(80,60,20,.18);transform:rotate(-1deg)}
+.wb-owner{font-size:12.5px;color:#5b707b}
+.desk-gate{display:none}
+@media (max-width:900px){.desk-gate{display:flex;position:fixed;inset:0;background:#0e2534;z-index:999;align-items:center;justify-content:center;font:15px/1.8 "Microsoft YaHei",sans-serif;color:#e8f2f6;padding:30px;text-align:center}}
+@media (max-height:700px){.note-wrap{padding:18px 22px 20px}.note-book{padding:22px 30px 20px 58px}.note-date{font-size:23px;margin-bottom:10px}.note-book p{font-size:18px;line-height:28px}.note-rule{font-size:22px;line-height:34px;margin:9px 0;padding:8px 12px}.note-book .note-site{font-size:19px}.note-book .note-sign{font-size:19px}.wb-wrap{padding:16px 18px 18px}.wb-board{padding:18px 22px 16px}.wb-title b{font-size:25px}.wb-list{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="desk-gate">本页面仅支持桌面端浏览器访问。</div>
+<div id="stage"></div>
+
+<div class="loading" id="loading">
+  <div class="mark">HJ</div>
+  <b>研发中心办公区 3D 实景</b>
+  <small>贵阳国家高新区 · 生物医药产业园 B3 栋</small>
+  <div class="bar"><i></i></div>
+</div>
+
+<div class="fallback" id="fallback">
+  <div class="box">
+    <h2>无法启用 3D 实景</h2>
+    <p>当前浏览器未能启动 WebGL。请使用桌面版 Chrome 或 Edge 浏览器访问本页面。</p>
+    <a href="../#contact">返回衡济生物官网</a>
+  </div>
+</div>
+
+<div class="hud-top">
+  <div class="brand">
+    <span class="logo">HJ</span>
+    <div><b>衡济生物 · 研发中心</b><small>办公区 3D 实景 · 贵阳国家高新区 B3 栋</small></div>
+  </div>
+  <a class="back" href="../#contact">返回官网</a>
+</div>
+
+<div class="hud-bottom">
+  <div class="view-bar">
+    <button class="view-btn active" data-view="entry">接待区</button>
+    <button class="view-btn" data-view="desk">开放办公区</button>
+    <button class="view-btn" data-view="meeting">会议角</button>
+    <button class="view-btn" data-view="lab">实验区</button>
+  </div>
+  <div class="hud-hint">拖动环视 · 滚轮缩放 · 点击场景中的物品可查看细节</div>
+</div>
+
+<div class="tip" id="tip"></div>
+
+<div class="detail-mask" id="detailMask" aria-hidden="true">
+  <div class="detail-card" role="dialog" aria-modal="true" aria-labelledby="detailKicker">
+    <div class="detail-head"><span id="detailKicker"></span><button class="detail-close" id="detailClose" aria-label="关闭">×</button></div>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<script src="../../assets/office3d/three.min.js"></script>
+<script>
+(function(){
+  'use strict';
+  const $ = s => document.querySelector(s);
+  function showFallback(){
+    $('#loading').style.display = 'none';
+    $('#fallback').classList.add('show');
+  }
+  if(!window.THREE){ showFallback(); return; }
+
+  let renderer;
+  try{
+    renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
+  }catch(err){
+    console.error('WebGL init failed', err);
+    showFallback();
+    return;
+  }
+  const stage = $('#stage');
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 0.93;
+  stage.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xdce4e6);
+  const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.05, 80);
+
+  /* ---------------- helpers ---------------- */
+  const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+  const std = (color, roughness, metalness, extra) => new THREE.MeshStandardMaterial(Object.assign({color:color, roughness:roughness===undefined?0.8:roughness, metalness:metalness||0}, extra||{}));
+
+  function box(parent, w, h, d, mat, x, y, z, o){
+    o = o || {};
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    mesh.position.set(x, y, z);
+    if(o.rx) mesh.rotation.x = o.rx;
+    if(o.ry) mesh.rotation.y = o.ry;
+    if(o.rz) mesh.rotation.z = o.rz;
+    mesh.castShadow = o.cs === true;
+    mesh.receiveShadow = o.rs === true;
+    parent.add(mesh);
+    return mesh;
+  }
+  function pl(parent, w, h, mat, x, y, z, o){
+    o = o || {};
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+    mesh.position.set(x, y, z);
+    if(o.rx) mesh.rotation.x = o.rx;
+    if(o.ry) mesh.rotation.y = o.ry;
+    if(o.rz) mesh.rotation.z = o.rz;
+    mesh.receiveShadow = o.rs === true;
+    mesh.castShadow = o.cs === true;
+    if(o.ro !== undefined) mesh.renderOrder = o.ro;
+    parent.add(mesh);
+    return mesh;
+  }
+  function cyl(parent, rt, rb, h, seg, mat, x, y, z, o){
+    o = o || {};
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat);
+    mesh.position.set(x, y, z);
+    if(o.rx) mesh.rotation.x = o.rx;
+    if(o.ry) mesh.rotation.y = o.ry;
+    if(o.rz) mesh.rotation.z = o.rz;
+    mesh.castShadow = o.cs === true;
+    mesh.receiveShadow = o.rs === true;
+    parent.add(mesh);
+    return mesh;
+  }
+  function blob(parent, r, mat, x, y, z, sx, sy, sz, rx, ry, rz){
+    const mesh = new THREE.Mesh(new THREE.SphereGeometry(r, 9, 7), mat);
+    mesh.position.set(x, y, z);
+    mesh.scale.set(sx, sy, sz);
+    mesh.rotation.set(rx || 0, ry || 0, rz || 0);
+    mesh.castShadow = true;
+    parent.add(mesh);
+    return mesh;
+  }
+  function canvasTexture(w, h, draw, opt){
+    opt = opt || {};
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const g = c.getContext('2d');
+    draw(g, w, h);
+    const t = new THREE.CanvasTexture(c);
+    t.encoding = THREE.sRGBEncoding;
+    t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    if(opt.repeat){
+      t.wrapS = THREE.RepeatWrapping;
+      t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(opt.repeat[0], opt.repeat[1]);
+    }
+    return t;
+  }
+  function rng(seed){
+    let s = seed;
+    return function(){ s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  }
+  function roundRect(g, x, y, w, h, r){
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r);
+    g.lineTo(x + w, y + h - r); g.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    g.lineTo(x + r, y + h); g.quadraticCurveTo(x, y + h, x, y + h - r);
+    g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y);
+    g.closePath();
+  }
+
+  /* ---------------- textures ---------------- */
+  const floorTex = canvasTexture(1024, 1024, function(g){
+    g.fillStyle = '#c8b49a'; g.fillRect(0, 0, 1024, 1024);
+    const rows = 8, rh = 1024 / rows, cols = 4, cw = 1024 / cols;
+    const tones = ['#cbb79d', '#c5ae92', '#d0bca2', '#c8b195', '#c2ab8f'];
+    const rnd = rng(7);
+    for(let r = 0; r < rows; r++){
+      const off = (r % 2) * cw / 2;
+      for(let c = -1; c <= cols; c++){
+        const x = c * cw + off;
+        g.fillStyle = tones[Math.floor(rnd() * tones.length)];
+        g.fillRect(x + 1.2, r * rh + 1.2, cw - 2.4, rh - 2.4);
+        for(let k = 0; k < 22; k++){
+          g.strokeStyle = 'rgba(86,62,40,' + (0.025 + rnd() * 0.05).toFixed(3) + ')';
+          g.lineWidth = 1;
+          const gy = r * rh + 5 + rnd() * (rh - 10);
+          g.beginPath();
+          g.moveTo(x + 4, gy);
+          g.bezierCurveTo(x + cw * 0.3, gy + rnd() * 5 - 2.5, x + cw * 0.7, gy + rnd() * 5 - 2.5, x + cw - 4, gy + rnd() * 3 - 1.5);
+          g.stroke();
+        }
+      }
+      g.fillStyle = 'rgba(80,60,42,.28)'; g.fillRect(0, r * rh, 1024, 1.5);
+    }
+  }, {repeat:[6, 4]});
+  const mFloor = new THREE.MeshStandardMaterial({map:floorTex, roughness:.76, metalness:.02});
+
+  const cityTex = canvasTexture(1024, 512, function(g){
+    const sky = g.createLinearGradient(0, 0, 0, 512);
+    sky.addColorStop(0, '#8faec2'); sky.addColorStop(.48, '#c8d9e2'); sky.addColorStop(.82, '#e3e8e5'); sky.addColorStop(1, '#d8ddd7');
+    g.fillStyle = sky; g.fillRect(0, 0, 1024, 512);
+    const rnd = rng(23);
+    // soft clouds
+    for(let i = 0; i < 10; i++){
+      const cx = rnd() * 1024, cy = 40 + rnd() * 150, rw = 90 + rnd() * 160, rh = 16 + rnd() * 22;
+      const cg = g.createRadialGradient(cx, cy, 2, cx, cy, rw * .55);
+      cg.addColorStop(0, 'rgba(255,255,255,.45)'); cg.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = cg; g.beginPath(); g.ellipse(cx, cy, rw * .55, rh, 0, 0, Math.PI * 2); g.fill();
+    }
+    // distant hills (Guiyang karst silhouette)
+    g.fillStyle = '#9eb3b4';
+    g.beginPath(); g.moveTo(0, 360);
+    for(let x = 0; x <= 1024; x += 32){ g.lineTo(x, 330 - Math.sin(x * 0.013) * 32 - Math.sin(x * 0.031 + 1) * 16 - rnd() * 8); }
+    g.lineTo(1024, 512); g.lineTo(0, 512); g.closePath(); g.fill();
+    g.fillStyle = '#8ea5a5';
+    g.beginPath(); g.moveTo(0, 392);
+    for(let x = 0; x <= 1024; x += 40){ g.lineTo(x, 372 - Math.sin(x * 0.017 + 2) * 26 - rnd() * 6); }
+    g.lineTo(1024, 512); g.lineTo(0, 512); g.closePath(); g.fill();
+    // back buildings
+    for(let i = 0; i < 16; i++){
+      const bw = 34 + rnd() * 42, bh = 55 + rnd() * 110, bx = 20 + rnd() * 960;
+      g.fillStyle = 'rgba(116,139,151,' + (0.55 + rnd() * 0.25) + ')';
+      g.fillRect(bx, 408 - bh, bw, bh);
+    }
+    // front buildings
+    for(let i = 0; i < 11; i++){
+      const bw = 44 + rnd() * 56, bh = 45 + rnd() * 95, bx = 10 + rnd() * 930, by = 438 - bh;
+      const shade = 88 + Math.floor(rnd() * 34);
+      g.fillStyle = 'rgb(' + shade + ',' + (shade + 18) + ',' + (shade + 26) + ')';
+      g.fillRect(bx, by, bw, bh + 74);
+      g.fillStyle = 'rgba(224,238,244,.38)';
+      for(let wy = by + 12; wy < by + bh - 6; wy += 13){
+        for(let wx = bx + 6; wx < bx + bw - 5; wx += 11){
+          if(rnd() > .28) g.fillRect(wx, wy, 6, 6);
+        }
+      }
+    }
+    // foreground trees
+    for(let i = 0; i < 28; i++){
+      const tx = rnd() * 1024, ty = 448 + rnd() * 24, tr = 14 + rnd() * 24;
+      g.fillStyle = 'rgba(' + (48 + Math.floor(rnd() * 22)) + ',' + (88 + Math.floor(rnd() * 26)) + ',' + (64 + Math.floor(rnd() * 16)) + ',.9)';
+      g.beginPath(); g.arc(tx, ty, tr, 0, Math.PI * 2); g.fill();
+    }
+    g.fillStyle = 'rgba(210,224,222,.34)'; g.fillRect(0, 0, 1024, 512);
+  });
+
+  const logoWallTex = canvasTexture(1024, 740, function(g){
+    const bg = g.createLinearGradient(0, 0, 1024, 740);
+    bg.addColorStop(0, '#0a2435'); bg.addColorStop(.55, '#10394f'); bg.addColorStop(1, '#0c2c40');
+    g.fillStyle = bg; g.fillRect(0, 0, 1024, 740);
+    g.strokeStyle = 'rgba(255,255,255,.035)'; g.lineWidth = 1;
+    for(let x = 0; x < 1024; x += 64){ g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 740); g.stroke(); }
+    for(let y = 0; y < 740; y += 64){ g.beginPath(); g.moveTo(0, y); g.lineTo(1024, y); g.stroke(); }
+    g.strokeStyle = 'rgba(75,190,182,.8)'; g.lineWidth = 5; g.beginPath(); g.moveTo(92, 114); g.lineTo(300, 114); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.78)'; g.lineWidth = 4;
+    roundRect(g, 92, 250, 156, 156, 6); g.stroke();
+    g.fillStyle = '#fff'; g.font = 'bold 88px Georgia, "Times New Roman", serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('HJ', 170, 332);
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.fillStyle = '#ffffff'; g.font = 'bold 106px "Microsoft YaHei","PingFang SC",sans-serif';
+    g.fillText('衡济生物', 292, 346);
+    g.fillStyle = '#9fc3d3'; g.font = '500 24px Arial, sans-serif';
+    g.fillText('H E N G J I   B I O P H A R M A C E U T I C A L S', 296, 394);
+    g.fillStyle = '#d7e6ed'; g.font = '32px "Microsoft YaHei",sans-serif';
+    g.fillText('贵阳衡济生物科技有限公司', 296, 486);
+    g.fillStyle = '#6fc8c1'; g.font = '30px "Microsoft YaHei",sans-serif';
+    g.fillText('以患者为中心  ·  以质量求生存', 296, 546);
+    g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(92, 640); g.lineTo(932, 640); g.stroke();
+    g.fillStyle = 'rgba(204,224,234,.75)'; g.font = '22px "Microsoft YaHei",sans-serif';
+    g.fillText('创新药物研发  ·  临床研究协作  ·  质量体系', 92, 686);
+  });
+  const mLogoWall = new THREE.MeshStandardMaterial({map:logoWallTex, roughness:.52, metalness:.08});
+
+  const receptionFrontTex = canvasTexture(1024, 360, function(g){
+    const bg = g.createLinearGradient(0, 0, 1024, 360);
+    bg.addColorStop(0, '#0d2c40'); bg.addColorStop(1, '#16475e');
+    g.fillStyle = bg; g.fillRect(0, 0, 1024, 360);
+    g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 4; roundRect(g, 74, 102, 128, 128, 5); g.stroke();
+    g.fillStyle = '#fff'; g.font = 'bold 70px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('HJ', 138, 168);
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.fillStyle = '#fff'; g.font = 'bold 88px "Microsoft YaHei",sans-serif'; g.fillText('衡济生物', 242, 176);
+    g.fillStyle = '#9dc5d5'; g.font = '22px Arial, sans-serif'; g.fillText('HENGJI BIOPHARMACEUTICALS', 246, 218);
+    g.fillStyle = '#70c9c2'; g.font = '27px "Microsoft YaHei",sans-serif'; g.fillText('研发中心 · 访客接待', 246, 270);
+  });
+  const mReceptionFront = new THREE.MeshStandardMaterial({map:receptionFrontTex, roughness:.45, metalness:.05});
+
+  const notebookTex = canvasTexture(1024, 680, function(g){
+    g.fillStyle = '#d9d2c2'; g.fillRect(0, 0, 1024, 680);
+    // page shadows
+    g.fillStyle = '#f7f2e5'; g.fillRect(22, 20, 478, 640);
+    g.fillStyle = '#f8f3e6'; g.fillRect(524, 20, 478, 640);
+    const gl = g.createLinearGradient(480, 0, 546, 0);
+    gl.addColorStop(0, 'rgba(92,78,56,0)'); gl.addColorStop(.5, 'rgba(92,78,56,.33)'); gl.addColorStop(1, 'rgba(92,78,56,0)');
+    g.fillStyle = gl; g.fillRect(474, 20, 78, 640);
+    // page edges
+    g.strokeStyle = 'rgba(120,105,82,.28)'; g.lineWidth = 2; g.strokeRect(22, 20, 478, 640); g.strokeRect(524, 20, 478, 640);
+    // ruled lines
+    g.strokeStyle = 'rgba(82,124,158,.25)'; g.lineWidth = 1.4;
+    for(let y = 96; y <= 648; y += 36){
+      g.beginPath(); g.moveTo(48, y); g.lineTo(474, y); g.stroke();
+      g.beginPath(); g.moveTo(552, y); g.lineTo(976, y); g.stroke();
+    }
+    g.strokeStyle = 'rgba(190,84,72,.28)'; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(76, 20); g.lineTo(76, 660); g.stroke();
+    g.beginPath(); g.moveTo(580, 20); g.lineTo(580, 660); g.stroke();
+    // left page notes
+    g.fillStyle = '#35506a'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.font = 'bold 31px "KaiTi","STKaiti","楷体","Microsoft YaHei",serif';
+    g.fillText('周会待办', 108, 86);
+    g.strokeStyle = 'rgba(53,80,106,.55)'; g.lineWidth = 2.5;
+    g.beginPath(); g.moveTo(108, 98); g.bezierCurveTo(170, 104, 226, 92, 286, 99); g.stroke();
+    g.font = '28px "KaiTi","STKaiti","楷体","Microsoft YaHei",serif';
+    g.fillStyle = '#35506a';
+    g.fillText('· 冷链签收单核对', 108, 164);
+    g.fillText('· 访客登记本归档', 108, 230);
+    g.fillText('· 档案室钥匙归还', 108, 296);
+    g.fillText('· 会议纪要邮件同步', 108, 362);
+    // coffee ring on left page
+    g.strokeStyle = 'rgba(132,94,54,.22)'; g.lineWidth = 7;
+    g.beginPath(); g.arc(366, 464, 46, 0.2, Math.PI * 2); g.stroke();
+    g.strokeStyle = 'rgba(132,94,54,.12)'; g.lineWidth = 3;
+    g.beginPath(); g.arc(366, 464, 52, 0.5, Math.PI * 2); g.stroke();
+    // right page
+    g.fillStyle = '#20384f';
+    g.font = 'bold 44px "KaiTi","STKaiti","楷体","Microsoft YaHei",serif';
+    g.fillText('2025.03.18', 614, 88);
+    g.fillStyle = '#b23d32';
+    g.fillText('安全整改', 856, 88);
+    g.strokeStyle = 'rgba(184,65,52,.65)'; g.lineWidth = 3.2;
+    g.beginPath(); g.moveTo(854, 99); g.quadraticCurveTo(910, 105, 962, 98); g.stroke();
+    g.fillStyle = '#243c53';
+    g.font = '29px "KaiTi","STKaiti","楷体","Microsoft YaHei",serif';
+    g.fillText('归档环境运维账号口令已重置，', 610, 156);
+    g.fillText('按下面规则设置：', 610, 198);
+    // hand-drawn box + rule
+    g.strokeStyle = 'rgba(31,72,112,.55)'; g.lineWidth = 3;
+    roundRect(g, 606, 226, 388, 166, 10); g.stroke();
+    g.fillStyle = '#b23d32'; g.font = 'bold 33px "KaiTi","STKaiti","楷体","Microsoft YaHei",serif'; g.textAlign = 'center';
+    g.fillText('+', 640, 278);
+    g.fillText('+', 640, 336);
+    g.fillStyle = '#20384f';
+    g.fillText('站点代号前缀', 806, 278);
+    g.fillText('账号名', 806, 336);
+    g.fillText('建站年份', 806, 394);
+    g.textAlign = 'left';
+    g.font = '29px "KaiTi","STKaiti","楷体","Microsoft YaHei",serif';
+    g.fillStyle = '#284f68';
+    g.fillText('（站点：园区微气象站 HJ-2024）', 606, 452);
+    g.fillStyle = '#20384f'; g.font = '30px "KaiTi","STKaiti","楷体","Microsoft YaHei",serif';
+    g.textAlign = 'right'; g.fillText('—— 信息技术部', 982, 604);
+    g.textAlign = 'left';
+  });
+
+  const whiteboardTex = canvasTexture(1024, 540, function(g){
+    g.fillStyle = '#fbfbf7'; g.fillRect(0, 0, 1024, 540);
+    for(let i = 0; i < 9; i++){
+      g.strokeStyle = 'rgba(84,106,118,' + (0.02 + (i % 3) * 0.012) + ')'; g.lineWidth = 10 + (i % 4) * 4;
+      g.beginPath(); g.moveTo(60 + i * 90, 470 - i * 8); g.lineTo(180 + i * 90, 430 - i * 8); g.stroke();
+    }
+    g.fillStyle = '#1c3550'; g.font = 'bold 54px "KaiTi","Microsoft YaHei",serif'; g.textAlign = 'left';
+    g.fillText('3/18 安全整改', 52, 86);
+    g.strokeStyle = '#c3483d'; g.lineWidth = 5;
+    g.beginPath(); g.moveTo(54, 102); g.bezierCurveTo(160, 109, 270, 97, 392, 103); g.stroke();
+    g.fillStyle = '#4d6b78'; g.font = '25px "Microsoft YaHei",sans-serif';
+    g.fillText('信息技术部 · 巡检记录', 728, 74);
+    g.fillStyle = '#223b53'; g.font = 'bold 34px "KaiTi","Microsoft YaHei",serif';
+    const lines = ['① EDC 历史环境 → 只读归档', '② HJ-017 数据锁定，禁止修改', '③ 运维账号口令已重置', '④ 实验区门禁 / 监控记录复核'];
+    for(let i = 0; i < lines.length; i++){ g.fillText(lines[i], 58, 180 + i * 68); }
+    // flow
+    const chips = [['数据备份', '#e7f2f9', '#2b6b98'], ['权限复核', '#e7f2f9', '#2b6b98'], ['归档封存', '#e7f7f4', '#127a75']];
+    for(let i = 0; i < 3; i++){
+      const y = 148 + i * 88;
+      g.fillStyle = chips[i][1]; g.strokeStyle = chips[i][2]; g.lineWidth = 3;
+      roundRect(g, 760, y, 208, 52, 6); g.fill(); g.stroke();
+      g.fillStyle = chips[i][2]; g.font = 'bold 27px "Microsoft YaHei",sans-serif'; g.textAlign = 'center';
+      g.fillText(chips[i][0], 864, y + 36);
+      if(i < 2){
+        g.strokeStyle = '#6f8896'; g.lineWidth = 3;
+        g.beginPath(); g.moveTo(864, y + 58); g.lineTo(864, y + 76); g.stroke();
+        g.beginPath(); g.moveTo(858, y + 70); g.lineTo(864, y + 78); g.lineTo(870, y + 70); g.stroke();
+      }
+    }
+    g.textAlign = 'left';
+    // sticky note bottom
+    g.save(); g.translate(64, 432); g.rotate(-.025);
+    g.fillStyle = '#fff0a4'; g.fillRect(0, 0, 252, 72);
+    g.fillStyle = 'rgba(120,95,30,.2)'; g.fillRect(0, 68, 252, 4);
+    g.fillStyle = '#5f4b1d'; g.font = 'bold 30px "KaiTi","Microsoft YaHei",serif'; g.fillText('3/20 前完成', 48, 47);
+    g.restore();
+    g.fillStyle = '#465e6b'; g.font = '24px "Microsoft YaHei",sans-serif'; g.textAlign = 'right';
+    g.fillText('负责人：信息技术部', 974, 486);
+    g.textAlign = 'left';
+  });
+  const whiteboardTexMat = new THREE.MeshStandardMaterial({map:whiteboardTex, roughness:.42, metalness:.02});
+
+  const pinboardTex = canvasTexture(1024, 600, function(g){
+    g.fillStyle = '#f1eee7'; g.fillRect(0, 0, 1024, 600);
+    g.strokeStyle = '#c9c4b9'; g.lineWidth = 10; g.strokeRect(5, 5, 1014, 590);
+    g.fillStyle = '#1d3c54'; g.font = 'bold 36px "Microsoft YaHei",sans-serif'; g.fillText('HJ-017-II-2023 · 数据清理进度', 42, 62);
+    g.fillStyle = '#657a86'; g.font = '19px "Microsoft YaHei",sans-serif'; g.fillText('归档前自查 · 每日更新', 738, 62);
+    g.strokeStyle = '#b9c2c5'; g.lineWidth = 2; g.beginPath(); g.moveTo(42, 80); g.lineTo(982, 80); g.stroke();
+    // three sheets
+    const sheets = [
+      {x:46, y:112, rot:-0.018, title:'数据锁定清单', color:'#2e6f9d'},
+      {x:364, y:104, rot:0.012, title:'质疑关闭跟踪', color:'#168a86'},
+      {x:692, y:116, rot:-0.012, title:'归档核对表', color:'#8a6b2d'}
+    ];
+    for(let s = 0; s < sheets.length; s++){
+      const sh = sheets[s];
+      g.save(); g.translate(sh.x + 135, sh.y + 180); g.rotate(sh.rot); g.translate(-135, -180);
+      g.fillStyle = 'rgba(60,50,30,.16)'; g.fillRect(4, 6, 270, 338);
+      g.fillStyle = '#ffffff'; g.fillRect(0, 0, 270, 338);
+      g.fillStyle = sh.color; g.fillRect(0, 0, 270, 8);
+      g.fillStyle = '#2a4252'; g.font = 'bold 23px "Microsoft YaHei",sans-serif'; g.fillText(sh.title, 16, 42);
+      g.fillStyle = '#c8d1d5'; g.fillRect(16, 56, 238, 2);
+      for(let r = 0; r < 8; r++){
+        const yy = 82 + r * 28;
+        g.fillStyle = r % 3 === 0 ? '#dfe7ea' : '#edf1f2'; g.fillRect(16, yy, 238, 18);
+        g.fillStyle = r < 6 ? '#4f7a96' : '#d08a3e'; g.beginPath(); g.arc(28, yy + 9, 4, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#738692'; g.fillRect(40, yy + 6, 110 + (r * 23) % 70, 5);
+        g.fillStyle = r % 2 ? '#3d9a7f' : '#b55f45'; g.fillRect(206, yy + 6, 38, 6);
+      }
+      // pin
+      g.fillStyle = s === 1 ? '#168a86' : '#b44a3d'; g.beginPath(); g.arc(135, 20, 7, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(255,255,255,.5)'; g.beginPath(); g.arc(133, 18, 2, 0, Math.PI * 2); g.fill();
+      g.restore();
+    }
+    // sticky notes
+    const notes = [[62, 470, '#fff0a4', -0.03], [206, 482, '#d8eef3', 0.025], [706, 474, '#f7dcd5', -0.02]];
+    for(let n = 0; n < notes.length; n++){
+      g.save(); g.translate(notes[n][0] + 52, notes[n][1] + 30); g.rotate(notes[n][3]); g.translate(-52, -30);
+      g.fillStyle = notes[n][2]; g.fillRect(0, 0, 106, 76);
+      g.fillStyle = 'rgba(60,60,50,.3)';
+      g.fillRect(10, 16, 82, 5); g.fillRect(10, 30, 64, 5); g.fillRect(10, 44, 74, 5); g.fillRect(10, 58, 42, 5);
+      g.restore();
+    }
+    g.fillStyle = '#4c6573'; g.font = '20px "Microsoft YaHei",sans-serif';
+    g.fillText('责任人：临床数据管理组', 760, 566);
+  });
+  const pinboardMat = new THREE.MeshStandardMaterial({map:pinboardTex, roughness:.68});
+
+  const clockTex = canvasTexture(256, 256, function(g){
+    g.fillStyle = '#f7f8f6'; g.beginPath(); g.arc(128, 128, 120, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = '#263840'; g.lineWidth = 10; g.beginPath(); g.arc(128, 128, 120, 0, Math.PI * 2); g.stroke();
+    for(let i = 0; i < 60; i++){
+      const a = i * Math.PI / 30, r1 = i % 5 === 0 ? 96 : 106, r2 = 111;
+      g.strokeStyle = i % 5 === 0 ? '#22353f' : '#8b9ba3'; g.lineWidth = i % 5 === 0 ? 5 : 2;
+      g.beginPath(); g.moveTo(128 + Math.sin(a) * r1, 128 - Math.cos(a) * r1); g.lineTo(128 + Math.sin(a) * r2, 128 - Math.cos(a) * r2); g.stroke();
+    }
+    // 09:06
+    const hA = (9 + 6 / 60) * Math.PI / 6, mA = 6 * Math.PI / 30;
+    g.strokeStyle = '#1b2d36'; g.lineWidth = 9; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + Math.sin(hA) * 58, 128 - Math.cos(hA) * 58); g.stroke();
+    g.lineWidth = 6; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + Math.sin(mA) * 88, 128 - Math.cos(mA) * 88); g.stroke();
+    g.strokeStyle = '#b4473c'; g.lineWidth = 3; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + Math.sin(1.9) * 92, 128 - Math.cos(1.9) * 92); g.stroke();
+    g.fillStyle = '#22353f'; g.beginPath(); g.arc(128, 128, 8, 0, Math.PI * 2); g.fill();
+  });
+
+  const qualityPosterTex = canvasTexture(512, 700, function(g){
+    g.fillStyle = '#f3f0e7'; g.fillRect(0, 0, 512, 700);
+    g.fillStyle = '#143d55'; g.fillRect(0, 0, 512, 16);
+    g.fillStyle = '#168a86'; g.fillRect(56, 92, 74, 6);
+    g.fillStyle = '#173b52'; g.font = 'bold 64px "Microsoft YaHei","PingFang SC",serif'; g.fillText('质量', 54, 200); g.fillText('源于设计', 54, 288);
+    g.fillStyle = '#5c747f'; g.font = '25px Arial, sans-serif'; g.fillText('Quality by Design', 58, 334);
+    g.strokeStyle = '#c9d2cc'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(56, 392); g.lineTo(456, 392); g.stroke();
+    g.fillStyle = '#2d5d6e'; g.font = '31px "Microsoft YaHei",sans-serif';
+    g.fillText('真实', 58, 458); g.fillText('完整', 216, 458); g.fillText('可追溯', 356, 458);
+    g.fillStyle = '#9a7b45'; g.font = '17px "Microsoft YaHei",sans-serif'; g.fillText('数据完整性基本原则', 58, 502);
+    g.fillStyle = '#738892'; g.font = '20px "Microsoft YaHei",sans-serif'; g.fillText('衡济生物 · 质量管理部', 58, 628);
+  });
+
+  const patientPosterTex = canvasTexture(512, 680, function(g){
+    g.fillStyle = '#eef4f4'; g.fillRect(0, 0, 512, 680);
+    g.fillStyle = '#168a86'; g.fillRect(0, 0, 512, 14);
+    g.fillStyle = '#0e5c63'; g.font = 'bold 60px "Microsoft YaHei","PingFang SC",serif'; g.fillText('以患者为中心', 46, 196);
+    g.fillStyle = '#55727d'; g.font = '26px Arial, sans-serif'; g.fillText('Patient First', 50, 242);
+    g.strokeStyle = '#a8cfcd'; g.lineWidth = 3; g.beginPath(); g.moveTo(50, 296); g.lineTo(462, 296); g.stroke();
+    g.fillStyle = '#274b5c'; g.font = '28px "Microsoft YaHei",sans-serif';
+    g.fillText('科学严谨', 52, 366); g.fillText('伦理合规', 52, 420); g.fillText('持续改进', 52, 474);
+    g.fillStyle = '#738b94'; g.font = '19px "Microsoft YaHei",sans-serif'; g.fillText('衡济生物 · 临床研究部', 52, 612);
+  });
+
+  const labSignTex = canvasTexture(900, 220, function(g){
+    g.clearRect(0, 0, 900, 220);
+    g.fillStyle = 'rgba(255,255,255,.72)';
+    roundRect(g, 44, 20, 812, 176, 12); g.fill();
+    g.strokeStyle = 'rgba(20,110,108,.45)'; g.lineWidth = 2;
+    roundRect(g, 52, 28, 796, 160, 9); g.stroke();
+    g.textAlign = 'center';
+    g.fillStyle = '#0d5d5b'; g.font = 'bold 76px "Microsoft YaHei",sans-serif';
+    g.fillText('质量控制实验室', 450, 108);
+    g.fillStyle = '#2f6166'; g.font = '27px "Microsoft YaHei",sans-serif';
+    g.fillText('Quality Control Laboratory  ·  非授权人员请勿入内', 450, 164);
+    g.textAlign = 'left';
+  });
+
+  const exitTex = canvasTexture(512, 200, function(g){
+    g.fillStyle = '#1a8d59'; g.fillRect(0, 0, 512, 200);
+    g.fillStyle = '#fff'; g.font = 'bold 74px "Microsoft YaHei",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText('安全出口', 216, 86);
+    g.font = 'bold 34px Arial, sans-serif'; g.fillText('E X I T', 216, 152);
+    g.lineWidth = 12; g.strokeStyle = '#fff'; g.beginPath(); g.moveTo(394, 100); g.lineTo(464, 100); g.stroke();
+    g.beginPath(); g.moveTo(438, 70); g.lineTo(468, 100); g.lineTo(438, 130); g.stroke();
+  });
+
+  function makeScreenTex(kind){
+    return canvasTexture(512, 320, function(g){
+      g.fillStyle = '#eef2f5'; g.fillRect(0, 0, 512, 320);
+      g.fillStyle = '#173c57'; g.fillRect(0, 0, 512, 34);
+      g.fillStyle = '#fff'; g.font = 'bold 16px "Microsoft YaHei",sans-serif';
+      const titles = {edc:'EDC 数据管理 · HJ-017', mail:'企业邮箱 · 收件箱', stats:'统计分析 · 入组概览', doc:'文档中心 · 临床运营'};
+      g.fillText(titles[kind] || '临床研究协作平台', 14, 22);
+      g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(430, 10, 68, 14);
+      g.fillStyle = '#1b577d'; g.fillRect(0, 34, 104, 286);
+      for(let i = 0; i < 6; i++){ g.fillStyle = i === 1 ? 'rgba(255,255,255,.22)' : 'rgba(255,255,255,.1)'; g.fillRect(10, 54 + i * 32, 84, 20); }
+      if(kind === 'edc'){
+        g.fillStyle = '#fff'; g.fillRect(118, 48, 380, 34);
+        g.fillStyle = '#31506a'; g.font = 'bold 14px "Microsoft YaHei",sans-serif'; g.fillText('受试者编号', 128, 70); g.fillText('访视', 226, 70); g.fillText('状态', 304, 70); g.fillText('质疑', 392, 70);
+        for(let r = 0; r < 8; r++){
+          g.fillStyle = r % 2 ? '#f3f6f8' : '#fff'; g.fillRect(118, 84 + r * 25, 380, 24);
+          g.fillStyle = '#496274'; g.font = '13px Consolas, monospace'; g.fillText('S' + (String(1 + r).padStart(2, '0')) + '-' + (100 + r * 7), 128, 101 + r * 25);
+          g.fillStyle = '#5c7484'; g.fillText(['V1','V2','V3','V4'][r % 4], 228, 101 + r * 25);
+          g.fillStyle = r % 4 === 1 ? '#c98a3a' : '#31937d'; g.fillRect(300, 92 + r * 25, 62, 9);
+          g.fillStyle = '#8b9ca7'; g.fillRect(390, 92 + r * 25, 34 + (r % 3) * 12, 8);
+        }
+      } else if(kind === 'mail'){
+        for(let r = 0; r < 7; r++){
+          g.fillStyle = r === 0 ? '#dcebf4' : (r % 2 ? '#f6f8f9' : '#fff'); g.fillRect(118, 52 + r * 36, 380, 34);
+          g.fillStyle = r === 0 ? '#1b5f8b' : '#3f596a'; g.beginPath(); g.arc(134, 69 + r * 36, 4, 0, Math.PI * 2); g.fill();
+          g.fillStyle = '#5b7383'; g.font = 'bold 13px "Microsoft YaHei",sans-serif'; g.fillText(['项目归档通知','访视排期更新','数据质疑回复','安全整改提醒','周会纪要','系统维护通知','资料签收确认'][r], 148, 73 + r * 36);
+          g.fillStyle = '#9babb4'; g.font = '12px "Microsoft YaHei",sans-serif'; g.fillText('内部邮件 · 09:' + (10 + r * 4), 394, 73 + r * 36);
+        }
+      } else if(kind === 'stats'){
+        g.fillStyle = '#fff'; g.fillRect(120, 50, 174, 96); g.fillRect(306, 50, 190, 96); g.fillRect(120, 160, 376, 130);
+        g.fillStyle = '#6f8794'; g.font = '13px "Microsoft YaHei",sans-serif'; g.fillText('计划入组', 134, 72); g.fillText('已完成随访', 320, 72); g.fillText('累计入组', 134, 182);
+        g.fillStyle = '#1b5f8b'; g.font = 'bold 34px Arial, sans-serif'; g.fillText('60', 134, 122); g.fillText('60', 320, 122);
+        const bars = [14, 22, 30, 41, 48, 55, 60, 60];
+        for(let i = 0; i < bars.length; i++){
+          const bh = bars[i] * 1.38; g.fillStyle = i > 5 ? '#168a86' : '#4b8cb8';
+          g.fillRect(152 + i * 41, 276 - bh, 25, bh);
+        }
+      } else {
+        for(let r = 0; r < 6; r++){
+          g.fillStyle = '#fff'; g.fillRect(122, 52 + r * 40, 374, 34);
+          g.fillStyle = r % 2 ? '#3c7ca4' : '#168a86'; g.fillRect(122, 52 + r * 40, 4, 34);
+          g.fillStyle = '#466071'; g.font = 'bold 13px "Microsoft YaHei",sans-serif';
+          g.fillText(['临床运营 SOP 汇编','访视流程核对表','冷链温度记录表','数据核查记录','中心入组周报','项目培训资料'][r], 138, 74 + r * 40);
+          g.fillStyle = '#9aa9b2'; g.fillRect(390, 64 + r * 40, 86, 8);
+        }
+      }
+      // taskbar
+      g.fillStyle = 'rgba(22,42,56,.86)'; g.fillRect(0, 302, 512, 18);
+    });
+  }
+  const screenMats = ['edc', 'mail', 'stats', 'doc'].map(function(k){
+    return new THREE.MeshBasicMaterial({map:makeScreenTex(k), toneMapped:false});
+  });
+
+  /* ---------------- materials ---------------- */
+  const mWall = std(0xe7e9e6, .95);
+  const mWall2 = std(0xf0f1ee, .95);
+  const mCeil = std(0xf1f3f2, .96);
+  const mTrim = std(0x2f3b42, .55, .3);
+  const mFrame = std(0x3c4950, .42, .55);
+  const mWhite = std(0xf3f3ef, .6);
+  const mWarmWhite = std(0xe8e5dd, .82);
+  const mOak = std(0xd5c1a5, .68);
+  const mOakTop = std(0xe4d8c8, .48);
+  const mNavy = std(0x123650, .52, .06);
+  const mTeal = std(0x168a86, .46, .05);
+  const mGraphite = std(0x232b31, .55, .25);
+  const mSteel = std(0xb7c1c6, .32, .82);
+  const mChrome = std(0xd5dbde, .22, .9);
+  const mBlack = std(0x14191d, .42, .2);
+  const mFabric = std(0x6c7f89, .96);
+  const mFabricDark = std(0x37434b, .95);
+  const mChair = std(0x2b343a, .9, .05);
+  const mGlass = new THREE.MeshStandardMaterial({color:0xbfdde2, transparent:true, opacity:.07, roughness:.03, metalness:.05, side:THREE.DoubleSide, depthWrite:false});
+  const mGlassFrost = new THREE.MeshStandardMaterial({color:0xeef7f7, transparent:true, opacity:.36, roughness:.5, metalness:0, side:THREE.DoubleSide, depthWrite:false});
+  const mWindowGlass = new THREE.MeshStandardMaterial({color:0xcfe4ea, transparent:true, opacity:.12, roughness:.05, metalness:.1, side:THREE.DoubleSide, depthWrite:false});
+  const mLight = new THREE.MeshBasicMaterial({color:0xfffdf4, toneMapped:false});
+  const mLightWarm = new THREE.MeshBasicMaterial({color:0xfff2d4, toneMapped:false});
+  const mGreen1 = std(0x3f7f4f, .82);
+  const mGreen2 = std(0x2e6c45, .82);
+  const mGreen3 = std(0x5d9a62, .84);
+  const mSoil = std(0x4a3c2e, .98);
+  const mPotWhite = std(0xe9e7e1, .72);
+  const mPotDark = std(0x3e4b52, .72);
+
+  /* ---------------- lights ---------------- */
+  scene.add(new THREE.AmbientLight(0xffffff, 0.17));
+  const hemi = new THREE.HemisphereLight(0xf2f7ff, 0x8f7f6c, 0.62);
+  scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xfff3df, 0.92);
+  sun.position.set(-5.8, 5.0, -3.4);
+  sun.target.position.set(0.4, 0.3, 0.3);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.camera.left = -7.5; sun.shadow.camera.right = 7.5;
+  sun.shadow.camera.top = 6.5; sun.shadow.camera.bottom = -6.5;
+  sun.shadow.camera.near = 0.5; sun.shadow.camera.far = 18;
+  sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.025;
+  scene.add(sun); scene.add(sun.target);
+  const roomLightA = new THREE.PointLight(0xfff7ea, 0.28, 13, 2); roomLightA.position.set(-2.2, 2.85, 0.8); scene.add(roomLightA);
+  const roomLightB = new THREE.PointLight(0xfff7ea, 0.25, 13, 2); roomLightB.position.set(2.6, 2.85, 0.4); scene.add(roomLightB);
+  const cornerLamp = new THREE.PointLight(0xffdfae, 0.38, 4.2, 2); cornerLamp.position.set(-5.25, 1.62, -3.05); scene.add(cornerLamp);
+  const labLight = new THREE.PointLight(0xdcefff, 0.46, 8.5, 2); labLight.position.set(2.8, 2.75, -5.25); scene.add(labLight);
+
+  /* ---------------- room shell ---------------- */
+  const shell = new THREE.Group(); scene.add(shell);
+
+  // main floor & ceiling
+  const floorMain = pl(shell, 12, 8, mFloor, 0, 0, 0, {rx:-Math.PI/2, rs:true});
+  pl(shell, 12, 8, mCeil, 0, 3.2, 0, {rx:Math.PI/2});
+  // lab floor / ceiling
+  const mEpoxy = std(0xd0d7da, .42, .05);
+  pl(shell, 5.7, 3.0, mEpoxy, 3.1, 0.002, -5.5, {rx:-Math.PI/2, rs:true});
+  pl(shell, 5.7, 3.0, mCeil, 3.1, 3.2, -5.5, {rx:Math.PI/2});
+
+  // left & right walls
+  pl(shell, 8, 3.2, mWall, -6, 1.6, 0, {ry:Math.PI/2});
+  pl(shell, 8, 3.2, mWall, 6, 1.6, 0, {ry:-Math.PI/2});
+  // front wall z=4 with entrance door opening x 3.15..4.65
+  pl(shell, 9.15, 3.2, mWall2, -1.425, 1.6, 4, {ry:Math.PI});
+  pl(shell, 1.5, 0.75, mWall2, 3.9, 2.825, 4, {ry:Math.PI});
+  pl(shell, 1.35, 3.2, mWall2, 5.325, 1.6, 4, {ry:Math.PI});
+  // entrance door frame + glass
+  box(shell, 0.08, 2.48, 0.1, mFrame, 3.15, 1.24, 3.98);
+  box(shell, 0.08, 2.48, 0.1, mFrame, 4.65, 1.24, 3.98);
+  box(shell, 1.58, 0.08, 0.1, mFrame, 3.9, 2.48, 3.98);
+  pl(shell, 1.42, 2.38, mWindowGlass, 3.9, 1.23, 3.99, {ry:Math.PI, ro:2});
+  box(shell, 0.045, 0.62, 0.06, mChrome, 4.47, 1.16, 3.93);
+  // door frosted stripe + company decal
+  pl(shell, 1.42, 0.14, mGlassFrost, 3.9, 1.46, 3.975, {ry:Math.PI, ro:3});
+  const doorDecalTex = canvasTexture(640, 120, function(g){
+    g.clearRect(0, 0, 640, 120); g.textAlign = 'center'; g.fillStyle = 'rgba(238,249,248,.92)';
+    g.font = 'bold 48px "Microsoft YaHei",sans-serif'; g.fillText('衡济生物 · 研发中心', 320, 58);
+    g.font = '20px Arial, sans-serif'; g.fillText('HENGJI BIOPHARMACEUTICALS · R&D CENTER', 320, 96);
+  });
+  pl(shell, 1.16, 0.22, new THREE.MeshBasicMaterial({map:doorDecalTex, transparent:true, depthWrite:false, toneMapped:false}), 3.9, 1.18, 3.97, {ry:Math.PI, ro:4});
+  // exit sign above door (inside faces room -Z)
+  box(shell, 0.62, 0.24, 0.05, mGraphite, 3.9, 2.8, 3.93);
+  pl(shell, 0.58, 0.22, new THREE.MeshBasicMaterial({map:exitTex, toneMapped:false}), 3.9, 2.8, 3.902, {ry:Math.PI});
+
+  // back wall z=-4
+  // window opening x -5.55..-2.15, y .72..2.7
+  box(shell, 0.45, 3.2, 0.16, mWall, -5.775, 1.6, -4.04);
+  box(shell, 3.4, 0.72, 0.16, mWall, -3.85, 0.36, -4.04, {rs:true});
+  box(shell, 3.4, 0.5, 0.16, mWall, -3.85, 2.95, -4.04);
+  box(shell, 2.5, 3.2, 0.16, mWall2, -0.9, 1.6, -4.04, {rs:true});
+  box(shell, 0.15, 3.2, 0.16, mWall, 5.925, 1.6, -4.04);
+  // window sill & frame
+  box(shell, 3.56, 0.055, 0.3, mWarmWhite, -3.85, 0.745, -3.92, {cs:true});
+  box(shell, 3.4, 0.07, 0.1, mFrame, -3.85, 2.7, -4.02);
+  box(shell, 3.4, 0.07, 0.1, mFrame, -3.85, 0.72, -4.02);
+  for(let i = 0; i < 5; i++){
+    const wx = -5.55 + i * 0.85;
+    box(shell, 0.06, 1.98, 0.1, mFrame, wx, 1.71, -4.02);
+  }
+  pl(shell, 3.34, 1.94, mWindowGlass, -3.85, 1.71, -4.06, {ro:1});
+  // city backdrop outside
+  const cityMat = new THREE.MeshBasicMaterial({map:cityTex, toneMapped:false});
+  pl(shell, 9.5, 4.75, cityMat, -3.6, 1.95, -6.4);
+  // outside specular daylight card (soft glow)
+  const sunCard = new THREE.MeshBasicMaterial({color:0xfff8e8, transparent:true, opacity:.28, toneMapped:false});
+  pl(shell, 2.6, 1.6, sunCard, -4.7, 2.05, -6.35);
+
+  // baseboards
+  box(shell, 0.035, 0.11, 8, mTrim, -5.975, 0.055, 0, {rs:true});
+  box(shell, 0.035, 0.11, 8, mTrim, 5.975, 0.055, 0, {rs:true});
+  box(shell, 2.5, 0.11, 0.035, mTrim, -0.9, 0.055, -3.95);
+  box(shell, 0.45, 0.11, 0.035, mTrim, -5.775, 0.055, -3.95);
+  box(shell, 0.15, 0.11, 0.035, mTrim, 5.925, 0.055, -3.95);
+  box(shell, 9.15, 0.11, 0.035, mTrim, -1.425, 0.055, 3.96);
+  box(shell, 1.35, 0.11, 0.035, mTrim, 5.325, 0.055, 3.96);
+
+  // logo feature wall (left wall)
+  const logoMat = mLogoWall;
+  const featurePanel = box(shell, 0.05, 2.18, 2.98, mNavy, -5.96, 1.62, 2.0, {rs:true});
+  pl(shell, 2.9, 2.1, logoMat, -5.925, 1.62, 2.0, {ry:Math.PI/2});
+
+  // ceiling recessed light panels (main)
+  const mainLights = [[-4.4, -2.5], [-1.4, -2.5], [1.6, -2.5], [4.3, -2.5], [-4.4, 0.8], [-1.4, 0.8], [1.6, 0.8], [4.3, 0.8]];
+  for(let i = 0; i < mainLights.length; i++){
+    const lx = mainLights[i][0], lz = mainLights[i][1];
+    box(shell, 1.05, 0.03, 0.28, mWhite, lx, 3.185, lz);
+    box(shell, 0.98, 0.015, 0.21, mLight, lx, 3.168, lz);
+  }
+
+  /* ---------------- plants ---------------- */
+  function makePlant(scale, potMat, tall){
+    const g = new THREE.Group();
+    const r = rng(tall ? 31 : 17);
+    const potH = tall ? 0.42 : 0.14;
+    cyl(g, 0.21 * scale, 0.16 * scale, potH * scale, 18, potMat, 0, potH * scale / 2, 0, {cs:true});
+    cyl(g, 0.19 * scale, 0.19 * scale, 0.02 * scale, 16, mSoil, 0, potH * scale - 0.01 * scale, 0);
+    const leafCount = tall ? 13 : 7;
+    const baseY = potH * scale;
+    for(let i = 0; i < leafCount; i++){
+      const ang = (i / leafCount) * Math.PI * 2 + r() * 0.6;
+      const rad = (tall ? 0.18 + r() * 0.22 : 0.04 + r() * 0.05) * scale;
+      const hgt = (tall ? 0.45 + r() * 0.62 : 0.09 + r() * 0.12) * scale;
+      const leafMat = [mGreen1, mGreen2, mGreen3][i % 3];
+      // stem
+      const sx = Math.cos(ang) * rad * 0.6, sz = Math.sin(ang) * rad * 0.6;
+      const stem = cyl(g, 0.008 * scale, 0.012 * scale, hgt, 6, mGreen2, sx * 0.5, baseY + hgt / 2, sz * 0.5, {rz:Math.cos(ang) * 0.28, rx:-Math.sin(ang) * 0.28});
+      // leaf
+      blob(g, 1, leafMat, Math.cos(ang) * rad, baseY + hgt, Math.sin(ang) * rad,
+        (tall ? 0.085 : 0.028) * scale * (0.85 + r() * 0.4), (tall ? 0.23 : 0.075) * scale, (tall ? 0.018 : 0.008) * scale,
+        Math.sin(ang) * 0.85, -ang, Math.cos(ang) * 0.55 - 0.2);
+    }
+    return g;
+  }
+  // Note: makePlant scale handles both footprint & height (scale=1 => ~1.1m tall; tall use 1.0-1.25)
+  const plantPos = [
+    [-5.42, 0, 3.42, 1.05, mPotWhite, true],
+    [-2.52, 0, -3.42, 1.12, mPotDark, true],
+    [5.35, 0, 3.38, 1.0, mPotWhite, true],
+    [-5.4, 0, -1.7, 0.92, mPotDark, true]
+  ];
+  for(let i = 0; i < plantPos.length; i++){
+    const p = makePlant(plantPos[i][3], plantPos[i][4], plantPos[i][5]);
+    p.position.set(plantPos[i][0], 0, plantPos[i][1]);
+    scene.add(p);
+  }
+  // window sill small plants
+  const sillPlant1 = makePlant(0.5, mPotWhite, false); sillPlant1.position.set(-5.25, 0.775, -3.78); scene.add(sillPlant1);
+  const sillPlant2 = makePlant(0.42, mPotDark, false); sillPlant2.position.set(-2.45, 0.775, -3.78); scene.add(sillPlant2);
+
+  /* ---------------- reception ---------------- */
+  const reception = new THREE.Group(); scene.add(reception);
+  // main counter
+  box(reception, 2.7, 0.93, 0.74, mWhite, -3.6, 0.465, 2.2, {cs:true, rs:true});
+  box(reception, 2.86, 0.06, 0.88, mOakTop, -3.6, 1.0, 2.17, {cs:true, rs:true});
+  box(reception, 2.7, 0.08, 0.72, mGraphite, -3.6, 0.04, 2.2);
+  pl(reception, 2.58, 0.84, mReceptionFront, -3.6, 0.56, 2.576);
+  box(reception, 0.04, 0.84, 0.74, mNavy, -4.95, 0.56, 2.2);
+  box(reception, 0.04, 0.84, 0.74, mNavy, -2.25, 0.56, 2.2);
+  // return wing
+  box(reception, 0.74, 0.93, 1.42, mWhite, -2.48, 0.465, 1.46, {cs:true, rs:true});
+  box(reception, 0.84, 0.06, 1.52, mOakTop, -2.48, 1.0, 1.46, {cs:true});
+  box(reception, 0.72, 0.08, 1.4, mGraphite, -2.48, 0.04, 1.46);
+  // reception desktop items
+  // angled visitor check-in display
+  const signTex = canvasTexture(512, 320, function(g){
+    g.fillStyle = '#f7fafb'; g.fillRect(0, 0, 512, 320);
+    g.fillStyle = '#143c55'; g.fillRect(0, 0, 512, 74);
+    g.fillStyle = '#fff'; g.font = 'bold 34px "Microsoft YaHei",sans-serif'; g.fillText('访客登记', 30, 51);
+    g.fillStyle = '#6d8592'; g.font = '22px "Microsoft YaHei",sans-serif';
+    g.fillText('请出示预约信息 / 联系接待人员', 32, 128);
+    g.fillStyle = '#e6eef2'; roundRect(g, 32, 164, 448, 52, 5); g.fill();
+    g.fillStyle = '#8b9da8'; g.font = '20px "Microsoft YaHei",sans-serif'; g.fillText('来访人姓名 / 被访部门', 52, 198);
+    g.fillStyle = '#168a86'; roundRect(g, 32, 240, 170, 46, 4); g.fill();
+    g.fillStyle = '#fff'; g.font = 'bold 22px "Microsoft YaHei",sans-serif'; g.fillText('登记确认', 70, 271);
+  });
+  box(reception, 0.62, 0.4, 0.035, mGraphite, -3.42, 1.34, 2.28, {ry:0.13});
+  pl(reception, 0.58, 0.36, new THREE.MeshBasicMaterial({map:signTex, toneMapped:false}), -3.42, 1.34, 2.262, {ry:0.13});
+  box(reception, 0.16, 0.05, 0.12, mGraphite, -3.42, 1.135, 2.3);
+  // receptionist monitor (back side facing visitor)
+  box(reception, 0.58, 0.35, 0.03, mBlack, -4.05, 1.32, 2.1, {ry:-0.18});
+  box(reception, 0.05, 0.2, 0.04, mBlack, -4.05, 1.12, 2.12);
+  box(reception, 0.22, 0.02, 0.15, mBlack, -4.05, 1.03, 2.12);
+  // keyboard & phone
+  box(reception, 0.34, 0.02, 0.12, mGraphite, -3.95, 1.035, 2.02, {ry:0.06});
+  box(reception, 0.14, 0.045, 0.2, mBlack, -4.42, 1.05, 2.05, {ry:0.2});
+  box(reception, 0.05, 0.04, 0.22, mBlack, -4.47, 1.08, 2.04, {ry:0.2});
+  // brochures & cup & acrylic sign on return wing
+  box(reception, 0.22, 0.012, 0.3, mWhite, -2.48, 1.036, 1.65, {ry:0.25});
+  box(reception, 0.22, 0.012, 0.3, std(0x2a6f93, .6), -2.48, 1.05, 1.65, {ry:0.18});
+  cyl(reception, 0.035, 0.03, 0.09, 14, mWhite, -2.62, 1.075, 1.25, {cs:true});
+  box(reception, 0.16, 0.1, 0.025, mChrome, -2.36, 1.08, 1.95, {ry:-0.38});
+  // reception chair
+  function makeChair(seatMat, frameMat){
+    const g = new THREE.Group();
+    box(g, 0.46, 0.075, 0.45, seatMat, 0, 0.47, 0, {cs:true});
+    box(g, 0.44, 0.46, 0.055, seatMat, 0, 0.8, -0.215, {rx:-0.08, cs:true});
+    cyl(g, 0.024, 0.024, 0.37, 8, frameMat, 0, 0.27, 0);
+    cyl(g, 0.28, 0.3, 0.035, 16, frameMat, 0, 0.045, 0);
+    for(let i = 0; i < 5; i++){
+      const a = i * Math.PI * 2 / 5;
+      box(g, 0.045, 0.03, 0.28, frameMat, Math.sin(a) * 0.16, 0.045, Math.cos(a) * 0.16, {ry:a});
+    }
+    box(g, 0.035, 0.24, 0.035, frameMat, 0.255, 0.58, -0.04);
+    box(g, 0.035, 0.24, 0.035, frameMat, -0.255, 0.58, -0.04);
+    box(g, 0.05, 0.03, 0.32, frameMat, 0.255, 0.705, -0.04);
+    box(g, 0.05, 0.03, 0.32, frameMat, -0.255, 0.705, -0.04);
+    return g;
+  }
+  const rc = makeChair(mChair, mGraphite); rc.position.set(-3.85, 0, 1.55); rc.rotation.y = 0.12; reception.add(rc);
+
+  /* ---------------- workstations ---------------- */
+  function makeDeskUnit(screenIndex){
+    const g = new THREE.Group();
+    box(g, 1.26, 0.04, 0.64, mWarmWhite, 0, 0.73, 0, {cs:true, rs:true});
+    // white metal legs
+    for(let sx = -1; sx <= 1; sx += 2){
+      for(let sz = -1; sz <= 1; sz += 2){
+        box(g, 0.04, 0.71, 0.04, mWhite, sx * 0.58, 0.355, sz * 0.26);
+      }
+      box(g, 0.04, 0.04, 0.56, mWhite, sx * 0.58, 0.69, 0);
+    }
+    // drawer pedestal
+    box(g, 0.36, 0.5, 0.54, mWhite, 0.39, 0.43, -0.01, {cs:true});
+    box(g, 0.25, 0.012, 0.02, mGraphite, 0.39, 0.6, 0.265);
+    box(g, 0.25, 0.012, 0.02, mGraphite, 0.39, 0.39, 0.265);
+    box(g, 0.25, 0.012, 0.02, mGraphite, 0.39, 0.23, 0.265);
+    // monitor
+    cyl(g, 0.11, 0.12, 0.018, 16, mGraphite, 0, 0.758, -0.16);
+    box(g, 0.045, 0.2, 0.03, mGraphite, 0, 0.86, -0.17);
+    box(g, 0.58, 0.355, 0.028, mBlack, 0, 1.06, -0.185, {rx:-0.03});
+    pl(g, 0.545, 0.315, screenMats[screenIndex % screenMats.length], 0, 1.06, -0.169, {rx:-0.03});
+    // keyboard & mouse
+    box(g, 0.35, 0.016, 0.115, mGraphite, -0.05, 0.758, 0.11);
+    box(g, 0.052, 0.022, 0.085, mGraphite, 0.24, 0.762, 0.115, {ry:0.1});
+    // desk mat
+    box(g, 0.62, 0.006, 0.28, std(0x4a5a64, .92), -0.03, 0.752, 0.1);
+    // papers & notebook
+    const paper = pl(g, 0.21, 0.29, std(0xfbfbf8, .9), -0.38, 0.755, 0.06, {rx:-Math.PI/2, rz:0.14});
+    pl(g, 0.2, 0.27, std(0xeef2f3, .9), -0.34, 0.758, 0.12, {rx:-Math.PI/2, rz:-0.08});
+    // mug
+    const mugMat = [mNavy, mTeal, mWhite][screenIndex % 3];
+    cyl(g, 0.037, 0.033, 0.09, 14, mugMat, -0.42, 0.795, -0.13, {cs:true});
+    cyl(g, 0.03, 0.03, 0.006, 14, std(0x3d2b1d, .5), -0.42, 0.842, -0.13);
+    // desk succulent
+    const sp = makePlant(0.44, mPotWhite, false); sp.position.set(0.38, 0.75, -0.08); g.add(sp);
+    // sticky notes on monitor bezel edge
+    box(g, 0.05, 0.05, 0.004, std(0xf4de78, .9), -0.22, 0.905, -0.168);
+    box(g, 0.045, 0.045, 0.004, std(0xf1b7ae, .9), 0.215, 0.915, -0.168);
+    // binder stack
+    box(g, 0.08, 0.18, 0.24, std(0x2c5d7c, .75), -0.56, 0.84, -0.1, {rz:0.08});
+    // chair
+    const ch = makeChair(mChair, mGraphite);
+    ch.position.set(0.02, 0, 0.72); ch.rotation.y = Math.PI + (screenIndex % 2 ? 0.13 : -0.16);
+    g.add(ch);
+    return g;
+  }
+  const podCenters = [[-0.9, -1.55], [2.5, -1.55]];
+  let deskNo = 0;
+  for(let p = 0; p < podCenters.length; p++){
+    const cx = podCenters[p][0], cz = podCenters[p][1];
+    const pod = new THREE.Group(); scene.add(pod);
+    // divider
+    box(pod, 2.92, 0.44, 0.06, mFabric, cx, 0.96, cz, {cs:true, rs:true});
+    box(pod, 2.94, 0.025, 0.08, mSteel, cx, 1.19, cz);
+    box(pod, 0.055, 0.48, 0.5, mFabric, cx - 1.46, 0.96, cz);
+    box(pod, 0.055, 0.48, 0.5, mFabric, cx + 1.46, 0.96, cz);
+    // front row (chair on +Z)
+    const d1 = makeDeskUnit(deskNo++); d1.position.set(cx - 0.68, 0, cz + 0.34); scene.add(d1);
+    const d2 = makeDeskUnit(deskNo++); d2.position.set(cx + 0.68, 0, cz + 0.34); scene.add(d2);
+    // back row (rotated 180)
+    const d3 = makeDeskUnit(deskNo++); d3.position.set(cx - 0.68, 0, cz - 0.34); d3.rotation.y = Math.PI; scene.add(d3);
+    const d4 = makeDeskUnit(deskNo++); d4.position.set(cx + 0.68, 0, cz - 0.34); d4.rotation.y = Math.PI; scene.add(d4);
+    // pendant linear light above pod
+    box(pod, 2.5, 0.055, 0.11, mGraphite, cx, 2.62, cz);
+    box(pod, 2.38, 0.02, 0.075, mLight, cx, 2.585, cz);
+    box(pod, 0.014, 0.58, 0.014, mGraphite, cx - 0.95, 2.905, cz);
+    box(pod, 0.014, 0.58, 0.014, mGraphite, cx + 0.95, 2.905, cz);
+  }
+
+  /* ---------------- back solid wall: copier + pinboard + clock ---------------- */
+  box(scene, 1.36, 0.7, 0.5, mWhite, -0.88, 0.35, -3.7, {cs:true, rs:true});
+  box(scene, 1.4, 0.035, 0.54, mOakTop, -0.88, 0.72, -3.7);
+  // copier
+  const copier = new THREE.Group(); copier.position.set(-0.88, 0.74, -3.68); scene.add(copier);
+  box(copier, 0.82, 0.26, 0.55, mWhite, 0, 0.13, 0, {cs:true});
+  box(copier, 0.82, 0.32, 0.52, std(0xdfe2e1, .58), 0, 0.42, -0.01, {cs:true});
+  box(copier, 0.82, 0.04, 0.56, mGraphite, 0, 0.6, 0);
+  box(copier, 0.52, 0.03, 0.36, mBlack, 0.04, 0.63, 0, {rx:-0.06});
+  box(copier, 0.2, 0.09, 0.02, mGraphite, 0.22, 0.5, 0.265, {rx:0.25});
+  box(copier, 0.1, 0.05, 0.012, new THREE.MeshBasicMaterial({color:0x7dd7d0, toneMapped:false}), 0.22, 0.54, 0.284, {rx:0.25});
+  box(copier, 0.22, 0.015, 0.28, mWhite, -0.16, 0.8, 0.02);
+  // folders on cabinet
+  box(scene, 0.26, 0.05, 0.34, std(0x2f6c8f, .7), -1.42, 0.76, -3.62, {ry:0.08});
+  box(scene, 0.26, 0.05, 0.34, std(0xddc793, .82), -1.4, 0.81, -3.61, {ry:0.02});
+  // pinboard
+  box(scene, 1.6, 0.9, 0.03, mSteel, -0.88, 1.62, -3.94);
+  pl(scene, 1.52, 0.82, pinboardMat, -0.88, 1.62, -3.92);
+  // wall clock
+  cyl(scene, 0.225, 0.225, 0.035, 32, mGraphite, -0.88, 2.62, -3.95, {rx:Math.PI/2});
+  pl(scene, 0.42, 0.42, new THREE.MeshBasicMaterial({map:clockTex, toneMapped:false}), -0.88, 2.62, -3.925);
+  // framed poster near copier pillar? none
+
+  /* ---------------- meeting corner ---------------- */
+  const meet = new THREE.Group(); scene.add(meet);
+  // sideboard
+  box(meet, 2.25, 0.82, 0.46, mOak, -4.0, 0.41, -3.66, {cs:true, rs:true});
+  box(meet, 2.35, 0.045, 0.52, mOakTop, -4.0, 0.86, -3.65, {cs:true, rs:true});
+  box(meet, 2.25, 0.06, 0.44, mGraphite, -4.0, 0.03, -3.66);
+  const doorXs = [-4.72, -4.0, -3.28];
+  for(let i = 0; i < 3; i++){
+    box(meet, 0.695, 0.7, 0.022, std(0xdccdb8, .62), doorXs[i], 0.45, -3.42);
+    box(meet, 0.18, 0.016, 0.02, mGraphite, doorXs[i], 0.72, -3.405);
+  }
+  // coffee machine
+  box(meet, 0.28, 0.34, 0.3, mGraphite, -4.82, 1.05, -3.67, {cs:true});
+  box(meet, 0.26, 0.18, 0.02, mSteel, -4.82, 1.15, -3.51);
+  box(meet, 0.055, 0.035, 0.025, std(0xb84437, .5), -4.7, 1.155, -3.5);
+  cyl(meet, 0.014, 0.014, 0.05, 8, mBlack, -4.82, 0.99, -3.49);
+  box(meet, 0.3, 0.025, 0.14, mSteel, -4.82, 0.895, -3.45);
+  cyl(meet, 0.035, 0.03, 0.075, 14, mWhite, -4.82, 0.945, -3.46);
+  // cups stack
+  for(let i = 0; i < 4; i++) cyl(meet, 0.034, 0.028, 0.03, 14, mWhite, -4.45, 0.897 + i * 0.025, -3.72);
+  // small succulent
+  const meetPlant = makePlant(0.42, mPotWhite, false); meetPlant.position.set(-4.12, 0.882, -3.7); meet.add(meetPlant);
+  // ---- interactive notebook ----
+  const notebook = new THREE.Group();
+  notebook.position.set(-3.52, 0.89, -3.68);
+  notebook.rotation.y = 0.17;
+  box(notebook, 0.5, 0.018, 0.34, mNavy, 0, 0.009, 0, {cs:true});
+  box(notebook, 0.47, 0.022, 0.31, std(0xf3ead6, .92), 0.004, 0.028, 0, {cs:true});
+  const nbPageMat = new THREE.MeshStandardMaterial({map:notebookTex, roughness:.9, metalness:0, emissive:0x2b2418, emissiveIntensity:.12});
+  pl(notebook, 0.46, 0.303, nbPageMat, 0.004, 0.0402, 0, {rx:-Math.PI/2});
+  // page edge lines
+  for(let i = 0; i < 4; i++){
+    box(notebook, 0.466 - i * 0.004, 0.0015, 0.306, std(0xe6dcc6, .95), 0.004, 0.019 + i * 0.004, 0);
+  }
+  // binding rings
+  for(let i = 0; i < 6; i++){
+    box(notebook, 0.012, 0.01, 0.06, mChrome, -0.236, 0.028, -0.12 + i * 0.048);
+  }
+  // pen next to notebook
+  const pen = new THREE.Group(); pen.position.set(0.29, 0.012, 0.02); pen.rotation.y = 0.55; notebook.add(pen);
+  cyl(pen, 0.0065, 0.0065, 0.155, 10, std(0x1d3d55, .35, .3), 0, 0, 0, {rx:Math.PI / 2});
+  cyl(pen, 0.007, 0.007, 0.035, 10, std(0xc9a65a, .3, .8), 0, 0, -0.09, {rx:Math.PI / 2});
+  box(pen, 0.005, 0.006, 0.055, std(0xc9a65a, .3, .8), 0.008, 0.004, 0.035);
+  // invisible larger hit box for notebook
+  const nbHit = box(notebook, 0.6, 0.07, 0.42, new THREE.MeshBasicMaterial({transparent:true, opacity:0, depthWrite:false, side:THREE.DoubleSide}), 0.01, 0.04, 0);
+  meet.add(notebook);
+  // mug & coaster to right of notebook
+  cyl(meet, 0.075, 0.075, 0.008, 20, mOakTop, -3.15, 0.886, -3.74);
+  cyl(meet, 0.04, 0.035, 0.092, 16, mWhite, -3.15, 0.936, -3.74, {cs:true});
+  cyl(meet, 0.033, 0.033, 0.004, 16, std(0x3d2b1d, .5), -3.15, 0.983, -3.74);
+  // round meeting table
+  const mt = new THREE.Group(); mt.position.set(-4.15, 0, -2.42); meet.add(mt);
+  cyl(mt, 0.53, 0.53, 0.035, 36, std(0xedf1f2, .3, .08), 0, 0.735, 0, {cs:true});
+  cyl(mt, 0.045, 0.045, 0.7, 16, mGraphite, 0, 0.37, 0);
+  cyl(mt, 0.29, 0.31, 0.035, 28, mGraphite, 0, 0.02, 0);
+  // items on table
+  box(mt, 0.24, 0.025, 0.32, std(0x2a6285, .7), -0.08, 0.765, 0.08, {ry:0.3});
+  box(mt, 0.22, 0.02, 0.3, mWhite, -0.06, 0.785, 0.09, {ry:0.18});
+  cyl(mt, 0.036, 0.032, 0.085, 14, mWhite, 0.26, 0.795, -0.12);
+  // meeting chairs
+  function seatAtChair(x, z, tx, tz, tint){
+    const c = makeChair(tint ? std(0x355660, .92) : mChair, mGraphite);
+    c.position.set(x, 0, z);
+    c.rotation.y = Math.atan2(tx - x, tz - z);
+    meet.add(c);
+  }
+  seatAtChair(-4.9, -2.18, -4.15, -2.42, false);
+  seatAtChair(-3.38, -2.52, -4.15, -2.42, true);
+  // floor lamp in corner
+  const lamp = new THREE.Group(); lamp.position.set(-5.55, 0, -3.3); meet.add(lamp);
+  cyl(lamp, 0.17, 0.19, 0.03, 24, mGraphite, 0, 0.02, 0);
+  cyl(lamp, 0.018, 0.018, 1.54, 10, mGraphite, 0, 0.79, 0);
+  cyl(lamp, 0.15, 0.19, 0.24, 20, mLightWarm, 0, 1.64, 0);
+  cyl(lamp, 0.155, 0.155, 0.02, 20, mGraphite, 0, 1.77, 0);
+
+  /* ---------------- whiteboard (right wall) ---------------- */
+  const wb = new THREE.Group(); scene.add(wb);
+  box(wb, 0.035, 1.38, 2.56, mSteel, 5.955, 1.68, 0.85);
+  pl(wb, 2.5, 1.32, whiteboardTexMat, 5.932, 1.68, 0.85, {ry:-Math.PI/2});
+  // tray & markers
+  box(wb, 0.07, 0.035, 1.2, mSteel, 5.89, 1.005, 0.85, {cs:true});
+  const markerCols = [0xb5453b, 0x255d8a, 0x252c30];
+  for(let i = 0; i < 3; i++){
+    cyl(wb, 0.012, 0.012, 0.14, 8, std(markerCols[i], .55), 5.872, 1.032, 0.48 + i * 0.15, {rx:Math.PI / 2});
+  }
+  box(wb, 0.055, 0.025, 0.11, mGraphite, 5.872, 1.03, 1.2);
+  // hit box
+  const wbHit = box(wb, 0.08, 1.42, 2.6, new THREE.MeshBasicMaterial({transparent:true, opacity:0, depthWrite:false, side:THREE.DoubleSide}), 5.90, 1.68, 0.85);
+
+  /* ---------------- right wall decor & water cooler ---------------- */
+  // framed posters on right wall
+  function addPoster(tex, w, h, x, y, z, ry){
+    const g = new THREE.Group();
+    box(g, w + 0.07, h + 0.07, 0.035, mGraphite, 0, 0, 0);
+    pl(g, w, h, new THREE.MeshStandardMaterial({map:tex, roughness:.6}), 0, 0, 0.022);
+    g.position.set(x, y, z); g.rotation.y = ry; scene.add(g); return g;
+  }
+  addPoster(qualityPosterTex, 0.82, 1.12, 5.94, 1.76, 2.92, -Math.PI / 2);
+  addPoster(patientPosterTex, 0.86, 1.14, -5.94, 1.76, -0.95, Math.PI / 2);
+  // water cooler against right wall near lab side
+  const wc = new THREE.Group(); wc.position.set(5.55, 0, -2.55); scene.add(wc);
+  box(wc, 0.34, 1.02, 0.36, mWhite, 0, 0.51, 0, {cs:true});
+  box(wc, 0.31, 0.2, 0.02, mGraphite, 0, 0.72, 0.182);
+  box(wc, 0.05, 0.035, 0.025, std(0x3f86b8, .4), -0.065, 0.75, 0.19);
+  box(wc, 0.05, 0.035, 0.025, std(0xb44a3d, .4), 0.065, 0.75, 0.19);
+  cyl(wc, 0.13, 0.115, 0.36, 20, new THREE.MeshStandardMaterial({color:0x9ad0e2, transparent:true, opacity:.72, roughness:.18, metalness:0}), 0, 1.21, 0, {cs:true});
+  cyl(wc, 0.06, 0.06, 0.03, 16, std(0x2c7db0, .4), 0, 1.405, 0);
+
+  /* ---------------- lab behind glass ---------------- */
+  const lab = new THREE.Group(); scene.add(lab);
+  // lab walls
+  const mLabWall = std(0xdbe4e6, .9);
+  pl(lab, 5.65, 3.2, mLabWall, 3.1, 1.6, -7.0);
+  pl(lab, 3.0, 3.2, mLabWall, 0.275, 1.6, -5.5, {ry:Math.PI / 2});
+  pl(lab, 3.0, 3.2, mLabWall, 6.0, 1.6, -5.5, {ry:-Math.PI / 2});
+  // lab wall accent band
+  box(lab, 5.4, 0.07, 0.025, mTeal, 3.1, 2.72, -6.975);
+  box(lab, 5.4, 0.35, 0.02, std(0xc3d2d7, .85), 3.1, 0.36, -6.985);
+  // glass partition at z=-4.02 from x .35..5.85
+  const glass = pl(lab, 5.45, 3.05, mGlass, 3.1, 1.54, -4.02, {ro:5});
+  // frosted stripe
+  pl(lab, 5.45, 0.2, mGlassFrost, 3.1, 1.08, -4.01, {ro:6});
+  // frames
+  box(lab, 5.55, 0.08, 0.08, mFrame, 3.1, 3.13, -4.02);
+  box(lab, 5.55, 0.1, 0.08, mFrame, 3.1, 0.05, -4.02);
+  const postXs = [0.35, 1.35, 2.35, 3.35, 4.6, 5.85];
+  for(let i = 0; i < postXs.length; i++){
+    box(lab, 0.055, 3.1, 0.08, mFrame, postXs[i], 1.56, -4.02);
+  }
+  // door transom & handle
+  box(lab, 1.0, 0.05, 0.08, mFrame, 2.85, 2.3, -4.02);
+  box(lab, 0.035, 0.58, 0.05, mChrome, 3.23, 1.14, -3.955);
+  box(lab, 0.09, 0.025, 0.06, mChrome, 3.21, 1.43, -3.955);
+  box(lab, 0.09, 0.025, 0.06, mChrome, 3.21, 0.85, -3.955);
+  // lab sign on glass
+  pl(lab, 1.66, 0.4, new THREE.MeshBasicMaterial({map:labSignTex, transparent:true, depthWrite:false, toneMapped:false}), 2.85, 1.82, -3.985, {ro:7});
+
+  // lab lighting panels
+  box(lab, 1.0, 0.03, 0.3, mLight, 1.9, 3.185, -5.3);
+  box(lab, 1.0, 0.03, 0.3, mLight, 4.1, 3.185, -5.3);
+  // lab bench along back wall
+  const labBenchZ = -6.58;
+  box(lab, 4.55, 0.84, 0.62, mWhite, 2.65, 0.42, labBenchZ, {cs:true, rs:true});
+  box(lab, 4.72, 0.055, 0.72, std(0x3b454d, .38, .08), 2.65, 0.87, labBenchZ, {cs:true, rs:true});
+  for(let i = 0; i < 5; i++){
+    box(lab, 0.82, 0.7, 0.02, std(0xe4e7e6, .58), 0.82 + i * 0.92, 0.43, labBenchZ + 0.315);
+    box(lab, 0.12, 0.016, 0.02, mSteel, 0.82 + i * 0.92, 0.7, labBenchZ + 0.33);
+  }
+  // reagent shelves on back wall
+  box(lab, 4.5, 0.04, 0.28, mWhite, 2.65, 1.68, -6.82);
+  box(lab, 4.5, 0.04, 0.28, mWhite, 2.65, 2.18, -6.82);
+  const bottleColors = [0xb3863f, 0x4d7ea8, 0x8c9c5e, 0x9a4035, 0x6e5b8e, 0xc7c9bf];
+  const brnd = rng(53);
+  for(let s = 0; s < 2; s++){
+    const sy = s === 0 ? 1.7 : 2.2;
+    for(let i = 0; i < 13; i++){
+      const bx = 0.62 + i * 0.33 + (brnd() - 0.5) * 0.08;
+      const bh = 0.14 + brnd() * 0.13;
+      const bm = std(bottleColors[Math.floor(brnd() * bottleColors.length)], .35, .05, brnd() > .5 ? {transparent:true, opacity:.82} : {});
+      cyl(lab, 0.042, 0.046, bh, 12, bm, bx, sy + 0.02 + bh / 2, -6.82);
+      cyl(lab, 0.028, 0.03, 0.03, 10, mGraphite, bx, sy + 0.035 + bh, -6.82);
+      box(lab, 0.065, 0.06, 0.005, mWhite, bx, sy + 0.05 + bh * 0.45, -6.775);
+    }
+  }
+  // HPLC / LC instrument stacks on bench
+  function makeModule(x, y, z, w, h, d, ledColor){
+    box(lab, w, h, d, std(0xe9eceb, .48), x, y, z, {cs:true});
+    box(lab, w * 0.86, h * 0.5, 0.02, mGraphite, x, y + h * 0.06, z + d / 2 + 0.005);
+    box(lab, 0.055, 0.02, 0.01, new THREE.MeshBasicMaterial({color:ledColor, toneMapped:false}), x + w * 0.28, y + h * 0.24, z + d / 2 + 0.02);
+    box(lab, 0.09, 0.045, 0.008, new THREE.MeshBasicMaterial({color:0x6fb7d8, toneMapped:false}), x - w * 0.26, y + h * 0.23, z + d / 2 + 0.016);
+  }
+  makeModule(1.45, 1.03, labBenchZ, 0.46, 0.27, 0.42, 0x5fe08d);
+  makeModule(1.45, 1.32, labBenchZ, 0.46, 0.29, 0.42, 0x5fe08d);
+  makeModule(1.45, 1.62, labBenchZ, 0.46, 0.31, 0.42, 0x66d9ea);
+  // solvent bottles on top
+  const svCols = [0xb8d6e2, 0xb48c45, 0xc5d4dc];
+  for(let i = 0; i < 3; i++){
+    cyl(lab, 0.055, 0.06, 0.19, 12, new THREE.MeshStandardMaterial({color:svCols[i], transparent:true, opacity:.72, roughness:.2}), 1.29 + i * 0.16, 1.88, labBenchZ);
+    cyl(lab, 0.028, 0.03, 0.035, 10, mWhite, 1.29 + i * 0.16, 1.99, labBenchZ);
+  }
+  // analyzer / centrifuge
+  box(lab, 0.56, 0.36, 0.48, std(0xe7eae9, .48), 2.58, 1.08, labBenchZ, {cs:true});
+  cyl(lab, 0.17, 0.17, 0.035, 24, mGraphite, 2.58, 1.275, labBenchZ);
+  box(lab, 0.15, 0.055, 0.01, new THREE.MeshBasicMaterial({color:0x7ed9d1, toneMapped:false}), 2.72, 1.08, labBenchZ + 0.245);
+  // small lab devices & racks
+  box(lab, 0.36, 0.2, 0.34, std(0xe2e6e5, .5), 3.32, 1.0, labBenchZ, {cs:true});
+  box(lab, 0.3, 0.03, 0.02, mGraphite, 3.32, 1.04, labBenchZ + 0.175);
+  // tube rack with tubes
+  box(lab, 0.32, 0.05, 0.12, mSteel, 3.86, 0.925, labBenchZ + 0.05);
+  for(let i = 0; i < 8; i++){
+    cyl(lab, 0.012, 0.012, 0.12, 8, new THREE.MeshStandardMaterial({color:0xa8cfe0, transparent:true, opacity:.7, roughness:.25}), 3.73 + i * 0.037, 1.0, labBenchZ + 0.05);
+  }
+  // fume hood at right of lab
+  const fh = new THREE.Group(); fh.position.set(5.18, 0, -6.5); lab.add(fh);
+  box(fh, 0.92, 0.84, 0.68, mWhite, 0, 0.42, 0, {cs:true, rs:true});
+  box(fh, 0.88, 1.25, 0.66, std(0xe9eceb, .5), 0, 1.46, 0, {cs:true});
+  box(fh, 0.74, 0.84, 0.02, std(0x35434d, .45), 0, 1.46, 0.34);
+  box(fh, 0.74, 0.8, 0.01, new THREE.MeshStandardMaterial({color:0xb9dde4, transparent:true, opacity:.22, roughness:.08}), 0, 1.46, 0.365);
+  box(fh, 0.8, 0.045, 0.05, mChrome, 0, 1.04, 0.38);
+  box(fh, 0.64, 0.06, 0.03, new THREE.MeshBasicMaterial({color:0x6fa9c7, toneMapped:false}), 0, 2.02, 0.34);
+  cyl(fh, 0.13, 0.13, 0.65, 16, mSteel, 0, 2.58, -0.05);
+  cyl(fh, 0.13, 0.13, 0.4, 16, mSteel, 0, 2.94, -0.05, {rz:Math.PI / 2});
+  // ultra-low freezer visible through glass right
+  box(lab, 0.72, 1.82, 0.68, std(0xeceeed, .48), 5.42, 0.91, -4.62, {cs:true});
+  box(lab, 0.64, 0.24, 0.02, mGraphite, 5.42, 1.58, -4.275);
+  box(lab, 0.14, 0.06, 0.012, new THREE.MeshBasicMaterial({color:0x69c8ef, toneMapped:false}), 5.46, 1.62, -4.26);
+  box(lab, 0.05, 0.52, 0.05, mChrome, 5.1, 1.05, -4.26);
+  // lab stools
+  function stool(x, z){
+    cyl(lab, 0.17, 0.17, 0.04, 18, mBlack, x, 0.58, z, {cs:true});
+    cyl(lab, 0.028, 0.028, 0.55, 10, mChrome, x, 0.3, z);
+    cyl(lab, 0.2, 0.22, 0.03, 20, mChrome, x, 0.02, z);
+  }
+  stool(2.05, -5.7); stool(3.72, -5.7);
+  // safety cabinet / blue bin on floor near glass
+  box(lab, 0.36, 0.52, 0.36, std(0x2f6e9a, .55), 0.75, 0.26, -4.45, {cs:true});
+  box(lab, 0.3, 0.035, 0.3, std(0x1a4c73, .55), 0.75, 0.545, -4.45);
+  // lab floor drain / tiles seams via subtle plane strips? skip
+
+  /* ---------------- interactive registration ---------------- */
+  const pickables = [];
+  function registerPick(obj, kind){
+    obj.traverse(function(o){
+      if(o.isMesh){ o.userData.ownerKind = kind; pickables.push(o); }
+    });
+  }
+  registerPick(notebook, 'notebook');
+  registerPick(wb, 'whiteboard');
+
+  /* ---------------- camera & view control ---------------- */
+  const VIEWS = {
+    entry: {cam:[4.38, 2.42, 3.45], target:[-0.35, 1.2, -1.02]},
+    desk: {cam:[-3.05, 2.15, 2.8], target:[0.65, 1.02, -1.35]},
+    meeting: {cam:[-2.22, 1.62, -1.88], target:[-3.55, 0.93, -3.65]},
+    lab: {cam:[0.95, 1.78, -2.55], target:[2.95, 1.42, -5.7]}
+  };
+  const state = {target:new THREE.Vector3(), radius:5, theta:0, phi:1.3};
+  const goal = {target:new THREE.Vector3(), radius:5, theta:0, phi:1.3};
+  let camTween = null;
+
+  function viewParams(name){
+    const v = VIEWS[name];
+    const target = new THREE.Vector3(v.cam[0], v.cam[1], v.cam[2]);
+    const tgt = new THREE.Vector3(v.target[0], v.target[1], v.target[2]);
+    const off = target.clone().sub(tgt);
+    const sph = new THREE.Spherical().setFromVector3(off);
+    return {target:tgt, radius:sph.radius, theta:sph.theta, phi:sph.phi};
+  }
+  function applyCamera(){
+    const sinPhi = Math.sin(state.phi);
+    const off = new THREE.Vector3(state.radius * sinPhi * Math.sin(state.theta), state.radius * Math.cos(state.phi), state.radius * sinPhi * Math.cos(state.theta));
+    const pos = state.target.clone().add(off);
+    pos.x = clamp(pos.x, -5.68, 5.68);
+    pos.z = clamp(pos.z, -3.62, 3.62);
+    pos.y = clamp(pos.y, 1.15, 2.98);
+    camera.position.copy(pos);
+    camera.lookAt(state.target);
+  }
+  function setViewInstant(name){
+    const p = viewParams(name);
+    state.target.copy(p.target); state.radius = p.radius; state.theta = p.theta; state.phi = p.phi;
+    goal.target.copy(p.target); goal.radius = p.radius; goal.theta = p.theta; goal.phi = p.phi;
+    camTween = null; applyCamera();
+  }
+  function goView(name, instant){
+    if(!VIEWS[name]) return;
+    document.querySelectorAll('.view-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.view === name); });
+    const p = viewParams(name);
+    if(instant){ setViewInstant(name); return; }
+    let toTheta = p.theta;
+    while(toTheta - state.theta > Math.PI) toTheta -= Math.PI * 2;
+    while(toTheta - state.theta < -Math.PI) toTheta += Math.PI * 2;
+    camTween = {t:0, dur:1.15, from:{target:state.target.clone(), radius:state.radius, theta:state.theta, phi:state.phi}, to:{target:p.target, radius:p.radius, theta:toTheta, phi:p.phi}};
+  }
+  setViewInstant('entry');
+
+  /* ---------------- modal detail ---------------- */
+  const detailMask = $('#detailMask'), detailBody = $('#detailBody'), detailKicker = $('#detailKicker');
+  function openDetail(kind){
+    if(kind === 'notebook'){
+      detailKicker.textContent = '办公区实景 · 会议角 · 矮柜上的笔记本';
+      detailBody.innerHTML =
+        '<div class="note-wrap"><div class="note-book">' +
+        '<div class="note-date">2025.03.18　<em>安全整改</em></div>' +
+        '<p>归档环境运维账号口令已重置，按下面规则设置：</p>' +
+        '<div class="note-rule">站点代号前缀<br><span>+</span> 账号名<br><span>+</span> 建站年份</div>' +
+        '<p class="note-site">（站点：园区微气象站 HJ-2024）</p>' +
+        '<p class="note-sign">—— 信息技术部</p>' +
+        '</div></div>';
+    } else if(kind === 'whiteboard'){
+      detailKicker.textContent = '办公区实景 · 办公区右侧墙面 · 白板';
+      detailBody.innerHTML =
+        '<div class="wb-wrap"><div class="wb-board">' +
+        '<div class="wb-title"><b>3/18 安全整改</b><small>信息技术部 · 巡检记录</small></div>' +
+        '<div class="wb-cols"><ul class="wb-list">' +
+        '<li>EDC 历史环境 → 只读归档</li>' +
+        '<li>HJ-017 数据锁定，禁止修改</li>' +
+        '<li>运维账号口令已重置</li>' +
+        '<li>实验区门禁 / 监控记录复核</li>' +
+        '</ul><div class="wb-flow">' +
+        '<span class="wb-chip">数据备份</span><span class="wb-arrow">↓</span>' +
+        '<span class="wb-chip">权限复核</span><span class="wb-arrow">↓</span>' +
+        '<span class="wb-chip">归档封存</span>' +
+        '</div></div>' +
+        '<div class="wb-foot"><span class="wb-note">3/20 前完成</span><span class="wb-owner">负责人：信息技术部</span></div>' +
+        '</div></div>';
+    }
+    detailMask.classList.add('show');
+    detailMask.setAttribute('aria-hidden', 'false');
+  }
+  function closeDetail(){
+    detailMask.classList.remove('show');
+    detailMask.setAttribute('aria-hidden', 'true');
+  }
+  $('#detailClose').addEventListener('click', closeDetail);
+  detailMask.addEventListener('click', function(e){ if(e.target === detailMask) closeDetail(); });
+  window.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeDetail(); });
+
+  /* ---------------- pointer interaction ---------------- */
+  const canvas = renderer.domElement;
+  const raycaster = new THREE.Raycaster();
+  const pointer = new THREE.Vector2();
+  const tip = $('#tip');
+  let dragging = false, moved = false, lastX = 0, lastY = 0, downX = 0, downY = 0;
+
+  function setPointer(e){
+    const rect = canvas.getBoundingClientRect();
+    pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+  }
+  function hitKind(){
+    raycaster.setFromCamera(pointer, camera);
+    const hits = raycaster.intersectObjects(pickables, false);
+    return hits.length ? hits[0].object.userData.ownerKind : null;
+  }
+  function showTip(kind, x, y){
+    tip.textContent = kind === 'notebook' ? '笔记本 · 点击查看' : '白板 · 点击查看';
+    tip.classList.add('show');
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.min(window.innerWidth - w - 12, x + 16) + 'px';
+    tip.style.top = Math.max(10, Math.min(window.innerHeight - h - 12, y + 16)) + 'px';
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  canvas.addEventListener('pointerdown', function(e){
+    if(e.button !== 0) return;
+    dragging = true; moved = false;
+    lastX = e.clientX; lastY = e.clientY; downX = e.clientX; downY = e.clientY;
+    try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
+    hideTip();
+  });
+  canvas.addEventListener('pointermove', function(e){
+    setPointer(e);
+    if(dragging){
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      if(Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) > 4) moved = true;
+      goal.theta = state.theta - dx * 0.004;
+      goal.phi = clamp(state.phi - dy * 0.003, 0.6, 1.5);
+      state.theta = goal.theta; state.phi = goal.phi;
+      camTween = null;
+      lastX = e.clientX; lastY = e.clientY;
+      canvas.style.cursor = 'grabbing';
+    } else {
+      const kind = hitKind();
+      if(kind){ canvas.style.cursor = 'pointer'; showTip(kind, e.clientX, e.clientY); }
+      else { canvas.style.cursor = 'grab'; hideTip(); }
+    }
+  });
+  canvas.addEventListener('pointerup', function(e){
+    if(!dragging) return;
+    dragging = false;
+    try{ canvas.releasePointerCapture(e.pointerId); }catch(err){}
+    if(!moved){
+      setPointer(e);
+      const kind = hitKind();
+      if(kind) openDetail(kind);
+      else hideTip();
+    }
+    canvas.style.cursor = 'grab';
+  });
+  canvas.addEventListener('pointercancel', function(){ dragging = false; canvas.style.cursor = 'grab'; });
+  canvas.addEventListener('pointerleave', function(){ if(!dragging) hideTip(); });
+  canvas.addEventListener('wheel', function(e){
+    e.preventDefault();
+    goal.radius = clamp(goal.radius + e.deltaY * 0.0021, 2.0, 7.8);
+    state.radius += (goal.radius - state.radius) * 0.35;
+    camTween = null;
+  }, {passive:false});
+
+  document.querySelectorAll('.view-btn').forEach(function(b){
+    b.addEventListener('click', function(){ goView(b.dataset.view); });
+  });
+
+  /* ---------------- render loop ---------------- */
+  let lastT = performance.now();
+  let firstFrame = true;
+  function animate(now){
+    requestAnimationFrame(animate);
+    const dt = Math.min(0.05, (now - lastT) / 1000) || 0.016;
+    lastT = now;
+    if(camTween){
+      camTween.t += dt / camTween.dur;
+      const k = Math.min(1, camTween.t);
+      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      state.target.lerpVectors(camTween.from.target, camTween.to.target, e);
+      state.radius = camTween.from.radius + (camTween.to.radius - camTween.from.radius) * e;
+      state.theta = camTween.from.theta + (camTween.to.theta - camTween.from.theta) * e;
+      state.phi = camTween.from.phi + (camTween.to.phi - camTween.from.phi) * e;
+      goal.target.copy(camTween.to.target);
+      goal.radius = camTween.to.radius; goal.theta = camTween.to.theta; goal.phi = camTween.to.phi;
+      if(k >= 1) camTween = null;
+    } else if(!dragging){
+      const s = 1 - Math.pow(0.0015, dt);
+      state.target.lerp(goal.target, Math.min(1, dt * 8));
+      state.radius += (goal.radius - state.radius) * Math.min(1, dt * 8);
+      state.theta += (goal.theta - state.theta) * Math.min(1, dt * 10);
+      state.phi += (goal.phi - state.phi) * Math.min(1, dt * 10);
+    }
+    applyCamera();
+    renderer.render(scene, camera);
+    if(firstFrame){
+      firstFrame = false;
+      requestAnimationFrame(function(){
+        document.body.classList.add('ready');
+        window.__OFFICE_READY__ = true;
+      });
+    }
+  }
+
+  window.addEventListener('resize', function(){
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  window.__OFFICE__ = {
+    goView: goView,
+    openDetail: openDetail,
+    closeDetail: closeDetail,
+    views: Object.keys(VIEWS)
+  };
+
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>
