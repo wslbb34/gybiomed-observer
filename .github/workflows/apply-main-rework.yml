@@ -1,0 +1,26 @@
+name: Apply main pre-case rework
+
+on:
+  push:
+    branches: [rework-main]
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply archived files
+        run: |
+          curl -fL "https://aka.doubaocdn.com/s/4dDnr3B7qS" -o /tmp/rework.tar.xz
+          tar -xJf /tmp/rework.tar.xz
+          rm -rf 结案告知书 公开听证会实录
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Revert public observer site to pre-case world"
+          git push origin HEAD:main
