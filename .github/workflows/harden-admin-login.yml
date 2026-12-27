@@ -1,0 +1,44 @@
+name: Harden EDC admin login
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/harden_admin_trigger.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: harden-edc-admin-login
+  cancel-in-progress: false
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main helper
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: meta
+      - name: Checkout source snapshot
+        uses: actions/checkout@v4
+        with:
+          ref: source-20261227
+          path: source
+      - name: Apply EDC admin login patch
+        run: python3 meta/tools/patch_edc_admin.py source/EDC/index.html
+      - name: Commit and push source branch
+        working-directory: source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add EDC/index.html
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Harden EDC admin login against SQL injection"
+            git push origin HEAD:source-20261227
+          fi
