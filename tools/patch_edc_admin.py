@@ -1,26 +1,9 @@
 #!/usr/bin/env python3
-"""Apply the admin-login SQL-injection hardening patch to EDC/index.html."""
+"""Apply the shared login injection filter to EDC/index.html."""
 from pathlib import Path
 import sys
 
 OLD = '''  let rows;
-  try{
-    // 旧版认证查询：直接拼接表单输入
-    const sql = "SELECT user_id, username, display_name, role_code, role_name, department, status, last_login FROM portal_users WHERE username = '" + u + "' AND password = '" + p + "' LIMIT 1";
-    const res = db.exec(sql);
-    rows = objRows(res);
-  }catch(err){
-    loginMsg.textContent = '登录服务暂时不可用，请稍后再试。';
-    return;
-  }
-  if(!rows || !rows.length){
-    loginMsg.textContent = '用户名或密码错误，请重新输入。';
-    passwordEl.select();
-    return;
-  }
-  enterDashboard(rows[0]);'''
-
-NEW = '''  let rows;
   let adminAuthFailed = false;
   try{
     // 旧版认证查询：直接拼接表单输入（仅兼容普通历史账号）
@@ -47,12 +30,26 @@ NEW = '''  let rows;
     passwordEl.select();
     return;
   }
-  if(!rows || !rows.length){
-    loginMsg.textContent = '用户名或密码错误，请重新输入。';
-    passwordEl.select();
+  if(!rows || !rows.length){'''
+
+NEW = '''  let rows;
+  try{
+    // 2025-03-18 安全整改：登录入口拦截常见注入片段（对全部历史账号生效）
+    const loginProbe = u + '\\n' + p;
+    if(/--|;|\\b(union|select|insert|update|delete|drop|alter|create|exec)\\b|\\b(or|and)\\s+/i.test(loginProbe)){
+      loginMsg.textContent = '用户名或密码错误，请重新输入。';
+      passwordEl.select();
+      return;
+    }
+    // 旧版认证查询：直接拼接表单输入
+    const sql = "SELECT user_id, username, display_name, role_code, role_name, department, status, last_login FROM portal_users WHERE username = '" + u + "' AND password = '" + p + "' LIMIT 1";
+    const res = db.exec(sql);
+    rows = objRows(res);
+  }catch(err){
+    loginMsg.textContent = '登录服务暂时不可用，请稍后再试。';
     return;
   }
-  enterDashboard(rows[0]);'''
+  if(!rows || !rows.length){'''
 
 
 def main() -> None:
