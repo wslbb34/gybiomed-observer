@@ -1,0 +1,44 @@
+name: Apply nested-key observer homepage
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/nested_main_trigger.txt'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apply-nested-main
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch updated observer homepage and apply split transform
+        run: |
+          python3 - <<'PY'
+          import urllib.request
+          url = 'https://temp.sh/AwbNY/f00_index.html'
+          raw = urllib.request.urlopen(url, timeout=180).read()
+          assert len(raw) == 128591, len(raw)
+          open('index.html', 'wb').write(raw)
+          PY
+          python3 tools/apply_split_update.py
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Apply nested-key observer homepage update"
+            git push origin HEAD:main
+          fi
