@@ -1,1 +1,1 @@
-rebuild 2026-12-27 15:47: untitled sent-letter backup page
+rebuild 2026-12-27 16:05: strip explanatory labels from letter page
