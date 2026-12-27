@@ -1,0 +1,52 @@
+name: Fix observer homepage syntax error
+
+on:
+  push:
+    branches: [fix-site-syntax]
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fix double comma and push main
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          old = '  },,\n  a16:'
+          new = '  },\n  a16:'
+          if s.count(old) != 1:
+              raise SystemExit(f'expected 1 match, got {s.count(old)}')
+          p.write_text(s.replace(old, new), encoding='utf-8')
+          print('fixed index.html')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Fix duplicated comma in observer homepage article data"
+          git push origin HEAD:main
+      - name: Fix snapshot branch too
+        run: |
+          git fetch origin source-20261227
+          git checkout -B source-20261227 origin/source-20261227
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          old = '  },,\n  a16:'
+          new = '  },\n  a16:'
+          if s.count(old) != 1:
+              raise SystemExit(f'expected 1 match, got {s.count(old)}')
+          p.write_text(s.replace(old, new), encoding='utf-8')
+          print('fixed snapshot index.html')
+          PY
+          git add index.html
+          git commit -m "Fix duplicated comma in observer snapshot homepage"
+          git push origin HEAD:source-20261227
