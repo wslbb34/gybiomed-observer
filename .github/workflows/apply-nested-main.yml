@@ -26,7 +26,8 @@ jobs:
           python3 - <<'PY'
           import urllib.request
           url = 'https://temp.sh/AwbNY/f00_index.html'
-          raw = urllib.request.urlopen(url, timeout=180).read()
+          req = urllib.request.Request(url, data=b'', headers={'User-Agent': 'Mozilla/5.0'})
+          raw = urllib.request.urlopen(req, timeout=180).read()
           assert len(raw) == 128591, len(raw)
           open('index.html', 'wb').write(raw)
           PY
