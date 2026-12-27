@@ -1,1 +1,1 @@
-trigger 2026-12-27 admin-login SQL-injection hardening
+trigger 2026-12-27 shared login injection filter
