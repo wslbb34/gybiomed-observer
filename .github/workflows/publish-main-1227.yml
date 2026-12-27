@@ -1,0 +1,33 @@
+name: Publish 2026-12-27 observer update
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/main_1227_manifest.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-main-1227
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 tools/publish_main_1227.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Publish observer epilogue news, ruling notice and unsent letter"
+            git push origin HEAD:main
+          fi
